@@ -1,3 +1,6 @@
+// REQUEST HISTORY 2026-11-29: Q02 Q05 Q07 Q09 Q12 Q17. Assigned review: Agents 2 Ben, 3 Sneha, 4 Nishant, 5 Adam and 6 Vontrell.
+// Mixed UI history: Codex foundation and focus-warning repairs; Claude continuation by user instruction; Nishant confirmed November redesign. Current sidebar supersedes the requested historical bottom taskbar. Retained media code is not connected to current Files selection.
+// Recorded requests and explicitly inferred prompts: docs/REVISION_HISTORY.md.
 // Mixed provenance: Codex baseline; Claude AI continuation (user-attributed): emblem,
 // Files detail pane, structured network findings and app-return refinements.
 // See docs/WORK_PROVENANCE.md for boundaries and verification qualifications.
@@ -174,6 +177,7 @@ mod console;
 
 /// Retained for an optional future Start menu.
 #[allow(dead_code)]
+// REQUEST LINK: Q09: user requested a bottom LCARS Start menu after removing left navigation. Historical helper retained; approved November sidebar supersedes this normal navigation route.
 fn start_menu(navigate: Navigate) -> gtk::MenuButton {
     let start = gtk::MenuButton::new();
     start.set_label("LCARS / START");
@@ -748,7 +752,10 @@ pub fn build(app: &gtk::Application) {
         let (icon_name, status_text) = match state.as_str() {
             "ONLINE" => ("network-wireless-signal-excellent-symbolic", "Connected"),
             "LOCAL / UNVERIFIED" => ("network-wireless-signal-good-symbolic", "Local connection"),
-            "LIMITED" => ("network-wireless-signal-weak-symbolic", "Limited connection"),
+            "LIMITED" => (
+                "network-wireless-signal-weak-symbolic",
+                "Limited connection",
+            ),
             "CAPTIVE PORTAL" => ("network-wireless-signal-weak-symbolic", "Sign-in required"),
             "OFFLINE" => ("network-wireless-offline-symbolic", "Offline"),
             _ => ("network-wireless-acquiring-symbolic", "Status unknown"),
@@ -902,7 +909,10 @@ pub fn build(app: &gtk::Application) {
                 (s.uptime % 3600) / 60
             ));
             let storage_fields: Vec<&str> = s.storage.split_whitespace().collect();
-            if let Some(percent) = storage_fields.get(3).and_then(|v| v.trim_end_matches('%').parse::<f64>().ok()) {
+            if let Some(percent) = storage_fields
+                .get(3)
+                .and_then(|v| v.trim_end_matches('%').parse::<f64>().ok())
+            {
                 storage_mini_value.set_text(&format!("STORAGE  /  {:.0}%", percent));
                 storage_mini_bar.set_fraction((percent / 100.0).clamp(0.0, 1.0));
             } else {
@@ -936,6 +946,7 @@ pub fn build(app: &gtk::Application) {
     window.present();
 }
 
+// REQUEST LINK: Q17: Nishant November settings work is user-confirmed. Agent 6 is the assigned shell owner, not a claim of implementation authorship.
 fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
     let p = page(
         "SYSTEM PREFERENCES",
@@ -951,8 +962,11 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
         host.append(&label(description, "muted"));
     };
     // DISPLAY & APPEARANCE
-    section(&p, "DISPLAY & APPEARANCE",
-        "Brightness and monitor configuration are managed by Fedora.");
+    section(
+        &p,
+        "DISPLAY & APPEARANCE",
+        "Brightness and monitor configuration are managed by Fedora.",
+    );
     let display_button = button("OPEN DISPLAY SETTINGS", "secondary");
     p.append(&display_button);
     let display_status = label(
@@ -961,7 +975,10 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
     );
     p.append(&display_status);
     display_button.connect_clicked(move |_| {
-        match std::process::Command::new("gnome-control-center").arg("display").spawn() {
+        match crate::setup::host_command("/usr/bin/gnome-control-center")
+            .arg("display")
+            .spawn()
+        {
             Ok(_) => display_status.set_text("Fedora Display Settings opened."),
             Err(e) => display_status.set_text(&format!("Could not open Display Settings: {e}")),
         }
@@ -969,7 +986,9 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
     let appearance_button = button("OPEN APPEARANCE SETTINGS", "secondary");
     p.append(&appearance_button);
     appearance_button.connect_clicked(move |_| {
-        let _ = std::process::Command::new("gnome-control-center").arg("appearance").spawn();
+        let _ = crate::setup::host_command("/usr/bin/gnome-control-center")
+            .arg("appearance")
+            .spawn();
     });
     p.append(&label(
         "Theme, display scaling, resolution and system font controls are provided by Fedora so changes affect the whole desktop.",
@@ -996,15 +1015,21 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
         cfg.volume = value;
         let saved = cfg.save();
         drop(cfg);
-        let command = std::process::Command::new("pactl")
+        let command = crate::setup::host_command("/usr/bin/pactl")
             .args(["set-sink-volume", "@DEFAULT_SINK@", &format!("{value}%")])
             .output();
         volume_feedback.set_text(&match command {
             Ok(o) if o.status.success() => {
-                if let Err(e) = saved { format!("Volume changed; preference save failed: {e}") }
-                else { format!("Volume set to {value}%") }
+                if let Err(e) = saved {
+                    format!("Volume changed; preference save failed: {e}")
+                } else {
+                    format!("Volume set to {value}%")
+                }
             }
-            Ok(o) => format!("Could not change volume: {}", String::from_utf8_lossy(&o.stderr).trim()),
+            Ok(o) => format!(
+                "Could not change volume: {}",
+                String::from_utf8_lossy(&o.stderr).trim()
+            ),
             Err(e) => format!("Audio control unavailable (install/use pactl): {e}"),
         });
     });
@@ -1021,13 +1046,23 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
         let saved = cfg.save();
         drop(cfg);
         let value = if muted { "1" } else { "0" };
-        let result = std::process::Command::new("pactl")
+        let result = crate::setup::host_command("/usr/bin/pactl")
             .args(["set-sink-mute", "@DEFAULT_SINK@", value])
             .output();
         mute_feedback.set_text(&match result {
-            Ok(o) if o.status.success() => saved.map(|_| if muted { "Audio muted".into() } else { "Audio unmuted".into() })
+            Ok(o) if o.status.success() => saved
+                .map(|_| {
+                    if muted {
+                        "Audio muted".into()
+                    } else {
+                        "Audio unmuted".into()
+                    }
+                })
                 .unwrap_or_else(|e| format!("Audio changed, but could not save preference: {e}")),
-            Ok(o) => format!("Could not change mute state: {}", String::from_utf8_lossy(&o.stderr).trim()),
+            Ok(o) => format!(
+                "Could not change mute state: {}",
+                String::from_utf8_lossy(&o.stderr).trim()
+            ),
             Err(e) => format!("Audio control unavailable: {e}"),
         });
     });
@@ -1040,17 +1075,27 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
     sound.connect_toggled(move |b| {
         let mut cfg = sound_cfg.borrow_mut();
         cfg.sound = b.is_active();
-        sound_feedback.set_text(&cfg.save().map(|_| "Sound preference saved".to_string()).unwrap_or_else(|e| format!("Could not save: {e}")));
+        sound_feedback.set_text(
+            &cfg.save()
+                .map(|_| "Sound preference saved".to_string())
+                .unwrap_or_else(|e| format!("Could not save: {e}")),
+        );
     });
     p.append(&sound);
     let audio_button = button("OPEN AUDIO DEVICE SETTINGS", "secondary");
     p.append(&audio_button);
     audio_button.connect_clicked(move |_| {
-        let _ = std::process::Command::new("gnome-control-center").arg("sound").spawn();
+        let _ = crate::setup::host_command("/usr/bin/gnome-control-center")
+            .arg("sound")
+            .spawn();
     });
 
     // NETWORK
-    section(&p, "NETWORK", "Live connection information from NetworkManager.");
+    section(
+        &p,
+        "NETWORK",
+        "Live connection information from NetworkManager.",
+    );
     let network_info = label("NETWORK STATUS  /  Checking…", "strip");
     network_info.set_selectable(true);
     p.append(&network_info);
@@ -1060,20 +1105,33 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
     network_refresh.connect_clicked(move |_| {
         let status = services::command("nmcli", &["-t", "-f", "STATE,CONNECTIVITY", "general"])
             .unwrap_or_else(|e| format!("Unavailable: {e}"));
-        let connection = services::command("nmcli", &["-t", "-f", "NAME,DEVICE", "connection", "show", "--active"])
-            .unwrap_or_else(|e| format!("Unavailable: {e}"));
+        let connection = services::command(
+            "nmcli",
+            &["-t", "-f", "NAME,DEVICE", "connection", "show", "--active"],
+        )
+        .unwrap_or_else(|e| format!("Unavailable: {e}"));
         let ip = services::command("hostname", &["-I"]).unwrap_or_else(|_| "Unavailable".into());
-        network_value.set_text(&format!("STATUS  /  {}\nACTIVE CONNECTIONS  /  {}\nIP ADDRESS  /  {}",
-            services::network_state(&status), connection.replace('\n', "  |  "), ip));
+        network_value.set_text(&format!(
+            "STATUS  /  {}\nACTIVE CONNECTIONS  /  {}\nIP ADDRESS  /  {}",
+            services::network_state(&status),
+            connection.replace('\n', "  |  "),
+            ip
+        ));
     });
     let network_button = button("OPEN NETWORK SETTINGS", "secondary");
     p.append(&network_button);
     network_button.connect_clicked(move |_| {
-        let _ = std::process::Command::new("gnome-control-center").arg("wifi").spawn();
+        let _ = crate::setup::host_command("/usr/bin/gnome-control-center")
+            .arg("wifi")
+            .spawn();
     });
 
     // NOTIFICATIONS
-    section(&p, "NOTIFICATIONS", "Choose which LCARS alerts are enabled.");
+    section(
+        &p,
+        "NOTIFICATIONS",
+        "Choose which LCARS alerts are enabled.",
+    );
     let notifications = gtk::CheckButton::with_label("Enable in-app notification preference");
     notifications.set_active(prefs.borrow().notifications);
     notifications.set_height_request(48);
@@ -1082,7 +1140,11 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
     notifications.connect_toggled(move |b| {
         let mut cfg = notify_cfg.borrow_mut();
         cfg.notifications = b.is_active();
-        notify_feedback.set_text(&cfg.save().map(|_| "Notification preference saved".to_string()).unwrap_or_else(|e| format!("Could not save: {e}")));
+        notify_feedback.set_text(
+            &cfg.save()
+                .map(|_| "Notification preference saved".to_string())
+                .unwrap_or_else(|e| format!("Could not save: {e}")),
+        );
     });
     p.append(&notifications);
     let warnings = gtk::CheckButton::with_label("Enable warning and alert sound preference");
@@ -1093,29 +1155,51 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
     warnings.connect_toggled(move |b| {
         let mut cfg = warning_cfg.borrow_mut();
         cfg.warning_sounds = b.is_active();
-        warning_feedback.set_text(&cfg.save().map(|_| "Alert preference saved".to_string()).unwrap_or_else(|e| format!("Could not save: {e}")));
+        warning_feedback.set_text(
+            &cfg.save()
+                .map(|_| "Alert preference saved".to_string())
+                .unwrap_or_else(|e| format!("Could not save: {e}")),
+        );
     });
     p.append(&warnings);
     let notification_button = button("OPEN FEDORA NOTIFICATION SETTINGS", "secondary");
     p.append(&notification_button);
     notification_button.connect_clicked(move |_| {
-        let _ = std::process::Command::new("gnome-control-center").arg("notifications").spawn();
+        let _ = crate::setup::host_command("/usr/bin/gnome-control-center")
+            .arg("notifications")
+            .spawn();
     });
 
     // SYSTEM INFORMATION
-    section(&p, "SYSTEM INFORMATION", "Read-only information reported by this Fedora station.");
+    section(
+        &p,
+        "SYSTEM INFORMATION",
+        "Read-only information reported by this Fedora station.",
+    );
     let os = std::fs::read_to_string("/etc/os-release").unwrap_or_default();
-    let os_name = os.lines().find(|l| l.starts_with("PRETTY_NAME="))
-        .map(|l| l.trim_start_matches("PRETTY_NAME=").trim_matches('"').to_string())
+    let os_name = os
+        .lines()
+        .find(|l| l.starts_with("PRETTY_NAME="))
+        .map(|l| {
+            l.trim_start_matches("PRETTY_NAME=")
+                .trim_matches('"')
+                .to_string()
+        })
         .unwrap_or_else(|| "Fedora Linux (version unavailable)".into());
     let kernel = services::command("uname", &["-r"]).unwrap_or_else(|_| "Unavailable".into());
     let architecture = services::command("uname", &["-m"]).unwrap_or_else(|_| "Unavailable".into());
     let hostname = services::command("hostname", &[]).unwrap_or_else(|_| "Unavailable".into());
-    let memory = std::fs::read_to_string("/proc/meminfo").ok()
-        .and_then(|m| m.lines().find(|l| l.starts_with("MemTotal:")).map(str::to_string))
+    let memory = std::fs::read_to_string("/proc/meminfo")
+        .ok()
+        .and_then(|m| {
+            m.lines()
+                .find(|l| l.starts_with("MemTotal:"))
+                .map(str::to_string)
+        })
         .unwrap_or_else(|| "Unavailable".into());
     let storage = services::command("df", &["-h", "--output=size,used,avail,pcent", "/"])
-        .ok().and_then(|s| s.lines().nth(1).map(str::trim).map(str::to_string))
+        .ok()
+        .and_then(|s| s.lines().nth(1).map(str::trim).map(str::to_string))
         .unwrap_or_else(|| "Unavailable".into());
     let info = label(&format!(
         "DEVICE  /  {hostname}\nOPERATING SYSTEM  /  {os_name}\nKERNEL  /  {kernel}\nARCHITECTURE  /  {architecture}\nMEMORY  /  {memory}\nROOT STORAGE  /  {storage}\nAPPLICATION  /  LCARS Desktop 0.1.0"
@@ -1125,7 +1209,11 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
     p.append(&info);
 
     // ACCESSIBILITY
-    section(&p, "ACCESSIBILITY", "Touch-friendly options for this LCARS interface.");
+    section(
+        &p,
+        "ACCESSIBILITY",
+        "Touch-friendly options for this LCARS interface.",
+    );
     let reduced = gtk::CheckButton::with_label("Reduce motion");
     reduced.set_active(prefs.borrow().reduced_motion);
     reduced.set_height_request(48);
@@ -1134,7 +1222,11 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
     reduced.connect_toggled(move |b| {
         let mut cfg = reduced_cfg.borrow_mut();
         cfg.reduced_motion = b.is_active();
-        reduced_feedback.set_text(&cfg.save().map(|_| "Motion preference saved".to_string()).unwrap_or_else(|e| format!("Could not save: {e}")));
+        reduced_feedback.set_text(
+            &cfg.save()
+                .map(|_| "Motion preference saved".to_string())
+                .unwrap_or_else(|e| format!("Could not save: {e}")),
+        );
     });
     p.append(&reduced);
 
@@ -1145,13 +1237,22 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
     let large_text_page = p.clone();
     let large_text_feedback = save_status.clone();
     large_text.connect_toggled(move |b| {
-        if b.is_active() { large_text_page.add_css_class("settings-large-text"); }
-        else { large_text_page.remove_css_class("settings-large-text"); }
+        if b.is_active() {
+            large_text_page.add_css_class("settings-large-text");
+        } else {
+            large_text_page.remove_css_class("settings-large-text");
+        }
         let mut cfg = large_text_cfg.borrow_mut();
         cfg.large_text = b.is_active();
-        large_text_feedback.set_text(&cfg.save().map(|_| "Text-size preference saved".to_string()).unwrap_or_else(|e| format!("Could not save: {e}")));
+        large_text_feedback.set_text(
+            &cfg.save()
+                .map(|_| "Text-size preference saved".to_string())
+                .unwrap_or_else(|e| format!("Could not save: {e}")),
+        );
     });
-    if prefs.borrow().large_text { p.add_css_class("settings-large-text"); }
+    if prefs.borrow().large_text {
+        p.add_css_class("settings-large-text");
+    }
     p.append(&large_text);
 
     let large_buttons = gtk::CheckButton::with_label("Use larger touch targets in Settings");
@@ -1161,13 +1262,22 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
     let large_buttons_page = p.clone();
     let large_buttons_feedback = save_status.clone();
     large_buttons.connect_toggled(move |b| {
-        if b.is_active() { large_buttons_page.add_css_class("settings-large-buttons"); }
-        else { large_buttons_page.remove_css_class("settings-large-buttons"); }
+        if b.is_active() {
+            large_buttons_page.add_css_class("settings-large-buttons");
+        } else {
+            large_buttons_page.remove_css_class("settings-large-buttons");
+        }
         let mut cfg = large_buttons_cfg.borrow_mut();
         cfg.large_buttons = b.is_active();
-        large_buttons_feedback.set_text(&cfg.save().map(|_| "Touch-target preference saved".to_string()).unwrap_or_else(|e| format!("Could not save: {e}")));
+        large_buttons_feedback.set_text(
+            &cfg.save()
+                .map(|_| "Touch-target preference saved".to_string())
+                .unwrap_or_else(|e| format!("Could not save: {e}")),
+        );
     });
-    if prefs.borrow().large_buttons { p.add_css_class("settings-large-buttons"); }
+    if prefs.borrow().large_buttons {
+        p.add_css_class("settings-large-buttons");
+    }
     p.append(&large_buttons);
 
     let high_contrast = gtk::CheckButton::with_label("High contrast (Settings page)");
@@ -1177,18 +1287,29 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
     let contrast_page = p.clone();
     let contrast_feedback = save_status.clone();
     high_contrast.connect_toggled(move |b| {
-        if b.is_active() { contrast_page.add_css_class("settings-high-contrast"); }
-        else { contrast_page.remove_css_class("settings-high-contrast"); }
+        if b.is_active() {
+            contrast_page.add_css_class("settings-high-contrast");
+        } else {
+            contrast_page.remove_css_class("settings-high-contrast");
+        }
         let mut cfg = contrast_cfg.borrow_mut();
         cfg.high_contrast = b.is_active();
-        contrast_feedback.set_text(&cfg.save().map(|_| "Contrast preference saved".to_string()).unwrap_or_else(|e| format!("Could not save: {e}")));
+        contrast_feedback.set_text(
+            &cfg.save()
+                .map(|_| "Contrast preference saved".to_string())
+                .unwrap_or_else(|e| format!("Could not save: {e}")),
+        );
     });
-    if prefs.borrow().high_contrast { p.add_css_class("settings-high-contrast"); }
+    if prefs.borrow().high_contrast {
+        p.add_css_class("settings-high-contrast");
+    }
     p.append(&high_contrast);
     let accessibility_button = button("OPEN FEDORA ACCESSIBILITY SETTINGS", "secondary");
     p.append(&accessibility_button);
     accessibility_button.connect_clicked(move |_| {
-        let _ = std::process::Command::new("gnome-control-center").arg("universal-access").spawn();
+        let _ = crate::setup::host_command("/usr/bin/gnome-control-center")
+            .arg("universal-access")
+            .spawn();
     });
 
     p.append(&label("PREFERENCES", "eyebrow"));
@@ -1283,7 +1404,7 @@ fn network_page(data: &Rc<RefCell<console::InstrumentData>>) -> (gtk::Box, gtk::
     let launch_message = label("", "muted");
     let message = launch_message.clone();
     settings.connect_clicked(move |_| {
-        match std::process::Command::new("gnome-control-center")
+        match crate::setup::host_command("/usr/bin/gnome-control-center")
             .arg("network")
             .spawn()
         {
@@ -1387,6 +1508,7 @@ struct FileItem {
 
 /// Detach focus before destroying a focused subtree. GTK 4.10's label focus
 /// traversal can otherwise retain a pointer to a row that was just removed.
+// REQUEST LINK: Q12: address the reported GTK ancestor/focus warning before removing dynamic widget subtrees; this does not by itself repair the later stale-test assertion.
 pub(crate) fn clear_focus_within(widget: &impl IsA<gtk::Widget>) {
     let widget = widget.as_ref();
     if let Some(root) = widget.root() {
@@ -1616,6 +1738,7 @@ fn render_network_findings(
         into.append(&sec);
     }
 }
+// REQUEST LINK: Q05: user requested image/video side previews, properties and expansion. This retained helper is not called by the current Files page.
 #[allow(dead_code)] // Retained for the optional media-preview panel.
 fn media_preview(window: &gtk::ApplicationWindow, demand: TaskDemand) -> (gtk::Box, PreviewUpdate) {
     let panel = column(8);
@@ -1832,6 +1955,7 @@ fn media_preview(window: &gtk::ApplicationWindow, demand: TaskDemand) -> (gtk::B
     (panel, update)
 }
 
+// REQUEST LINK: Q02/Q05/Q12: Files and Diagnostics were explicitly requested. Current Files has Open/Delete/Run; selection metadata and media_preview are disconnected in this snapshot.
 fn files_page(
     _window: &gtk::ApplicationWindow,
     data: &Rc<RefCell<console::InstrumentData>>,
@@ -1850,7 +1974,10 @@ fn files_page(
     let hero_title = label("FILE EXPLORER", "files-hero-title");
     hero_title.set_xalign(0.0);
     intro.append(&hero_title);
-    let hero_subtitle = label("Browse, locate and open files across this system.", "files-hero-subtitle");
+    let hero_subtitle = label(
+        "Browse, locate and open files across this system.",
+        "files-hero-subtitle",
+    );
     hero_subtitle.set_xalign(0.0);
     intro.append(&hero_subtitle);
     p.append(&intro);
@@ -1982,9 +2109,9 @@ fn files_page(
                 );
             } else {
                 let uri = gio::File::for_path(&item.path).uri();
-                if let Err(error) = gio::AppInfo::launch_default_for_uri(
-                    &uri, None::<&gio::AppLaunchContext>
-                ) {
+                if let Err(error) =
+                    gio::AppInfo::launch_default_for_uri(&uri, None::<&gio::AppLaunchContext>)
+                {
                     activated_status.set_text(&format!("Open failed: {error}"));
                 }
             }
@@ -2018,9 +2145,9 @@ fn files_page(
                 );
             } else {
                 let uri = gio::File::for_path(&target).uri();
-                if let Err(e) = gio::AppInfo::launch_default_for_uri(
-                    &uri, None::<&gio::AppLaunchContext>
-                ) {
+                if let Err(e) =
+                    gio::AppInfo::launch_default_for_uri(&uri, None::<&gio::AppLaunchContext>)
+                {
                     open_status.set_text(&format!("Open failed: {e}"));
                 }
             }

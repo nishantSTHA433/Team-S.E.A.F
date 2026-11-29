@@ -1,3 +1,6 @@
+// REQUEST HISTORY 2026-11-29: Q06 Q08. Assigned review: Agent 1 Samantha.
+// Codex foundation: allocate temporary space to the active task and release it afterward. This is deterministic prioritization, not a trained AI.
+// Recorded requests and explicitly inferred prompts: docs/REVISION_HISTORY.md.
 //! Explicit user-task demand; telemetry is deliberately not an input.
 use crate::workspace::PanelId;
 #[derive(Clone, Copy, Debug)]

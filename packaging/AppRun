@@ -1,0 +1,39 @@
+#!/bin/sh
+# AppImage-only runtime environment. No copied HOME/config, no reset on upgrade.
+set -eu
+APPDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export APPDIR
+# Q20/Q21: only a real AppImage opts into recipient first-run setup.
+export LCARS_APPIMAGE_SOURCE="${APPIMAGE:-}"
+export LD_LIBRARY_PATH="$APPDIR/usr/lib"
+export PATH="$APPDIR/usr/bin:$PATH"
+export XDG_DATA_DIRS="$APPDIR/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export GIO_EXTRA_MODULES="$APPDIR/usr/lib/gio/modules"
+export GTK_PATH="$APPDIR/usr/lib/gtk-4.0"
+export GTK_MEDIA=gstreamer
+export LTDL_LIBRARY_PATH="$APPDIR/usr/lib/libcanberra-0.30"
+export GST_PLUGIN_SYSTEM_PATH_1_0="$APPDIR/usr/lib/gstreamer-1.0"
+export GST_PLUGIN_PATH_1_0="$APPDIR/usr/lib/gstreamer-1.0"
+export GST_PLUGIN_SCANNER_1_0="$APPDIR/usr/libexec/gstreamer-1.0/gst-plugin-scanner"
+export GSK_RENDERER="${GSK_RENDERER:-cairo}"
+# Relocatable caches must be generated after mounting, never baked with build paths.
+cache=$(mktemp -d "${TMPDIR:-/tmp}/lcars-runtime.XXXXXX")
+trap 'rm -rf "$cache"' EXIT HUP INT TERM
+export GDK_PIXBUF_MODULEDIR="$APPDIR/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders"
+export GDK_PIXBUF_MODULE_FILE="$cache/pixbuf.cache"
+"$APPDIR/usr/bin/gdk-pixbuf-query-loaders" > "$GDK_PIXBUF_MODULE_FILE"
+export GST_REGISTRY_1_0="$cache/gstreamer.bin"
+# Preserve the host font configuration/fallbacks; append the packaged LCARS font.
+cat > "$cache/fonts.conf" <<FONT
+<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig><include ignore_missing="yes">/etc/fonts/fonts.conf</include><dir>$APPDIR/usr/share/fonts</dir><cachedir>$cache/fontconfig</cachedir></fontconfig>
+FONT
+export FONTCONFIG_FILE="$cache/fonts.conf"
+if [ "${1:-}" = --lcars-runtime-check ]; then
+    "$APPDIR/usr/bin/gst-inspect-1.0" playbin >/dev/null
+    "$APPDIR/usr/bin/gst-inspect-1.0" vp8dec >/dev/null
+    "$APPDIR/usr/bin/curl" --version
+    echo LCARS_RUNTIME_OK
+else
+    "$APPDIR/usr/bin/lcars-desktop" "$@"
+fi

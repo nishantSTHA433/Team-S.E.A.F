@@ -1,3 +1,6 @@
+// REQUEST HISTORY 2026-11-29: Q02 Q03 Q17. Assigned review: Agent 3 Sneha; Agent 4 Nishant.
+// Request: custom diagnostics and useful tools, including speed-test progress/cancellation. Codex baseline and user-attributed Claude continuation coexist; do not assign all retained utility code to the November redesign.
+// Recorded requests and explicitly inferred prompts: docs/REVISION_HISTORY.md.
 // Mixed provenance: Codex tools baseline; Claude AI continuation (user-attributed)
 // added structured findings and cancellation-result refinements. See docs/WORK_PROVENANCE.md.
 use gtk::{glib, prelude::*};
@@ -190,7 +193,9 @@ fn stopwatch_panel() -> gtk::Box {
         let minutes = (centis / 6_000) % 60;
         let seconds = (centis / 100) % 60;
         let hundredths = centis % 100;
-        timer_display.set_text(&format!("{hours:02}:{minutes:02}:{seconds:02}.{hundredths:02}"));
+        timer_display.set_text(&format!(
+            "{hours:02}:{minutes:02}:{seconds:02}.{hundredths:02}"
+        ));
         glib::ControlFlow::Continue
     });
 
@@ -221,7 +226,9 @@ fn terminal_panel() -> gtk::Box {
     let controls = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let input = gtk::Entry::new();
     input.set_hexpand(true);
-    input.set_placeholder_text(Some("help, pwd, ls, uname, uptime, df -h, free -h, ip addr, ..."));
+    input.set_placeholder_text(Some(
+        "help, pwd, ls, uname, uptime, df -h, free -h, ip addr, ...",
+    ));
     let run = button("RUN");
     controls.append(&input);
     controls.append(&run);
@@ -232,7 +239,9 @@ fn terminal_panel() -> gtk::Box {
     output.set_cursor_visible(false);
     output.set_monospace(true);
     output.set_wrap_mode(gtk::WrapMode::WordChar);
-    output.buffer().set_text("LCARS LOCAL TERMINAL READY\nType 'help' for available commands.\n");
+    output
+        .buffer()
+        .set_text("LCARS LOCAL TERMINAL READY\nType 'help' for available commands.\n");
     let scroll = gtk::ScrolledWindow::builder()
         .min_content_height(150)
         .max_content_height(240)
@@ -246,7 +255,9 @@ fn terminal_panel() -> gtk::Box {
         Rc::new(move || {
             let raw = input.text().to_string();
             let command_line = raw.trim();
-            if command_line.is_empty() { return; }
+            if command_line.is_empty() {
+                return;
+            }
             let buffer = output.buffer();
             let mut end = buffer.end_iter();
             buffer.insert(&mut end, &format!("\n> {command_line}\n"));
@@ -263,15 +274,31 @@ fn terminal_panel() -> gtk::Box {
                 return;
             }
             let parts: Vec<&str> = command_line.split_whitespace().collect();
-            let allowed = matches!(parts.as_slice(),
-                ["pwd"] | ["whoami"] | ["hostname"] | ["date"] | ["uptime"] |
-                ["ls"] | ["ls", _] | ["uname"] | ["uname", "-a"] |
-                ["df"] | ["df", "-h"] | ["free"] | ["free", "-h"] |
-                ["ip", "addr"] | ["ip", "route"] | ["ps"]
+            let allowed = matches!(
+                parts.as_slice(),
+                ["pwd"]
+                    | ["whoami"]
+                    | ["hostname"]
+                    | ["date"]
+                    | ["uptime"]
+                    | ["ls"]
+                    | ["ls", _]
+                    | ["uname"]
+                    | ["uname", "-a"]
+                    | ["df"]
+                    | ["df", "-h"]
+                    | ["free"]
+                    | ["free", "-h"]
+                    | ["ip", "addr"]
+                    | ["ip", "route"]
+                    | ["ps"]
             );
             if !allowed {
                 let mut end = buffer.end_iter();
-                buffer.insert(&mut end, "COMMAND BLOCKED / not in the read-only allowlist. Type 'help'.\n");
+                buffer.insert(
+                    &mut end,
+                    "COMMAND BLOCKED / not in the read-only allowlist. Type 'help'.\n",
+                );
                 input.set_text("");
                 return;
             }

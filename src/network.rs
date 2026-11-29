@@ -1,3 +1,6 @@
+// REQUEST HISTORY 2026-11-29: Q03 Q13. Assigned review: Agent 4 Nishant.
+// Codex initial network/speed implementation; later Claude continuation is user-attributed, not whole-file authorship. Request: real connection transitions, audible/visual alerts and bounded speed testing; do not replace the system trust store.
+// Recorded requests and explicitly inferred prompts: docs/REVISION_HISTORY.md.
 use gtk::{gio, glib, prelude::*};
 use std::process::{Command, Stdio};
 use std::sync::{

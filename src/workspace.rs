@@ -1,3 +1,6 @@
+// REQUEST HISTORY 2026-11-29: Q06 Q07. Assigned review: Agent 1 Samantha; Agent 6 Vontrell.
+// Codex foundation with user-attributed Claude continuation: model focus, visibility and arrangement independently of GTK. Retained model behavior is not proof that the current sidebar exposes spatial mode.
+// Recorded requests and explicitly inferred prompts: docs/REVISION_HISTORY.md.
 //! Shared workspace vocabulary and pure transitions.
 //!
 //! This model performs no I/O and owns no GTK widgets. The existing renderer uses

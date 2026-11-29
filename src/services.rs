@@ -1,3 +1,6 @@
+// REQUEST HISTORY 2026-11-29: Q02 Q03 Q15 Q17. Assigned review: Agents 1 Samantha, 3 Sneha and 4 Nishant.
+// Mixed history: Codex telemetry/persistence foundation; Claude parsing/recovery continuation by user attribution; Nishant confirmed November Preferences expansion. Assignment ownership does not imply sole line authorship.
+// Recorded requests and explicitly inferred prompts: docs/REVISION_HISTORY.md.
 // Mixed provenance: Codex service baseline; Claude AI continuation (user-attributed)
 // added structured network/storage/process parsers. See docs/WORK_PROVENANCE.md.
 use serde::{Deserialize, Serialize};
@@ -59,8 +62,12 @@ impl Default for Preferences {
     }
 }
 
-fn default_true() -> bool { true }
-fn default_volume() -> u8 { 60 }
+fn default_true() -> bool {
+    true
+}
+fn default_volume() -> u8 {
+    60
+}
 
 pub fn home() -> PathBuf {
     std::env::var_os("HOME")

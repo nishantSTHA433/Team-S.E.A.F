@@ -1,3 +1,6 @@
+// REQUEST HISTORY 2026-11-29: Q04 Q08 Q17. Assigned review: Agent 2 Ben.
+// Codex palette foundation; Claude styling continuation by user attribution; approved November design supersedes parts of the screenshot-era shell. The source contains both shared tokens and scoped overrides.
+// Recorded requests and explicitly inferred prompts: docs/REVISION_HISTORY.md.
 // Mixed provenance: Codex shared-theme foundation; Claude AI continuation (user-attributed)
 // added reference palette/font/rail/accent refinements. See docs/WORK_PROVENANCE.md.
 //! Shared palette for GTK widgets and Cairo instruments.
@@ -54,7 +57,8 @@ pub fn stylesheet() -> String {
 .history-panel label.storage-meter-label { color: #f18a9d; }
 "#);
     // Deep-space treatment is scoped to the Home dashboard; other pages keep their existing theme.
-    css.push_str(r#"
+    css.push_str(
+        r#"
 .home-dashboard {
     background-color: #070b18;
     background-image: linear-gradient(135deg, #070b18 0%, #10172b 48%, #1b1028 100%);
@@ -68,7 +72,8 @@ pub fn stylesheet() -> String {
     border-radius: 14px;
     padding: 12px;
 }
-"#);
+"#,
+    );
     css.push_str("button.wifi-status-button { border-radius: 14px; padding: 6px 10px; min-width: 42px; min-height: 38px; }\n");
     // Rounded navigation pills for the persistent left sidebar only.
     css.push_str("button.sidebar-nav-button { border-radius: 18px; padding: 9px 12px; min-width: 120px; min-height: 42px; }\nbutton.sidebar-nav-button:hover, button.sidebar-nav-button:hover:focus { background-image: none; background-color: #ffcc66; color: #171020; border-color: #ffcc66; border-radius: 18px; }\nbutton.sidebar-nav-button:hover label, button.sidebar-nav-button:hover image { color: #171020; }\nbutton.sidebar-nav-button:active { background-image: none; background-color: #ff9900; color: #171020; border-radius: 18px; }\n");
@@ -118,7 +123,8 @@ pub fn stylesheet() -> String {
     css.push_str("button.wifi-status-button.network-offline image { color: #ff454f; }\nbutton.wifi-status-button.network-offline { color: #ff454f; }\n");
     // Apply the pill shape in the normal state as well as every interaction state.
     // Keep this rule after the imported theme so it wins over dock-button defaults.
-    css.push_str(r#"
+    css.push_str(
+        r#"
 button.sidebar-nav-button,
 button.sidebar-nav-button:disabled,
 button.sidebar-nav-button:focus,
@@ -142,8 +148,10 @@ button.dock-button.sidebar-nav-button:checked {
     box-shadow: none;
     padding: 10px 14px;
 }
-"#);
-    css.push_str(r#"
+"#,
+    );
+    css.push_str(
+        r#"
 button.sidebar-nav-button.dock-button,
 button.sidebar-nav-button.dock-button:hover,
 button.sidebar-nav-button.dock-button:focus,
@@ -151,7 +159,8 @@ button.sidebar-nav-button.dock-button:active {
     border-radius: 22px 22px 22px 22px;
     background-clip: border-box;
 }
-"#);
+"#,
+    );
     css
 }
 

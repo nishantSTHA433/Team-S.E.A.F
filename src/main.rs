@@ -1,7 +1,11 @@
+// REQUEST HISTORY 2026-11-29: Q01 Q04 Q15. Assigned review: Agent 1 Samantha.
+// Codex foundation: create the GTK entry point and use Cairo for the reported UTM cursor/rendering issue. Renderer choice is a mitigation, not proof that the hardware bug is solved.
+// Recorded requests and explicitly inferred prompts: docs/REVISION_HISTORY.md.
 // Work provenance: Codex baseline through Step 06 (460218f) and Step 07a palette integration.
 // Later work is credited to Claude AI per user instruction; see docs/WORK_PROVENANCE.md.
 mod network;
 mod services;
+mod setup;
 mod theme;
 mod tools;
 mod ui;
@@ -32,6 +36,10 @@ fn main() -> gtk::glib::ExitCode {
     let app = gtk::Application::builder()
         .application_id("org.lcars.Console")
         .build();
-    app.connect_activate(ui::build);
+    app.connect_activate(|app| {
+        if !setup::present_if_needed(app) {
+            ui::build(app);
+        }
+    });
     app.run()
 }

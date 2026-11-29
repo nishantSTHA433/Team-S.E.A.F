@@ -1,0 +1,24 @@
+# Fedora baseline for both release architectures (default 42; 38 for the legacy
+# build). Recipients need this Fedora release or newer, on the matching arch.
+ARG FEDORA_RELEASE=42
+FROM registry.fedoraproject.org/fedora:${FEDORA_RELEASE}
+# End-of-life releases leave the mirror network; their packages stay on the archive.
+RUN printf '%s\n' '#!/bin/sh' \
+    'dnf -y install "$@" && exit 0' \
+    'sed -i -e "s|^metalink=|#metalink=|" -e "s|^#baseurl=http://download.example/pub/fedora/linux|baseurl=https://archives.fedoraproject.org/pub/archive/fedora/linux|" /etc/yum.repos.d/fedora*.repo' \
+    'dnf -y install "$@"' > /usr/local/bin/dnf-install && chmod 755 /usr/local/bin/dnf-install
+RUN dnf-install gcc gcc-c++ make pkgconf-pkg-config gtk4-devel python3 git \
+    curl binutils findutils coreutils gdk-pixbuf2 glib-networking dconf \
+    gstreamer1 gstreamer1-plugins-base gstreamer1-plugins-good \
+    libcanberra-gtk3 libcanberra sound-theme-freedesktop \
+    adwaita-icon-theme vernnobile-oswald-fonts NetworkManager iproute \
+    procps-ng util-linux squashfs-tools xorg-x11-server-Xvfb \
+    && dnf clean all
+# rustup itself is only a builder tool, never included in the release image.
+RUN curl --fail --location --proto '=https' --tlsv1.2 https://sh.rustup.rs -o /tmp/rustup-init.sh \
+    && sh /tmp/rustup-init.sh -y --profile minimal --default-toolchain none \
+    && rm /tmp/rustup-init.sh
+ENV PATH=/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+WORKDIR /src
+# appimagetool's build-time file-type probe (not a recipient dependency).
+RUN dnf-install file dbus-daemon && dnf clean all

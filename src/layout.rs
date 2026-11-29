@@ -1,3 +1,6 @@
+// REQUEST HISTORY 2026-11-29: Q08. Assigned review: Agent 1 Samantha.
+// Codex solver foundation with user-attributed Claude corrections: pack panels and emblem densely while respecting readable minima and stability. Inferred Claude intent: improve constrained-viewport handling; not a recovered prompt.
+// Recorded requests and explicitly inferred prompts: docs/REVISION_HISTORY.md.
 //! Deterministic, content-aware packing. Geometry is in logical pixels.
 //! Pure candidate generation; the UI decides when to apply/animate a solution.
 use crate::workspace::{AspectPreference, PanelId, Size};

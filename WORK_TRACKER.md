@@ -1,264 +1,521 @@
-# LCARS implementation work tracker
-
-Maintainers: Codex and Claude AI (continuation attributed per user instruction; see docs/WORK_PROVENANCE.md). User-visible, assistant-maintained; the user does not need to update this file. Explicit user corrections always take precedence. This file is the authoritative execution tracker; historical docs are supporting context.
+# LCARS complete implementation work tracker
 
 Authoritative location: /home/fedora/RustroverProjects/lcars-desktop/WORK_TRACKER.md
-Updated: 2026-10-24
+Updated: 2026-11-29
+Maintainers: Codex and Claude AI, with continuation attribution retained per user instruction. User-visible and assistant-maintained.
+
+This tracker now starts with the actual environment/empty-project work. Steps 00–11 reconstruct work that preceded the old October 7 Step 00. Steps 12–30 retain the original improvement plan with new numbers. Step 31 records later documentation/repair work; Step 32 records this reconstruction; Steps 33–34 retain unfinished final polish/acceptance. Numbers are milestone identifiers, not proof that every earlier gate is closed. Actual dates and open dependencies control execution.
 
 ## Mandatory checkpoint before changes
 
-1. Before any project change in every response, read this file from the Fedora project and inspect the current working tree. This includes code, assets, configuration, documentation, dependencies, and test fixtures. Read-only investigation may precede the checkpoint update.
-2. Before making those changes, save CURRENTLY WORKING ON against the exact step/subtasks intended for this response. Fill the active checkpoint below with scope, files, verification, and the next concrete action. Updating this tracker itself is the checkpoint operation.
-3. Work in dependency order. Split a large step into stable subtask IDs; never silently broaden scope. Record newly discovered work and dependencies here before implementing it.
-4. Update the checkpoint immediately after meaningful milestones, failures, scope changes, or verification. Keep an exact next action so interruption recovery does not depend on chat memory.
-5. At response end, record changes, evidence, remaining work, and handoff state. Never mark FINALIZED without the step's acceptance gate. A successful build alone is not visual or touch validation.
-6. On resume, verify actual files, git diff/status, runtime state, and evidence before continuing. An interrupted task remains CURRENTLY WORKING ON until reconciled. Do not blindly rerun installation scripts or overwrite user changes.
-7. Preserve unrelated user work. Stage only explicit task files. Keep the Mac export in sync after validated guest changes; Fedora remains authoritative. No credentials belong in this file.
-8. Do not mark the overall project complete until Step 20 passes. Unverified hardware behavior remains explicitly unverified.
+1. Read this file and inspect current git status before each response involving project changes.
+2. Before edits, save CURRENTLY WORKING ON for exact task IDs, scope, intended files, baseline, verification and next action.
+3. Work in dependency order. Record new scope and dependencies before implementation; preserve unrelated user changes.
+4. Update the checkpoint after milestones, failures and before ending each response. Leave a concrete safe next action.
+5. Distinguish IMPLEMENTED, VERIFIED and FINALIZED. Build success does not prove touch, physical audio, cursor reliability or client visual approval.
+6. On resume reconcile actual files/evidence; never rerun source-copy setup over later edits. Preserve existing backups and history.
+7. Fedora is authoritative; Mac exports are deliberate snapshots, not live mirrors. No credentials in documentation.
+8. The whole project closes only through Step 34. Historical results remain dated evidence, not newly repeated tests.
+9. Other project documents/source comments still using old Step IDs must use the crosswalk below. The preserved historical journal intentionally retains its original numbering.
 
 ## Status meanings
 
-- NOT STARTED: remaining work has not begun; existing partial functionality may already exist.
-- CURRENTLY WORKING ON: changes are planned/underway; checkpoint must be populated.
-- IMPLEMENTED: changes exist, but verification or review remains.
-- VERIFIED: relevant checks passed and evidence is recorded.
-- FINALIZED: acceptance gate passed, documentation/state saved, and no known required work remains within this step.
-- BLOCKED: name the concrete dependency, what was attempted, and what permits progress. Continue independent authorized work where possible.
+- NOT STARTED: no completed work for that task; existing partial functionality may exist.
+- CURRENTLY WORKING ON: scope checkpoint saved, work underway.
+- IMPLEMENTED: work exists; verification/acceptance incomplete.
+- VERIFIED: relevant checks passed in the stated environment/date; no broader claim.
+- FINALIZED: the stated task gate passed, with no required work remaining in that task.
+- BLOCKED: name dependency and what permits progress; continue independent work.
+- HISTORICALLY VERIFIED: retrospective evidence of an earlier pass, not a new runtime test.
 
 ## Active checkpoint
 
-- Current task: 2026-10-24 GTK stylesheet/IDE and runtime repairs VERIFIED; publication handoff pending authentication.
-- Changes: GTK-specific asset extension with identical theme bytes; IDE root/backup exclusions; focus cleared before dynamic subtree removal; parser/focus/media validation and regression coverage.
-- Evidence: 40 ordinary tests plus three explicit GTK suites passed, including 30 viewport cases; fmt/build/strict Clippy/diff check/fsck passed. Release installed to ~/.local/bin/lcars-desktop.
-- Baseline: 9e348ad; existing user files, backups and history preserved.
-- Remaining: Calculator currency-rate TLS warning unresolved because user declined system-trust changes. No certificate installed. GitHub terminal authentication unavailable; remote main has unrelated history.
-- Next action: finish local lcars-desktop branch commit/export, then authenticate and push that branch through RustRover or an approved credential flow. Restart older running instances. Whole-project hardware/visual gates remain open.
+- 2026-11-29 I01–I03 IMPLEMENTED AND TARGETED CHECKS VERIFIED; I04–I05 CURRENTLY WORKING ON release matrix and publication: authorized AppImage first-run GTK setup, user-local install and searchable desktop entry, explicit optional host-package authorization, install/update tests, rebuilt artifact and separate client/technical guides. Files: src/setup.rs, src/main.rs, packaging/AppRun, packaging tests, docs. Preserve cargo run and preferences. Baseline backup on Mac: LCARS-First-Launch-2026-11-29/before.tar.gz. 43 ordinary tests pass; explicit GTK install/menu-entry/bypass test passes under fatal criticals; fmt, Clippy, release build and packaging syntax pass. Fedora 42 ARM64 packaged setup/default/preserved-profile smoke passes. Other matrix targets building. Native VM packaging rejected mixed OpenSSL libraries; clean-container builds retained. Test-only commit 704e85f created. GitHub CLI authentication verified on 2026-11-29 after user sign-in; publication now authorized and available. I05 CURRENTLY WORKING ON: finalize the separate installer/documentation commit and push both commits to origin/LCARSS, preserving the unrelated .idea/vcs.xml edit. Release matrix remains in progress; Fedora 42 x86_64 release compilation passed and packaging is running. Actual privileged package-install/authentication scenarios are not exercised on the user VM. No real preferences changed.
 
-## Existing baseline — preserve, do not call final
+- 2026-11-29 VERIFIED for P01–P06 documentation scope: docs/REVISION_HISTORY.md maps all six user-assigned people to the original agent tasks, records conversation requests Q01–Q20, distinguishes confirmed Codex/Nishant/Vontrell work from user-attributed Claude continuation and explicitly inferred prompts. Added provenance comments to 12 Rust files; exact removal restores original bytes. cargo fmt --check, cargo check --locked and git diff --check pass. No runtime code changed, no commit/push, no new runtime acceptance claimed. Mac evidence: /Users/Vontrell/Documents/LCARS-Revision-History-2026-11-29. Historical source line references remain tied to their saved snapshots.
+- 2026-11-29 installation guide review: revised Word guide on Mac, bundled-vs-host requirements clarified; docs/FIRST_LAUNCH_REQUIREMENTS.md specifies the automatic host-dependency prompt that is not yet implemented. No AppImage rebuilt. Next: resolve the optional implementation scope question, implement and verify first-launch handling if requested; retain all existing lifecycle/media/distribution acceptance limitations.
 
-Six built-in systems: System, Files, Network, Applications, Utilities, Preferences. Existing live telemetry, connection alerts, bounded/cancellable speed test, app discovery/launch, drive aliases, Trash, image/video preview, Desktop/Console setting, taskbar/Start, compact identity header and Exit, zoom/minimize/restore, Basic/Advanced Arrange, saved geometry, adaptive emblem and native-pixel home summaries. Latest recorded Fedora build and strict Clippy passed with 16 tests. Visual passes through 0f1450f are implemented; end-to-end final acceptance remains outstanding.
+- 2026-11-28 GitHub update IMPLEMENTED: origin/LCARSS at 00a9dcf (November 26 batch), active local branch update/latest-batch-2026-11-28.
+- VERIFIED: locked build, 40 ordinary tests, strict Clippy, GTK stylesheet parsing, formatting/diff checks, git fsck, release install and ten-second isolated startup under fatal GTK criticals (remained running until timeout; empty stderr). Four real configuration files retain identical checksums.
+- Repairs: two test Preferences literals now use defaults for seven new upstream fields; source formatted. Local packaging and complete reconstructed timeline retained.
+- NOT PASSED: GTK file lifecycle test reaches removed file_details and fails. Upstream no longer connects metadata/media inspector; do not call the original Files requirement complete. Media integration test not run: seekable fixture unavailable. Real UTM/touch/visual acceptance not claimed.
+- Backup: /home/fedora/lcars-update-backups/2026-11-28, backup/pre-github-update-2026-11-28 branch and retained pre-update stash. Existing branch preserved. No push or commit performed.
+- Next: review/restore the disconnected Files inspector if desired, then rerun full lifecycle/media acceptance; existing project gates remain open.
 
-## Ordered execution checklist
+## Evidence and reconstruction rules
 
-### Step 00: Establish the work tracker
-Status: FINALIZED. Dependencies: none.
+The original request began with RustRover installation in an existing Fedora VM, followed by the BRD and the first LCARS implementation. The first Git commit is October 1, 2026; the original work tracker was created October 7 after commit 0f1450f. Exact dates before the first commit are unavailable, so relative dates are intentional. Commit dates are milestone evidence, not a claim that every feature was first implemented on that day.
+
+Sources: Downloads/message (1).txt (original BRD); initial Mac export lcars-desktop/README.md; environment.log/dependencies.log; guest git history and docs; original tracker/journal; docs/WORK_PROVENANCE.md; fix-2026-10-24/final-verify.log. The original BRD has fourteen requirements, not a list of named third-party applications. Files and Diagnostics are later explicit custom-interface requests.
+
+The first prototype did not finish every BRD requirement: its own checklist marks speed testing unimplemented and event/audio/stable-drive work pending. The October 2 update closes much of that functional gap. Most baseline functionality therefore predates old Step 00, while full BRD acceptance still includes physical touch, visual approval and network repair scope. This reconstruction credits early delivery without manufacturing an all-requirements-passed milestone.
+
+Attribution: Steps 00–18 and the initial Step 19 foundation are Codex work. Later October 9–12 continuation remains attributed to Claude AI according to the user instruction, including corrections to earlier steps. Step 31 records subsequent Codex documentation and repairs. This is milestone attribution, not proof of sole line authorship. The six-agent allocation is a proposed team plan, not a claim six agents historically performed the work.
+
+## Full chronological foundation: from environment to the existing application
+
+### Step 00: Prepare Fedora, UTM and RustRover before an LCARS project exists
+Date: Before 2026-10-01; exact installation date unavailable.
+Status: VERIFIED historically. Dependencies: None.
+Attribution: Codex initial setup/implementation.
+- 00a: Open the existing Fedora 38 VM in UTM, establish login and install/configure RustRover inside Fedora.
+- 00b: Install/detect Rust and Cargo; validate the IDE/toolchain with the separate rustrover_check project.
+- 00c: Identify guest-versus-host paths, shared Mac exchange and safe working locations; retain the existing VM and personal files.
+- 00d: Establish GTK development/compiler prerequisites before building LCARS. The environment log initially reports gtk4-devel absent; dependencies.log ends with LCARS_DEPENDENCIES_READY and GTK 4.10.5.
+Evidence: opening conversation confirms RustRover functional in UTM; initial README preserves /home/fedora/RustroverProjects/rustrover_check; environment.log/dependencies.log and original README in the Mac exchange. The documented UTM rollback copy is Fedora 38 — Before LCARS 2026-10-01. Its historical existence is recorded, not newly re-certified.
+Gate: a working guest development environment and test project precede application scaffolding. This does not certify physical touch or current OS support.
+
+### Step 01: Read the original BRD and establish Fedora-only scope
+Date: After IDE setup, before first LCARS commit on 2026-10-01.
+Status: FINALIZED for requirements capture; business acceptance remains open. Dependencies: 00.
+Attribution: Codex initial setup/implementation.
+- 01a: Read the original Business Requirements Document from Downloads/message (1).txt, including BR-01 through BR-14.
+- 01b: Record Fedora/touch target; Okuda 1988–present direction excluding DS9/Kelvin; telemetry, native-app discovery, persistent connectivity/alerts, diagnostics/speed tests, mounted-drive aliases, metadata, Open/Delete and custom icons.
+- 01c: Interpret the contradictory advanced-editing scope line using its explicit “only open, delete, and metadata viewing are required” qualifier. Do not add an editor requirement.
+- 01d: Create the initial acceptance checklist; distinguish implementation, platform constraints and client approval.
+Evidence: exact original BRD retained with this reconstruction; a59a75f:docs/requirements.md. The original document names no individual native applications; user later identifies Files and Diagnostics for custom interfaces.
+Gate: all 14 BR IDs represented with honest gaps. Capturing a requirement is not evidence that it passed.
+
+### Step 02: Create the empty-to-buildable Rust/GTK application
+Date: 2026-10-01.
+Status: VERIFIED historically. Dependencies: 00, 01.
+Attribution: Codex initial setup/implementation.
+- 02a: Create /home/fedora/RustroverProjects/lcars-desktop as the active project, separate from rustrover_check.
+- 02b: Add Cargo.toml, Cargo.lock, rust-toolchain.toml, .gitignore and Rust entry point; select GTK4 bindings and serde-based saved settings.
+- 02c: Establish GTK activation/event loop and UI-thread versus worker boundaries; build and run through Cargo/RustRover.
+- 02d: Initialize Git and preserve source/README/requirements documentation and deliberate Mac exports.
+Evidence: first commit a59a75f contains ten initial files and 1,996 inserted lines. The original README records Rust 1.98.1, GTK API 4.8 and observed GTK 4.10.5.
+Gate: a buildable, launchable application without sudo; no claim that later modules or refined spatial model existed yet.
+
+### Step 03: Build the first LCARS shell, navigation and preferences
+Date: 2026-10-01.
+Status: IMPLEMENTED and historically run; final visual/touch acceptance open. Dependencies: 02.
+Attribution: Codex initial setup/implementation.
+- 03a: Build the first five pages: Overview, Files, Network, Applications and Preferences.
+- 03b: Add initial LCARS-inspired palette/shapes, large actions, persistent network footer and explicit Exit.
+- 03c: Add F11 fullscreen/Escape return and persisted sound preference (initially off).
+- 03d: Launch under the existing GNOME session and provide an application entry; retain ordinary Fedora recovery access.
+Evidence: a59a75f src/main.rs, src/ui.rs, assets/lcars.css and original README. Initial styling predates the supplied screenshot refinements.
+Gate: a navigable baseline exists; this is a Fedora application, not a completed replacement compositor/session.
+
+### Step 04: Add first live telemetry and native application discovery
+Date: 2026-10-01.
+Status: IMPLEMENTED and historically run; expanded acceptance later. Dependencies: 02, 03.
+Attribution: Codex initial setup/implementation.
+- 04a: Sample guest CPU, memory, uptime, storage and network traffic; move measurement work off GTK callbacks where implemented.
+- 04b: Expose useful readings in Overview; label guest data and unavailable physical sensors honestly.
+- 04c: Discover visible Fedora desktop applications through GIO, filter and launch them.
+- 04d: Provide basic local network diagnostics and a link to Fedora network settings.
+Evidence: a59a75f src/services.rs/src/ui.rs; initial requirements BR-05/06/09. The later structured diagnostic UI did not exist at this point.
+Gate: useful readings and launches work without fake sensors or claims that arbitrary external applications are re-skinned.
+
+### Step 05: Build the initial custom file explorer and safe actions
+Date: 2026-10-01.
+Status: IMPLEMENTED and historically run; drive mapping/media added later. Dependencies: 02, 03.
+Attribution: Codex initial setup/implementation.
+- 05a: Browse folders with background enumeration and explicit selection; honor ordinary Fedora permissions.
+- 05b: Display file type, size, path, permissions and modification metadata.
+- 05c: Open using the default application or navigate into a folder; confirm recoverable Trash rather than silently permanently deleting.
+- 05d: Draw initial geometric custom file/folder graphics and expose C: as the Linux-root alias.
+Evidence: a59a75f and initial README/requirements BR-11–14. Stable D:–Z: identities, readable local timestamps and the media inspector arrive later. The documented 2,000-entry cap remains an acceptance concern.
+Gate: a usable initial explorer, not completion of every storage/media/failure case.
+
+### Step 06: Complete first operational network alerts, speed tests and drive aliases
+Date: 2026-10-02.
+Status: VERIFIED historically for recorded scenarios. Dependencies: 03, 04, 05.
+Attribution: Codex initial setup/implementation.
+- 06a: Replace sampled-only transition handling with live NetworkManager D-Bus subscriptions and distinct online/offline/local/limited/portal/unknown states.
+- 06b: Add persistent degradation banner, native loss/recovery notifications, transition suppression, event log and default-on configurable sound.
+- 06c: Implement bounded/cancellable Cloudflare download/upload samples, timeout handling, progress and explicit transfer disclosure.
+- 06d: Persist UUID/URI drive aliases D:–Z:, refresh mounts and improve file dates/filtering.
+Evidence: caebdc1 and docs/update-2026-10-02.md report actual disconnect/reconnect, native notifications, CLI/UI speed results and successful audio command. Audibility depends on host/guest volume. BR-10 was explicitly unimplemented in the first commit; it is implemented here.
+Gate: recorded network/drive functionality exists. No automatic network repair, full removable-drive matrix or physical audio proof is implied.
+
+### Step 07: Apply screenshot-led visual tools and rendering mitigation
+Date: 2026-10-02–03.
+Status: IMPLEMENTED; historical checks recorded. Dependencies: 03–06.
+Attribution: Codex initial setup/implementation.
+- 07a: Introduce black/coral/lavender/amber reference-led chrome, title strips, task styling and original star/laurel emblem.
+- 07b: Add custom Utilities with calculator and system inspection, plus stronger CPU/history and file-table headings.
+- 07c: Default to Cairo/software rendering and restore a normal cursor on entry after reported UTM cursor corruption; retain launch.sh as development launcher.
+- 07d: Preserve Fedora/RustRover usability while inspecting the wider VM graphics issue.
+Evidence: caebdc1, ae40327, 73ee367; update-2026-10-02.md and system-instrument.md. This mitigation is not final proof that UTM/macOS cursor defects are eliminated.
+Gate: six built-in systems and a recognizable screenshot-led direction; visual approval and real-display reliability remain future gates.
+
+### Step 08: Add image/video inspection and the saved workspace-mode switch
+Date: 2026-10-03.
+Status: IMPLEMENTED and historically demonstrated; continuity refined later. Dependencies: 05, 07.
+Attribution: Codex initial setup/implementation.
+- 08a: Select an image to show a side preview/properties and open a larger aspect-preserving viewer; bound image decode and reject obsolete async results.
+- 08b: Show video poster/properties, playback controls and expanded viewer; report unsupported formats.
+- 08c: Preserve the former page navigation as a saved mode option alongside multiple open tools.
+- 08d: Add initial tiling/reparenting and occupancy-sensitive emblem; later user clarification identifies the single-page option as a desktop.
+Evidence: b6e466c and docs/next-steps.md record JPEG/WebM demonstrations and seven tests. Exact shared-player continuity was still open and was addressed in the later responsive workflow work.
+Gate: both modes and media entry points exist; no claim that initial tiling already solved intelligent space allocation.
+
+### Step 09: Introduce touch console, spatial arrangement and dedicated home instruments
+Date: 2026-10-03–04.
+Status: IMPLEMENTED; input/hardware acceptance open. Dependencies: 07, 08.
+Attribution: Codex initial setup/implementation.
+- 09a: Evolve from ordinary card/window presentation toward touch-oriented system bands and simultaneous home composition.
+- 09b: Introduce persistent panel geometry and manual move/resize concepts, then refine segmented touch bands and central LCARS status.
+- 09c: Draw dedicated clock/system instrumentation and CPU history instead of shrinking the original page wholesale.
+- 09d: Keep all built-in systems reachable while moving toward screenshot composition.
+Evidence: c0fa5da, b992a3c, 9bcbcff; console-mode.md and system-instrument.md. Basic/Advanced transaction details and final motion/locking follow in subsequent milestones.
+Gate: initial spatial shell, not the later content-aware solver or final motion contract.
+
+### Step 10: Replace permanent left navigation with Start and bottom taskbar
+Date: 2026-10-04.
+Status: IMPLEMENTED and later historically verified. Dependencies: 09.
+Attribution: Codex initial setup/implementation.
+- 10a: Remove the permanent left section as explicitly requested.
+- 10b: Add an LCARS Start menu and bottom taskbar with access to built-in systems and native apps.
+- 10c: Establish active/open/restore navigation and compact top identity direction.
+Evidence: 8dbaff0 and docs/start-menu.md. Later compact-header relocation and the restored far-right Exit belong to Step 11; later acceptance of search/modes belongs to Step 24.
+Gate: shell navigation no longer depends on the removed rail.
+
+### Step 11: Add single-activation zoom, dense wallpaper composition and native-size summaries
+Date: 2026-10-06–07, before the original tracker.
+Status: IMPLEMENTED and historically checked; later architecture/refinement gates retained. Dependencies: 08–10.
+Attribution: Codex initial setup/implementation.
+- 11a: One activation focuses/zooms; repeat active-system activation returns home. Maximize isolates a system; minimize hides/reflows it.
+- 11b: Lock geometry outside Arrange; Basic swaps, Advanced move/resize, mode dropdown and Auto Fit. Later Cancel transaction is Step 25.
+- 11c: Reduce dead space, prefer near-equal idle panel areas and make the emblem adapt near/behind panels without covering content.
+- 11d: Compact header to identity/basic operations, move infrequent actions into settings/menu, restore single far-right Exit without increasing header height.
+- 11e: Render native-size home instruments and larger useful text; add segmented bands/outlined gauges toward the supplied reference.
+Evidence: 13ec6b1, d0c5ffd, 0f1450f; spatial-interactions.md, responsive-home.md, reference-details.md. This is the substantial existing application inherited by old Step 00 on October 7.
+Gate: record what already existed before the improvement plan; do not mistake it for completion of the later solver, attention, physical-touch and final visual gates.
+
+## Legacy-to-current step crosswalk
+
+| Old ID | Current ID | Milestone |
+|---|---|---|
+| 00 | 12 | Establish the work tracker |
+| 01 | 13 | Make the shared workspace and content model |
+| 02 | 14 | Prove the platform and input boundaries early |
+| 03 | 15 | Build the content-aware layout solver |
+| 04 | 16 | Update responsive rendering and state preservation |
+| 05 | 17 | Add automatic attention and space allocation |
+| 06 | 18 | Finalize coordinated motion and hit testing |
+| 07 | 19 | Build and apply the unified LCARS visual system |
+| 08 | 20 | Finalize adaptive emblem composition |
+| 09 | 21 | Complete Files and media as the first adaptive workflow |
+| 10 | 22 | Complete System and Diagnostics |
+| 11 | 23 | Complete Network and alert workflows |
+| 12 | 24 | Finish Start, taskbar, Preferences and workspace modes |
+| 13 | 25 | Finalize optional manual arrangement |
+| 14 | 26 | Finalize whole-app touch and accessibility |
+| 15 | 27 | Complete native Fedora application integration |
+| 16 | 28 | Complete persistence and failure recovery |
+| 17 | 29 | Resolve rendering/cursor reliability and tune performance |
+| 18 | 30 | Finish installation and optional desktop/session use |
+| 19 | 33 | Finalize visual and motion polish |
+| 20 | 34 | Run final acceptance and close the project |
+
+Subtasks map with the same suffix: old 07a → current 19a; old 14a → current 26a; old 17a → current 29a. Old documents remain valid through this crosswalk. Steps 31/32 have no old counterpart.
+
+## Ordered architecture, refinement and closure checklist
+
+### Step 12: Establish the work tracker
+Status: FINALIZED. Dependencies: 00–11 (historical application baseline).
 Attribution: Codex baseline; later corrections credited to Claude AI where journaled.
-- 00a: Write ordered plan, state protocol, current checkpoint and acceptance coverage.
-- 00b: Install in project root and add an agent-discovery pointer without replacing existing instructions.
-- 00c: Read back installed files, verify integrity, finalize this documentation task.
+- 12a: Write ordered plan, state protocol, current checkpoint and acceptance coverage.
+- 12b: Install in project root and add an agent-discovery pointer without replacing existing instructions.
+- 12c: Read back installed files, verify integrity, finalize this documentation task.
 Gate: tracker and discovery rule present in Fedora, readable by user, accurate statuses and next action.
 
-### Step 01: Make the shared workspace and content model
-Status: FINALIZED. Dependencies: 00.
+
+Historical context: created 2026-10-07 after 0f1450f, not at project inception. The first plan deliberately started from a substantial working application; this version repairs the missing history.
+
+### Step 13: Make the shared workspace and content model
+Status: FINALIZED. Dependencies: 12.
 Attribution: Codex baseline; later corrections credited to Claude AI where journaled.
-- 01a: Audit source, working tree, existing docs and data ownership; map partial features to this plan.
-- 01b: Define panel identity, visibility, focus, activity, selected content and durable versus temporary state.
-- 01c: Define minimum/preferred dimensions, aspect preference, protected controls and content priorities for each system.
-- 01d: Define a single event vocabulary for focus, return, minimize, preview, diagnostics, viewport and keyboard changes.
+- 13a: Audit source, working tree, existing docs and data ownership; map partial features to this plan.
+- 13b: Define panel identity, visibility, focus, activity, selected content and durable versus temporary state.
+- 13c: Define minimum/preferred dimensions, aspect preference, protected controls and content priorities for each system.
+- 13d: Define a single event vocabulary for focus, return, minimize, preview, diagnostics, viewport and keyboard changes.
 Gate: explicit model covers all six systems and state transitions without resetting work; record files and decisions.
 
-### Step 02: Prove the platform and input boundaries early
-Status: FINALIZED. Dependencies: 01.
+
+### Step 14: Prove the platform and input boundaries early
+Status: FINALIZED. Dependencies: 13.
 Attribution: Codex baseline; later corrections credited to Claude AI where journaled.
-- 02a: Document exact title/taskbar/maximize/minimize/content-tap behavior; no essential double taps or hover.
-- 02b: Determine GTK/UTM touch, keyboard, accessibility and rendering constraints with small focused checks.
-- 02c: Prototype feasibility of native external-window integration and Fedora shell/session boundary. Do not promise internal reflow of arbitrary third-party apps.
-- 02d: Define supported external-app behavior and record any unresolved requirement; do not silently reduce scope.
+- 14a: Document exact title/taskbar/maximize/minimize/content-tap behavior; no essential double taps or hover.
+- 14b: Determine GTK/UTM touch, keyboard, accessibility and rendering constraints with small focused checks.
+- 14c: Prototype feasibility of native external-window integration and Fedora shell/session boundary. Do not promise internal reflow of arbitrary third-party apps.
+- 14d: Define supported external-app behavior and record any unresolved requirement; do not silently reduce scope.
 Gate: architecture is grounded in supported input/platform capabilities before broad rendering work.
 
-### Step 03: Build the content-aware layout solver
-Status: FINALIZED. Dependencies: 01, 02.
+
+### Step 15: Build the content-aware layout solver
+Status: FINALIZED. Dependencies: 13, 14.
 Attribution: Codex baseline; later corrections credited to Claude AI where journaled.
-- 03a: Allocate rectangles using readable minima, active-task needs, supporting panels, emblem and viewport.
-- 03b: Prefer roughly equal home areas when idle; allow asymmetric task-driven expansion.
-- 03c: Minimize wasted gaps while retaining readable grouping and touch separation.
-- 03d: Add stable tie-breaking and thresholds to prevent layout oscillation.
-- 03e: Handle 0–6 systems, extreme aspect ratios and minimum supported viewport; define overflow fallback.
+- 15a: Allocate rectangles using readable minima, active-task needs, supporting panels, emblem and viewport.
+- 15b: Prefer roughly equal home areas when idle; allow asymmetric task-driven expansion.
+- 15c: Minimize wasted gaps while retaining readable grouping and touch separation.
+- 15d: Add stable tie-breaking and thresholds to prevent layout oscillation.
+- 15e: Handle 0–6 systems, extreme aspect ratios and minimum supported viewport; define overflow fallback.
 Gate: deterministic layouts satisfy bounds, visibility, content minima and stability across a size/panel matrix.
 
-### Step 04: Update responsive rendering and state preservation
-Status: FINALIZED. Dependencies: 03.
+
+### Step 16: Update responsive rendering and state preservation
+Status: FINALIZED. Dependencies: 15.
 Attribution: Codex baseline; later corrections credited to Claude AI where journaled.
-- 04a: Implement compact, standard, expanded and focused compositions selected by width AND height.
-- 04b: Reflow sections/columns; preserve native readable text instead of shrinking whole pages.
-- 04c: Preserve file selection, path, search, scroll, media position, test progress and input focus.
-- 04d: Keep essential actions visible; use scrolling for genuinely long content, avoid nested scroll traps.
-- 04e: Provide accessible semantics for custom-drawn status and controls.
+- 16a: Implement compact, standard, expanded and focused compositions selected by width AND height.
+- 16b: Reflow sections/columns; preserve native readable text instead of shrinking whole pages.
+- 16c: Preserve file selection, path, search, scroll, media position, test progress and input focus.
+- 16d: Keep essential actions visible; use scrolling for genuinely long content, avoid nested scroll traps.
+- 16e: Provide accessible semantics for custom-drawn status and controls.
 Gate: every system works in narrow/wide/short/tall/focused rectangles with state retained.
 
-### Step 05: Add automatic attention and space allocation
-Status: FINALIZED. Dependencies: 03, 04.
+
+### Step 17: Add automatic attention and space allocation
+Status: FINALIZED. Dependencies: 15, 16.
 Attribution: Codex baseline; later corrections credited to Claude AI where journaled.
-- 05a: Expand for selected media, diagnostics, speed test and text input; keep supporting context useful.
-- 05b: Release temporary space and restore prior composition when the task ends.
-- 05c: Freeze geometry around active touches/typing; routine telemetry must not move windows.
-- 05d: Alerts remain visible without stealing focus or destroying the current task.
+- 17a: Expand for selected media, diagnostics, speed test and text input; keep supporting context useful.
+- 17b: Release temporary space and restore prior composition when the task ends.
+- 17c: Freeze geometry around active touches/typing; routine telemetry must not move windows.
+- 17d: Alerts remain visible without stealing focus or destroying the current task.
 Gate: actions produce useful space automatically with no repeated oscillation or unnecessary manual arrangement.
 
-### Step 06: Finalize coordinated motion and hit testing
-Status: FINALIZED. Dependencies: 04, 05.
+
+### Step 18: Finalize coordinated motion and hit testing
+Status: FINALIZED. Dependencies: 16, 17.
 Attribution: Codex baseline; later corrections credited to Claude AI where journaled.
-- 06a: Animate bounds, content transitions and emblem together; prototype 200–350 ms timing, then measure.
-- 06b: Support interruption/reversal from current geometry; clip all moving content correctly.
-- 06c: Keep touch targets aligned; hidden systems receive no input.
-- 06d: Add reduced motion; preserve state during rapid focus/minimize/return sequences.
+- 18a: Animate bounds, content transitions and emblem together; prototype 200–350 ms timing, then measure.
+- 18b: Support interruption/reversal from current geometry; clip all moving content correctly.
+- 18c: Keep touch targets aligned; hidden systems receive no input.
+- 18d: Add reduced motion; preserve state during rapid focus/minimize/return sequences.
 Gate: no stale frames, detached controls, input leaks or lost state during stress sequences.
 
-### Step 07: Build and apply the unified LCARS visual system
-Status: IMPLEMENTED. Dependencies: 04, 06.
-Attribution: Codex Step 07a foundation; Claude AI continuation, per user attribution.
-- 07a: Consolidate palette, fonts, type hierarchy, rails, curved elbows, caps, segments, icons and interaction states.
-- 07b: Replace conflicting accumulated CSS and generic closed boxes with coherent open-sided structures.
-- 07c: Apply styling to home, focused systems, menus, dialogs, lists and error states.
-- 07d: Keep thin visible elements backed by generous touch targets; distinguish decoration from controls.
+
+### Step 19: Build and apply the unified LCARS visual system
+Status: IMPLEMENTED. Dependencies: 16, 18.
+Attribution: Codex Step 19a foundation; Claude AI continuation, per user attribution.
+- 19a: Consolidate palette, fonts, type hierarchy, rails, curved elbows, caps, segments, icons and interaction states.
+- 19b: Replace conflicting accumulated CSS and generic closed boxes with coherent open-sided structures.
+- 19c: Apply styling to home, focused systems, menus, dialogs, lists and error states.
+- 19d: Keep thin visible elements backed by generous touch targets; distinguish decoration from controls.
 Gate: screenshot comparison shows one consistent reference-led language across all views, with readable text.
 
-### Step 08: Finalize adaptive emblem composition
-Status: VERIFIED. Dependencies: 03, 06, 07.
+
+### Step 20: Finalize adaptive emblem composition
+Status: VERIFIED. Dependencies: 15, 18, 19.
 Attribution: Claude AI, per user attribution; journal reports implementation/verification, not new validation by Codex.
-- 08a: Prefer central exposure; allow decorative overlap behind opaque panels without covering important content.
-- 08b: Resize/reposition smoothly; switch stacked/horizontal identity composition as needed.
-- 08c: Avoid oversized empty reservations and jumping between similar gaps; retain small header identity in focus.
+- 20a: Prefer central exposure; allow decorative overlap behind opaque panels without covering important content.
+- 20b: Resize/reposition smoothly; switch stacked/horizontal identity composition as needed.
+- 20c: Avoid oversized empty reservations and jumping between similar gaps; retain small header identity in focus.
 Gate: emblem remains integrated through open/minimize/preview/reflow scenarios without hiding controls or text.
 
-### Step 09: Complete Files and media as the first adaptive workflow
-Status: VERIFIED. Dependencies: 04–08.
+
+### Step 21: Complete Files and media as the first adaptive workflow
+Status: VERIFIED. Dependencies: 16–20.
 Attribution: Claude AI, per user attribution; journal reports implementation/verification, not new validation by Codex.
-- 09a: Responsive list, single-tap folder navigation, selection, path/search and custom LCARS type icons.
-- 09b: Stable C:/D:/E: mapping, mounted-volume updates and missing-drive recovery.
-- 09c: Image side preview plus properties; stack when narrow; allocate space automatically; one-tap larger viewer.
-- 09d: Video preview, play/pause, seek, duration, expansion and playback-state preservation.
-- 09e: Open and recoverable Trash with feedback; loading, errors, unsupported media and permissions.
+- 21a: Responsive list, single-tap folder navigation, selection, path/search and custom LCARS type icons.
+- 21b: Stable C:/D:/E: mapping, mounted-volume updates and missing-drive recovery.
+- 21c: Image side preview plus properties; stack when narrow; allocate space automatically; one-tap larger viewer.
+- 21d: Video preview, play/pause, seek, duration, expansion and playback-state preservation.
+- 21e: Open and recoverable Trash with feedback; loading, errors, unsupported media and permissions.
 Gate: rapid file selection shows the correct preview; focus/return and reflow preserve context; all actions work with touch.
 
-### Step 10: Complete System and Diagnostics
-Status: VERIFIED. Dependencies: 04–08; use patterns proven in 09.
+
+### Step 22: Complete System and Diagnostics
+Status: VERIFIED. Dependencies: 16–20; use patterns proven in 21.
 Attribution: Claude AI, per user attribution; journal reports implementation/verification, not new validation by Codex.
-- 10a: Responsive useful CPU/memory/storage/uptime/history instrumentation based on actual guest hardware.
-- 10b: Structured process list, sorting/filtering where useful and readable diagnostic findings.
-- 10c: Compact summaries grow into details; show unavailable sensors honestly.
-- 10d: Clear running/cancelled/completed/failed states; separate inspection from disruptive actions.
+- 22a: Responsive useful CPU/memory/storage/uptime/history instrumentation based on actual guest hardware.
+- 22b: Structured process list, sorting/filtering where useful and readable diagnostic findings.
+- 22c: Compact summaries grow into details; show unavailable sensors honestly.
+- 22d: Clear running/cancelled/completed/failed states; separate inspection from disruptive actions.
 Gate: useful inspection without terminal-style dumps; actual data, readable actions and retained diagnostic context.
 
-### Step 11: Complete Network and alert workflows
-Status: VERIFIED. Dependencies: 04–08; use patterns proven in 09.
+
+### Step 23: Complete Network and alert workflows
+Status: VERIFIED. Dependencies: 16–20; use patterns proven in 21.
 Attribution: Claude AI, per user attribution; journal reports implementation/verification, not new validation by Codex.
-- 11a: Persistent internet/local-only/offline/limited/captive state where detectable.
-- 11b: Transition-driven visual/audio alerts, no duplicate alarm spam, clear recovery and sound preference.
-- 11c: Responsive speed-test progress/results/cancel/failure with transfer disclosure.
-- 11d: Structured adapter/route/DNS/reachability diagnostics and explicit supported repair actions with results.
+- 23a: Persistent internet/local-only/offline/limited/captive state where detectable.
+- 23b: Transition-driven visual/audio alerts, no duplicate alarm spam, clear recovery and sound preference.
+- 23c: Responsive speed-test progress/results/cancel/failure with transfer disclosure.
+- 23d: Structured adapter/route/DNS/reachability diagnostics and explicit supported repair actions with results.
 Gate: real disconnect/reconnect, failure and cancellation tests pass without misleading status or lost browsing context.
 
-### Step 12: Finish Start, taskbar, Preferences and workspace modes
-Status: VERIFIED. Dependencies: 07, 09–11.
+
+### Step 24: Finish Start, taskbar, Preferences and workspace modes
+Status: VERIFIED. Dependencies: 19, 21–23.
 Attribution: Claude AI, per user attribution; journal reports implementation/verification, not new validation by Codex.
-- 12a: Compact header, identity and rightmost Exit; no permanent left navigation rail.
-- 12b: Start search and all-system access; active/open/minimized taskbar states and touch overflow.
-- 12c: Keep fullscreen and infrequent controls in settings/menu; Exit distinct from OS power actions.
-- 12d: Preserve saved Desktop/Console toggle and consistent preferences; desktop option is a desktop.
-- 12e: Finish calculator and remaining Utilities controls using shared responsive patterns.
+- 24a: Compact header, identity and rightmost Exit; no permanent left navigation rail.
+- 24b: Start search and all-system access; active/open/minimized taskbar states and touch overflow.
+- 24c: Keep fullscreen and infrequent controls in settings/menu; Exit distinct from OS power actions.
+- 24d: Preserve saved Desktop/Console toggle and consistent preferences; desktop option is a desktop.
+- 24e: Finish calculator and remaining Utilities controls using shared responsive patterns.
 Gate: every system can be reached/restored with touch and shell controls remain compact at supported widths.
 
-### Step 13: Finalize optional manual arrangement
-Status: VERIFIED. Dependencies: 03, 05, 06, 12.
+
+### Step 25: Finalize optional manual arrangement
+Status: VERIFIED. Dependencies: 15, 17, 18, 24.
 Attribution: Claude AI, per user attribution; journal reports implementation/verification, not new validation by Codex.
-- 13a: Enter Basic first; drag/drop swap plus accessible tap alternative.
-- 13b: Basic dropdown offers Advanced; Advanced unlocks move/resize and precise touch alternatives.
-- 13c: Done, Cancel and Auto Fit; geometry locked outside Arrange.
-- 13d: Persist manual preference; temporary attention returns to it; recover gracefully after viewport changes.
+- 25a: Enter Basic first; drag/drop swap plus accessible tap alternative.
+- 25b: Basic dropdown offers Advanced; Advanced unlocks move/resize and precise touch alternatives.
+- 25c: Done, Cancel and Auto Fit; geometry locked outside Arrange.
+- 25d: Persist manual preference; temporary attention returns to it; recover gracefully after viewport changes.
 Gate: manual override works without becoming a requirement for routine tasks or fighting automatic layout.
 
-### Step 14: Finalize whole-app touch and accessibility
-Status: IMPLEMENTED. Dependencies: 02, 09–13.
+
+### Step 26: Finalize whole-app touch and accessibility
+Status: IMPLEMENTED. Dependencies: 14, 21–25.
 Attribution: Claude AI, per user attribution; journal reports implementation/verification, not new validation by Codex.
-- 14a: Verify tap/scroll/drag separation on actual hardware; keyboard/mouse checks supplement, not replace, touch.
-- 14b: Keyboard-aware layout, text-entry access and focus restoration throughout.
-- 14c: Accessible names/roles, focus order, pressed feedback, contrast and reduced motion.
-- 14d: Eliminate hover-only, double-tap and right-click dependencies.
+- 26a: Verify tap/scroll/drag separation on actual hardware; keyboard/mouse checks supplement, not replace, touch.
+- 26b: Keyboard-aware layout, text-entry access and focus restoration throughout.
+- 26c: Accessible names/roles, focus order, pressed feedback, contrast and reduced motion.
+- 26d: Eliminate hover-only, double-tap and right-click dependencies.
 Gate: all primary journeys complete with touch only; hardware-unverified items stay open.
 
-### Step 15: Complete native Fedora application integration
-Status: VERIFIED. Dependencies: early boundary proof in 02; 12, 14.
+
+### Step 27: Complete native Fedora application integration
+Status: VERIFIED. Dependencies: early boundary proof in 14; 24, 26.
 Attribution: Claude AI, per user attribution; journal reports implementation/verification, not new validation by Codex.
-- 15a: Reliable discovery/search/launch and useful LCARS icons; progress/failure handling.
-- 15b: Implement the supported running-app/return-to-console and external-window strategy from 02.
-- 15c: Verify spatial integration only where actually supported; explicitly track any unsatisfied external-window requirement.
+- 27a: Reliable discovery/search/launch and useful LCARS icons; progress/failure handling.
+- 27b: Implement the supported running-app/return-to-console and external-window strategy from 02.
+- 27c: Verify spatial integration only where actually supported; explicitly track any unsatisfied external-window requirement.
 Gate: native apps remain reachable and return paths work; built-in versus external capabilities are accurately documented.
 
-### Step 16: Complete persistence and failure recovery
-Status: IMPLEMENTED. Dependencies: 09–15 (basic state preservation already required in 04).
+
+### Step 28: Complete persistence and failure recovery
+Status: IMPLEMENTED. Dependencies: 21–27 (basic state preservation already required in 16).
 Attribution: Claude AI, per user attribution; journal reports implementation/verification, not new validation by Codex.
-- 16a: Versioned durable settings/layouts with atomic writes and invalid-data recovery.
-- 16b: Removed drives/files, missing codecs, unavailable telemetry, launch failures and permission errors.
-- 16c: Restart during activity; do not silently restart costly tests or unexpected playback.
+- 28a: Versioned durable settings/layouts with atomic writes and invalid-data recovery.
+- 28b: Removed drives/files, missing codecs, unavailable telemetry, launch failures and permission errors.
+- 28c: Restart during activity; do not silently restart costly tests or unexpected playback.
 Gate: each failure has a usable recovery path without a terminal; durable state survives relaunch.
 
-### Step 17: Resolve rendering/cursor reliability and tune performance
-Status: BLOCKED. Dependencies: 06, 14–16; fix blockers earlier whenever encountered.
+
+### Step 29: Resolve rendering/cursor reliability and tune performance
+Status: BLOCKED. Dependencies: 18, 26–28; fix blockers earlier whenever encountered.
 Attribution: Claude AI investigation, per user attribution; hardware verification remains blocked.
-- 17a: Reproduce original pointer disappearance/corruption across app/UTM/macOS transitions.
-- 17b: Test menus, media, fullscreen, display changes and suspend/resume.
-- 17c: Measure animation/input/resource behavior in Fedora UTM; tune without breaking touch targets or fidelity.
+- 29a: Reproduce original pointer disappearance/corruption across app/UTM/macOS transitions.
+- 29b: Test menus, media, fullscreen, display changes and suspend/resume.
+- 29c: Measure animation/input/resource behavior in Fedora UTM; tune without breaking touch targets or fidelity.
 Gate: repeatable test matrix passes; renderer workaround alone is not proof; record environment and remaining limitations.
 
-### Step 18: Finish installation and optional desktop/session use
-Status: IMPLEMENTED. Dependencies: 02, 15–17.
+
+### Step 30: Finish installation and optional desktop/session use
+Status: IMPLEMENTED. Dependencies: 14, 27–29.
 Attribution: Claude AI, per user attribution; journal reports implementation/verification, not new validation by Codex.
-- 18a: Repeatable install/launch/update path; optional startup/fullscreen configuration.
-- 18b: Recovery and normal Fedora desktop access; distinguish Exit, logout and power actions.
-- 18c: Multi-display/scaling, suspend/resume and supported session behavior.
+- 30a: Repeatable install/launch/update path; optional startup/fullscreen configuration.
+- 30b: Recovery and normal Fedora desktop access; distinguish Exit, logout and power actions.
+- 30c: Multi-display/scaling, suspend/resume and supported session behavior.
 Gate: LCARS is usable as a primary interface without trapping the user or removing recovery access.
 
-### Step 19: Finalize visual and motion polish
-Status: NOT STARTED. Dependencies: 08–18.
+
+### Step 31: Document provenance and architecture; fix GTK/IDE defects and prepare publication
+Date: 2026-10-22 and 2026-10-24.
+Status: VERIFIED for documentation/repair scope; publication authentication pending. Dependencies: implemented 12–30; does not close their hardware/visual gates.
+Attribution: Codex; earlier Claude attribution retained.
+- 31a: Preserve last Codex/Claude boundary, inspect architecture and explain runtime/UI/network flow without relabeling unfinished work as done.
+- 31b: Rename the native GTK stylesheet to .gtkcss without changing its bytes; fix IDE content root and exclude historical backups from inspections/commits.
+- 31c: Reproduce gtk_widget_is_ancestor invalid-widget critical; clear focus before removing dynamic subtrees and add fatal-critical regression coverage.
+- 31d: Pass 40 ordinary tests, three explicit GTK suites and 30 page/viewport cases, formatting, locked build, strict Clippy, diff check and fsck; rebuild/install release.
+- 31e: Prepare b5b3f97 on lcars-desktop. Remote main has unrelated history; dry-run push cannot authenticate. Do not force-push or claim publication.
+- 31f: Diagnose external Calculator ECB TLS failure; user declines system trust change. No root installed and TLS verification remains enabled.
+Evidence: docs/WORK_PROVENANCE.md, ARCHITECTURE_GUIDE.md, gtk-stylesheet-validation.md; Mac fix-2026-10-24 evidence; b5b3f97.
+Gate: targeted repairs verified; GitHub authentication and external Calculator rate warning remain explicit handoff items. App remains an installed ARM64 Fedora application.
+
+### Step 32: Reconstruct the entire timeline and prepare six-agent execution documentation
+Date: 2026-10-27.
+Status: FINALIZED for documentation. Dependencies: recorded history and current-state audit through 31.
+Attribution: Codex documentation only.
+- 32a: Recover original BRD and environment/prototype milestones before legacy Step 00.
+- 32b: Renumber all active milestones/subtasks/dependencies; preserve original tracker and verbatim historical journal with crosswalk.
+- 32c: Create six balanced ownership documents, requirements first then refinements, with hard prerequisites, handoffs, verification and phase gate.
+- 32d: Audit BR-01–14 and every later user requirement, equal effort by phase, dependency graph, original status preservation, documentation-only diff and exact delivered locations.
+- 32e: Explain maintained modules/functions/types/callbacks, their inputs/results/callers and current implementation boundaries through source comments.
+- 32f: Append exact task/BR/file/function/line mappings to each agent document, generate the complete function guide and verify snapshot identity/reference accuracy.
+Gate: authoritative guest tracker and readable Mac folder agree; no original open gate lost, no invented dates/tests/authorship, no Gantt chart or application coding.
+
+### Step 33: Finalize visual and motion polish
+Status: NOT STARTED. Dependencies: 20–32; unresolved earlier acceptance gates remain open.
 Attribution: Pending; no completed implementation asserted for either assistant.
-- 19a: Compare home/focused/media/diagnostic/menu states with the reference at actual viewport sizes.
-- 19b: Tune density, curved rails, typography, icons, motion and configurable sound.
-- 19c: Remove generic leftovers, misleading decorative controls, flashes and awkward empty regions.
+- 33a: Compare home/focused/media/diagnostic/menu states with the reference at actual viewport sizes.
+- 33b: Tune density, curved rails, typography, icons, motion and configurable sound.
+- 33c: Remove generic leftovers, misleading decorative controls, flashes and awkward empty regions.
 Gate: consistent finished appearance while idle and in motion; no regression in readability or operation.
 
-### Step 20: Run final acceptance and close the project
-Status: NOT STARTED. Dependencies: 01–19 FINALIZED or explicitly user-approved scope revisions.
+
+### Step 34: Run final acceptance and close the project
+Status: NOT STARTED. Dependencies: 00–33 FINALIZED or explicitly user-approved scope revisions.
 Attribution: Pending; no completed implementation asserted for either assistant.
-- 20a: Run the scenario matrix below and relevant automated checks; attach real evidence.
-- 20b: Recheck original BRD and subsequent user requirements; resolve omissions rather than silently declaring them optional.
-- 20c: Review source changes, documentation, install/recovery instructions and saved checkpoint.
-- 20d: Record final version/commit, remaining user-approved limitations and completed-state handoff.
+- 34a: Run the scenario matrix below and relevant automated checks; attach real evidence.
+- 34b: Recheck original BRD and subsequent user requirements; resolve omissions rather than silently declaring them optional.
+- 34c: Review source changes, documentation, install/recovery instructions and saved checkpoint.
+- 34d: Record final version/commit, remaining user-approved limitations and completed-state handoff.
 Gate: no unresolved required work. Subjective plan scores never substitute for measured/observed acceptance.
 
-## Final scenario matrix (all currently pending final validation)
+## Original requirements coverage and remaining acceptance
 
-All six systems together; image selection/side properties; video play/seek/expand; focus/return preserving state; minimize/restore repacking; speed test while browsing; offline/recovery alerts; keyboard opening; repeated viewport changes; Basic swaps; Advanced move/resize/Cancel; saved Desktop/Console setting; restart and damaged state; removed drives; unsupported media; native app launch/return; UTM re-entry/cursor; touch-only journey; reduced motion/accessibility; optional session recovery.
+| BR | Earliest implementation | Later current steps | Current qualification / remaining gate |
+|---|---|---|---|
+| 01 | 03, 07 | 19, 20, 33 | LCARS language implemented; client reference approval remains open. |
+| 02 | 01, 03, 07 | 19, 33 | DS9/Kelvin excluded by direction; final visual review must confirm. |
+| 03 | 03, 05, 09, 11 | 14, 18, 21–26, 29 | Touch-first software exists; physical tap/scroll/drag and on-screen keyboard acceptance open. |
+| 04 | 03, 07–11 | 19, 20, 33 | Repeated visual revisions; final aesthetic/motion approval open. |
+| 05 | 04, 07 | 22, 29 | Live guest telemetry and structured diagnostics; physical sensors unavailable in VM. |
+| 06 | 04 | 24, 27 | Native discovery/search/launch/return supported; arbitrary external-window spatial integration unsatisfied. |
+| 07 | 03, 06 | 23 | Persistent status and event-driven banners; NetworkManager reachability policy remains a boundary. |
+| 08 | 03 partial; 06 operational | 23, 26, 29 | Historical loss/recovery/native/audio command tests; target-device audible and notification policy acceptance retained. |
+| 09 | 04, 06 read-only | 22, 23 | Structured diagnosis/settings link implemented. In-app guided resolve/repair scope remains unresolved; do not describe read-only diagnosis as automatic repair. |
+| 10 | 06 | 23, 31 | Bounded progress/cancel/timeouts and results; observed UI cancellation remains unverified, broader error/provider acceptance remains. |
+| 11 | 05 partial; 06 aliases | 21, 28 | Stable mounts/aliases implemented; broader removable-drive/loss/recovery and >2,000-entry behavior remain acceptance items. |
+| 12 | 05 | 08, 21 | Metadata implemented; preserve narrow-screen readability and rapid-selection correctness. |
+| 13 | 05 | 21, 28, 31 | Open/confirmed recoverable Trash implemented; permission-denied UI/symlink/removed-file recovery matrix still incomplete. |
+| 14 | 05, 07 | 19, 21, 33 | Custom file/folder and system graphics exist; complete per-format family and visual approval remain. |
 
-## Requirements cross-check
+## Later user requirements coverage
 
-- Reference and BR-01/02/04: 07, 08, 19; Okuda-era reference, no DS9/Kelvin substitution.
-- Touch BR-03: 02, 06, 09–14; non-touch testing also supported.
-- Hardware BR-05: 10, 17; actual guest data, no fabricated sensors.
-- Native applications BR-06: 02, 12, 15; custom Files/Diagnostics explicitly covered in 09/10.
-- Network BR-07–10: 11; persistent status, audio/visual changes, troubleshooting and speed test.
-- Files BR-11–14: 09; stable drive aliases, metadata, Open/Trash, custom icons and media extension requirements.
-- Spatial/AI-like adaptation: 01, 03–06, 08; equal idle prominence, contextual space, stable behavior, no manual work required.
-- Compact header/Exit/no left rail/Start/taskbar: 12.
-- Single activation, active-title return, maximize/minimize: 02, 06, 12.
-- Basic/Advanced Arrange and locked normal geometry: 13.
-- Desktop/Console setting: 12, 16.
-- Pointer corruption and VM compatibility: 17.
-- Fedora-only eventual desktop role: 02, 15, 18.
+- Image side-preview/properties and expanded viewer: 08, 16, 17, 21; video preview/play/seek/shared state: 08, 16, 21, 31.
+- Simultaneous touch desktop; saved former page/desktop mode: 08–11, 13, 16, 24, 28. Desktop option must retain desktop semantics.
+- Roughly equal useful idle areas, minimal gaps, central sentient-wallpaper emblem with protected information: 09, 11, 15–20, 33.
+- Context-sensitive space that feels anticipated, with responsive internal reflow and no routine manual adjustment: 13, 15–18, 21–23.
+- One activation only, active-title return home, meaningful maximize/minimize, hidden panels non-targetable, zoom rather than abrupt OS-like jumps: 11, 14, 18, 24.
+- Basic drag/drop swap; Basic dropdown → Advanced move/resize; manipulation only in Arrange; Done/Cancel/Auto Fit: 11, 25.
+- No left rail; LCARS Start/taskbar; compact identity/header with rightmost Exit; infrequent actions in settings: 10, 11, 24.
+- Custom Files and Diagnostics interfaces: 05–08, 21, 22. BRD names no other apps; native applications retain their own windows under the current architecture.
+- Faithful screenshot-led rails/elbows, segmented colors, typography, readable panel content and coordinated emblem motion: 07–11, 16, 18–20, 33.
+- Cursor disappearance/corruption: 07 mitigation, 29 unresolved hardware gate; occasional focused-widget warning: 31 software fix verified.
+- Repeatable install and architecture/runtime explanation: 00, 02, 30, 31. Distribution/AppImage was discussed, not built or added as an already-completed requirement.
+
+## Remaining-work register — preserve these at handoff
+
+1. Step 19 and Step 33: user visual acceptance, final screenshot comparison and polish across home/focused/media/menu/error states.
+2. Step 26a: real touch tap/scroll/drag and on-screen keyboard; keyboard/mouse/Xvfb are supplementary evidence only.
+3. Step 27c: arbitrary external-window spatial embedding/reflow remains unsatisfied; resolve architecture or obtain explicit scope decision, never silently waive.
+4. Step 28b and Step 21: permission-denied UI, removed files/drives, symlinks, unsupported codecs, large folders and robust recovery evidence.
+5. Step 29: real UTM/SPICE/macOS cursor, display/fullscreen/suspend/resume and latency/performance matrix. Kernel-panic observations in the old journal are correlation, not proof of cause.
+6. Step 30c: multi-display/scaling, supported session behavior, recovery and supported-Fedora migration/release decision. Existing install verification does not finalize these.
+7. Step 23c: observed UI cancel/failure test; target audio/notification acceptance; BR-09 resolve/repair workflow decision and truthful state-source consistency.
+8. BR-14 completeness and physical storage/application-launch acceptance remain in the cross-check; do not erase them behind broad VERIFIED labels.
+9. Step 31e: GitHub authentication/write permission then safe separate-branch publication; no force-push over unrelated main. Step 31f: Calculator rate TLS warning intentionally unresolved per user trust decision.
+10. Step 34: complete final scenario/BRD/addition coverage, source/install/recovery review and version/evidence handoff. No final project completion claim yet.
+
+## Final scenario matrix — final acceptance pending
+
+All six systems together; image selection/side properties; video play/seek/expand; focus/return retaining state; minimize/restore/repack; speed test while browsing; actual offline/recovery and audible alerts; keyboard opening; repeated viewport changes; Basic swaps; Advanced move/resize/Cancel; Desktop/Console persistence; restart and damaged state; removed drives; unsupported media; native launch/return; UTM re-entry/cursor; touch-only journey; reduced motion/accessibility; optional session recovery. Historical individual passes do not constitute a new final pass.
+
+## Six-agent plan linkage
+
+The Mac folder /Users/Vontrell/Documents/LCARS-Project-Plan-2026-10-27 contains original BRD, before/after tracker, crosswalk, requirements coverage, dependency runbook, effort review and six agent assignment files. R tasks reconstruct how to deliver/verify original requirements from an empty project; F tasks cover later refinement. These are planned ownership assignments, not instructions to redo working code. In the current project, inspect evidence and implement only remaining gaps. The original-requirements gate precedes starting F tasks in a new execution; historical work actually overlapped and is recorded honestly above. No agents are launched by this documentation task.
 
 ## Per-response journal template
 
-Date / step and subtask IDs:
-Before-change status and intended scope:
-Files and relevant baseline commit:
+Date / current step and subtask IDs:
+Before-change status / intended scope / files / baseline:
 Changes actually made:
 Verification commands / observed UI / evidence paths:
-State: CURRENTLY WORKING ON | IMPLEMENTED | VERIFIED | FINALIZED | BLOCKED
-Known failures / unverified behavior:
-Exact next action / safe resume instructions:
-Commit/export reference (if applicable):
+State / failures / unverified behavior:
+Exact next action / safe resume / commit-export reference:
 
-## Journal
+## Preserved historical journal — LEGACY STEP NUMBERING
+
+The following entries are preserved verbatim from the pre-reconstruction tracker. Resolve their Step IDs through the crosswalk above; they are not duplicate current milestones. Apparent old “next” statuses are historical checkpoints superseded by later entries/current checklist. Other project docs and source comments intentionally keep legacy IDs for provenance.
+
 
 2026-10-07 / Step 00: Tracker drafted and second-pass reviewed for dependency order, coverage, unambiguous states and interruption recovery. Installation/read-back completed; Step 00 finalized. Quality assessment is a planning review, not evidence that implementation is finished.
 
@@ -435,3 +692,40 @@ Step 19 is visual and motion polish whose acceptance is the user's judgement aga
 2026-10-24 / Runtime repair IMPLEMENTED: reproduced the exact gtk_widget_is_ancestor critical with focused Files row removal under G_DEBUG=fatal-criticals. Clear root focus before removing dynamic widget subtrees. Regression now passes, including repeated directory navigation and panel lifecycle. User explicitly declined system trust changes; leave Calculator ECB TLS warning documented and trust untouched. CURRENTLY WORKING ON final full verification, release installation and push preparation.
 
 2026-10-24 / Repair verification VERIFIED: final-verify.log records all ordinary and explicit GTK checks passing. Release installer succeeded. Trust unchanged per user decision. Publication authentication-dependent; no remote push. Evidence exported under Mac Projects/LCARS-Exchange/fix-2026-10-24.
+
+## Reconstruction journal — CURRENT STEP NUMBERING
+
+2026-10-27 / Step 32 CURRENTLY WORKING ON: read original BRD, setup/export logs, earliest/current Git history, project modules and documentation. Added Steps 00–11, shifted legacy plan via complete crosswalk, retained original journal and unfinished acceptance. No application code or runtime setting changed. Next: install/read-back reconstructed tracker, deliver six-agent plan and validate coverage/effort/dependencies.
+
+2026-10-27 / Step 32 FINALIZED: reconstructed Steps 00–11 before legacy tracker, shifted all active legacy milestone/subtask/dependency IDs with crosswalk, preserved all legacy statuses and verbatim journal. Delivered requirements/refinement assignments for six consistent domains, with prerequisites, handoffs, verification, current states and balanced effort per phase. Reviewed BR-01–14 and later user additions, checked acyclic global phase graph and documented uncertainty/high-risk scope. Application source/build/style/script hashes unchanged; no program tests rerun. Final acceptance remains Step 34, not this documentation completion. Folder: /Users/Vontrell/Documents/LCARS-Project-Plan-2026-10-27.
+
+2026-10-27 / Step 32e–32f CURRENTLY WORKING ON: user requests task/BR-to-code maps appended to each of the six Mac agent files, and thorough explanatory comments throughout existing project. Scope: comments only in maintained Rust source, GTK stylesheet and shell/build configuration where helpful; no executable statements, signatures, constants, dependencies or behavior changes. Explain inputs/outputs, callers, reusable helpers, worker/GTK boundaries and current limitations. Generate line references after annotations are final. Preserve prior history reconstruction and backups. Verification: compare Rust non-comment token streams and non-Rust non-comment contents against saved snapshot; cargo fmt/build/Clippy/tests; code-map symbol/line validation. Next: read all maintained modules/scripts, annotate and audit locally, then apply with unchanged-baseline guards and export documentation/source snapshot.
+
+2026-10-27 / Step 32e–32f FINALIZED: delivered source explanations and all six task/BR maps with 186-function index and source snapshots. Scope/validation details for the separately authorized review corrections are in docs/CODE_REFERENCE.md and the Mac validation report. Original project acceptance gates remain unchanged; no new commit/push.
+
+2026-10-27 / Step 30 CURRENTLY WORKING ON, resumed. Reconciled state: ARM64 AppImage and receipt present in dist/. The x86-64 matrix run did not stall in Rust compilation; it compiled the binary, assembled the AppDir and passed LCARS_RUNTIME_OK under QEMU, then failed with ENOEXEC executing appimagetool-x86_64.AppImage (/tmp/lcars-appimage-matrix.log). Root cause confirmed: AppImages carry the type marker AI\x02 in ELF padding bytes 8-10, and the qemu-x86_64 binfmt mask requires those bytes to be zero, so foreign AppImages are refused while plain foreign ELF helpers run. Native ARM64 never passes through binfmt, which is why it succeeded. Verified on native ARM64 that a copy with the marker cleared still extracts and starts AppRun, so the runtime does not read it. Fix scope: packaging/prepare.py only, plus docs/APPIMAGE.md. Execute the real file first; only on ENOEXEC run a private copy with the 3 marker bytes cleared. Published artifacts are never modified. Next: rerun full matrix, verify both receipts, export to /Users/Vontrell/Documents/LCARS-AppImages.
+
+2026-10-27 / Step 30 AppImage packaging supplement VERIFIED. One command, ./scripts/prepare-appimage.sh, produced both images in a single run, MATRIX_EXIT=0 (/tmp/lcars-appimage-matrix3.log, exported as evidence/matrix-build-2026-10-27.log).
+Fix: packaging/prepare.py gained launchable(). Under QEMU user-mode emulation the kernel refuses any foreign AppImage because its AI\x02 marker sits in ELF padding the binfmt mask requires to be zero; Python surfaced this as ENOEXEC on the fork/exec path and as exit 127 via posix_spawn, and the first version of the fix only caught the former. The probe now forces the fork/exec path, treats either signal as a refusal, runs a private marker-cleared copy, and requires that copy to pass --appimage-version so a genuinely broken tool still fails. Native ARM64 executes the real files unchanged. docs/APPIMAGE.md documents the behaviour.
+Evidence: aarch64 and x86_64 each passed LCARS_RUNTIME_OK on the extracted image and both isolated GUI smoke profiles (clean defaults; retained preferences and layout byte-identical). Unpacked binaries identify as ARM aarch64 and x86-64 respectively, so neither is a relabelled build. Published images retain their AI\x02 marker and no emulation copies remain in dist/. Receipt SHA-256 matches each file, before and after export to the Mac. Both receipts record glibc 2.41 (Fedora 42 baseline) and source commit 10592b0 plus the working-tree state. 40 Rust tests pass; no application source changed.
+aarch64 2da0e592467e5f04b0a0ee78293d35d9ca5878b3c7cd8316fb093f00725c1356 (51.5 MB)
+x86_64  281590dedb4a0a73fef7c5a570a825c00d814992a445586f1c4d345c5297f4cd (55.6 MB)
+Not verified here: real FUSE mounting, desktop integration, sound, NetworkManager and hardware graphics on an actual recipient machine. Neither image runs on this Fedora 38 development VM, whose glibc 2.37 is below the declared baseline; that is the documented design, not a defect.
+
+2026-10-27 / Step 30 legacy AppImage baseline CURRENTLY WORKING ON. User asked for an additional build specifically for older Fedora systems. Scope: a Fedora 38 baseline (glibc 2.37, GTK 4.10) pair for aarch64 and x86_64, produced by the same scripts/prepare-appimage.sh behind a new option, with distinct filenames and separate per-baseline Cargo targets so no Fedora 42-linked binary is reused. Fedora 42 outputs, names and default behaviour stay unchanged. Files: scripts/prepare-appimage.sh, packaging/build-matrix.sh, packaging/Containerfile, packaging/prepare.py, docs/APPIMAGE.md. Verification: matrix exit 0, receipts record glibc 2.37, and the image is launched directly on this Fedora 38 VM with real FUSE.
+
+2026-10-27 / Step 30 legacy AppImage baseline VERIFIED. scripts/prepare-appimage.sh --legacy built a Fedora 38 pair in one run, MATRIX_EXIT=0 (/tmp/lcars-appimage-legacy.log, exported as evidence/legacy-fedora38-build-2026-10-27.log). --everything builds all four.
+Changes: Containerfile takes FEDORA_RELEASE (default 42) and installs through dnf-install, which falls back to archives.fedoraproject.org when an end-of-life release leaves the mirror network. build-matrix.sh reads LCARS_FEDORA_RELEASE, labels non-default baselines, and gives each its own Cargo target (target/appimage-matrix/fedora38-ARCH) so a binary linked against newer glibc is never reused. prepare.py adds the label to names, locks and the receipt. Fedora 42 names, cache paths and default behaviour are unchanged; its existing images were not rebuilt.
+Evidence: both legacy receipts record glibc 2.37, both pass LCARS_RUNTIME_OK and both smoke profiles, unpacked binaries identify as ARM aarch64 and x86-64, markers intact, checksums match receipts before and after export. Beyond the container smoke test, smoke.py was also run directly on this Fedora 38 VM (glibc 2.37) against the fedora38-aarch64 file through real FUSE without extract-and-run; both profiles passed. The Fedora 42 image fails on the same VM with GLIBC_2.38 not found, which is the gap this build closes.
+fedora38-aarch64 sha256 recorded in dist/*.json; 41.2 MB. fedora38-x86_64 42.1 MB.
+Not verified: the x86-64 legacy image on real Intel/AMD Fedora hardware (only under QEMU), and Fedora releases older than 38. Fedora 38 is end-of-life, so its bundled libraries receive no further security updates.
+
+2026-10-27 / Step 30 best-effort AppImage default CURRENTLY WORKING ON. User request: running scripts/prepare-appimage.sh with no options should attempt all four images, and when one cannot be built for a known reason, say why and move on to the next. Scope: new packaging/lib.sh (preflight checks and failure classification), packaging/build-matrix.sh (per-target continue, per-target logs, summary), scripts/prepare-appimage.sh (default = all four, final summary), docs. --all, --legacy and --native keep their meanings. Verification: function-level tests of every preflight reason and failure classification, a forced skip run, then a real default run.
+
+2026-11-28 / GitHub batch update CURRENTLY WORKING ON: selected origin/LCARSS (00a9dcf, November 26) as the newest source batch; main and lcars-desktop are older. Saved the complete maintained source plus untracked files before switching, retained original branch and stash. Latest upstream tracker is archived at /home/fedora/lcars-update-backups/2026-11-28/WORK_TRACKER-upstream.md; this reconstructed timeline remains authoritative. Restored locally developed AppImage files and documentation without applying older Rust source over the latest batch. Previously documented tests are historical until rerun.
+
+2026-11-28 / Update verification scope: upstream builds but test compilation fails because two ui.rs Preferences literals omit seven new fields. CURRENTLY WORKING ON minimal test-default repair, rustfmt normalization and locked build/test/Clippy plus explicit GTK parser and lifecycle checks. No new feature work or settings reset.
+
+2026-11-28 / Latest batch verification: 40 ordinary tests, strict Clippy and native GTK stylesheet parsing pass after adding default fields to two test Preferences initializers; formatting normalized. Existing lifecycle test fails at file_details.unwrap(): upstream deliberately leaves metadata and media preview disconnected (FileItem.details and media_preview marked retained for future/optional use). This is a known upstream feature regression relative to the original BRD, not a successful full workflow check. Do not weaken the test or claim full acceptance. Next: isolated app launch, release installation, settings integrity and final handoff; restoring preview functionality is separate from importing the requested design.
+
+2026-11-28 / Update handoff: installed latest release to /home/fedora/.local/bin/lcars-desktop. Source at the original RustRover path. Source snapshot exported for Mac access; upstream Files regression remains explicit. AppImages were preserved, not rebuilt from this newer source.

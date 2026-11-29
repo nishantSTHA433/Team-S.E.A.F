@@ -1,3 +1,6 @@
+// REQUEST HISTORY 2026-11-29: Q02 Q08. Assigned review: Agent 3 Sneha; Agent 2 Ben.
+// Codex responsive overview foundation; Claude continuation by user attribution. Inferred continuation intent: keep real instrument summaries readable at small sizes and expose diagnostic detail when space permits.
+// Recorded requests and explicitly inferred prompts: docs/REVISION_HISTORY.md.
 // Mixed provenance: Codex overview baseline; Claude AI continuation (user-attributed)
 // refined open-sided instruments and reference styling. See docs/WORK_PROVENANCE.md.
 //! Home instruments lay out at native pixels. No full-page thumbnail scaling.

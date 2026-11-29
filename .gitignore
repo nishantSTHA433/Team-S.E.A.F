@@ -5,3 +5,7 @@
 /.model01-backup/
 /.responsive04-backup/
 /.visual-round*-backup/
+
+# Generated distribution artifacts and Python packaging bytecode.
+/dist/
+/packaging/__pycache__/
