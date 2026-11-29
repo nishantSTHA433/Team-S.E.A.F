@@ -2414,6 +2414,7 @@ mod gtk_adapter_tests {
             sound: false,
             reduced_motion: true,
             workspace_mode: false,
+            ..Preferences::default()
         }
         .save()
         .unwrap();
@@ -2579,6 +2580,7 @@ mod gtk_adapter_tests {
             sound: false,
             reduced_motion: true,
             workspace_mode: false,
+            ..Preferences::default()
         }));
         let (host, navigate, mode) = console::build(&pages, &prefs, data.clone());
         window.set_child(Some(&host));
