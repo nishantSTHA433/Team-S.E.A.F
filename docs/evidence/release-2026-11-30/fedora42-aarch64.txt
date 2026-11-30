@@ -1,0 +1,106 @@
+time="2026-11-30T03:08:21-08:00" level=error msg="Refreshing container cc4f3a71675f3a3cf3003c0877c535bc508ad3fab4ecc7c7d88485d54d5b6d0a: retrieving temporary directory for container cc4f3a71675f3a3cf3003c0877c535bc508ad3fab4ecc7c7d88485d54d5b6d0a: no such container"
+STEP 1/7: FROM registry.fedoraproject.org/fedora:42
+Trying to pull registry.fedoraproject.org/fedora:42...
+Getting image source signatures
+Copying blob sha256:a7b90e6619035065993b1029c4d4d1088aba1ec9378585de01daa5d8f665a29b
+Copying config sha256:36c733c50e07ae9840ae6982fbbc032ecb48f2f68f4316942fef9026bf78e0d5
+Writing manifest to image destination
+STEP 2/7: RUN printf '%s\n' '#!/bin/sh'     'dnf -y install "$@" && exit 0'     'sed -i -e "s|^metalink=|#metalink=|" -e "s|^#baseurl=http://download.example/pub/fedora/linux|baseurl=https://archives.fedoraproject.org/pub/archive/fedora/linux|" /etc/yum.repos.d/fedora*.repo'     'dnf -y install "$@"' > /usr/local/bin/dnf-install && chmod 755 /usr/local/bin/dnf-install
+--> Using cache e2288e636be7abf27cb9450b92f6ad4ad53a3501c0a3ad7960d6e949a554fc07
+--> e2288e636be7
+STEP 3/7: RUN dnf-install gcc gcc-c++ make pkgconf-pkg-config gtk4-devel python3 git     curl binutils findutils coreutils gdk-pixbuf2 glib-networking dconf     gstreamer1 gstreamer1-plugins-base gstreamer1-plugins-good     libcanberra-gtk3 libcanberra sound-theme-freedesktop     adwaita-icon-theme vernnobile-oswald-fonts NetworkManager iproute     procps-ng util-linux squashfs-tools xorg-x11-server-Xvfb     && dnf clean all
+--> Using cache ed785cadf9084dcb6b6a4ebf7befa0a017d27a193a8d53465f5d037d663d3b43
+--> ed785cadf908
+STEP 4/7: RUN curl --fail --location --proto '=https' --tlsv1.2 https://sh.rustup.rs -o /tmp/rustup-init.sh     && sh /tmp/rustup-init.sh -y --profile minimal --default-toolchain none     && rm /tmp/rustup-init.sh
+--> Using cache 642d546192b49243fabed616e64354d60a76f21593484ab688779a3f3cd78594
+--> 642d546192b4
+STEP 5/7: ENV PATH=/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+--> Using cache fa299a36ec67f11c7194b9606e777aced662e348c464eb3164e4809c423b19c3
+--> fa299a36ec67
+STEP 6/7: WORKDIR /src
+--> Using cache 7f6eea73155f4cd7f0920cff6019f30f09788b7913cce1159bcb97eba9a3bdb6
+--> 7f6eea73155f
+STEP 7/7: RUN dnf-install file dbus-daemon desktop-file-utils && dnf clean all
+--> Using cache bd049fd77113608b4609683ef2f523ea7a230c9879f344cce74855ce98cae64d
+COMMIT localhost/lcars-appimage-builder:fedora42-aarch64
+--> bd049fd77113
+Successfully tagged localhost/lcars-appimage-builder:fedora42-aarch64
+bd049fd77113608b4609683ef2f523ea7a230c9879f344cce74855ce98cae64d
+   Compiling lcars-desktop v0.1.0 (/src)
+    Finished `release` profile [optimized] target(s) in 4.71s
+curl 8.11.1 (aarch64-redhat-linux-gnu) libcurl/8.11.1 OpenSSL/3.2.6 zlib/1.3.1.zlib-ng brotli/1.2.0 libidn2/2.3.8 libpsl/0.21.5 libssh/0.11.4/openssl/zlib nghttp2/1.64.0 OpenLDAP/2.6.13
+Release-Date: 2024-12-11
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ipfs ipns ldap ldaps mqtt pop3 pop3s rtsp scp sftp smb smbs smtp smtps telnet tftp ws wss
+Features: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets
+LCARS_RUNTIME_OK
+appimagetool, continuous build (git version 854e19e), build 313 built on 2026-10-04 14:57:47 UTC
+WARNING: appstreamcli command is missing, please install it if you want to use AppStream metadata
+Using architecture aarch64
+WARNING: AppStream upstream metadata is missing, please consider creating it
+         in usr/share/metainfo/lcars-console.appdata.xml
+         Please see https://www.freedesktop.org/software/appstream/docs/chap-Quickstart.html#sect-Quickstart-DesktopApps
+         for more information or use the generator at
+         https://docs.appimage.org/packaging-guide/optional/appstream.html#using-the-appstream-generator
+Generating squashfs...
+Parallel mksquashfs: Using 4 processors
+Creating 4.0 filesystem on /src/dist/.appimage-aarch64-86jq8tap/LCARS-Console-0.1.0-aarch64.AppImage, block size 131072.
+
+[=============================================================|] 2662/2662 100%
+
+Exportable Squashfs 4.0 filesystem, zstd compressed, data block size 131072
+	compressed data, compressed metadata, compressed fragments,
+	compressed xattrs, compressed ids
+	duplicates are removed
+Filesystem size 49408.08 Kbytes (48.25 Mbytes)
+	29.11% of uncompressed filesystem size (169755.83 Kbytes)
+Inode table size 18101 bytes (17.68 Kbytes)
+	17.75% of uncompressed inode table size (101974 bytes)
+Directory table size 19180 bytes (18.73 Kbytes)
+	35.73% of uncompressed directory table size (53686 bytes)
+Xattr table size 116 bytes (0.11 Kbytes)
+	61.05% of uncompressed xattr table size (190 bytes)
+Number of duplicate files found 285
+Number of inodes 1797
+Number of files 1554
+Number of fragments 216
+Number of symbolic links 1
+Number of device nodes 0
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 242
+Number of hard-links 0
+Number of ids (unique uids + gids) 1
+Number of uids 1
+	root (0)
+Number of gids 1
+	root (0)
+Embedding ELF...
+Marking the AppImage as executable...
+Embedding MD5 digest
+Success
+
+Please consider submitting your AppImage to AppImageHub, the crowd-sourced
+central directory of available AppImages, by opening a pull request
+at https://github.com/AppImage/appimage.github.io
+/src/dist/.appimage-aarch64-86jq8tap/AppDir should be packaged as /src/dist/.appimage-aarch64-86jq8tap/LCARS-Console-0.1.0-aarch64.AppImage
+curl 8.11.1 (aarch64-redhat-linux-gnu) libcurl/8.11.1 OpenSSL/3.2.6 zlib/1.3.1.zlib-ng brotli/1.2.0 libidn2/2.3.8 libpsl/0.21.5 libssh/0.11.4/openssl/zlib nghttp2/1.64.0 OpenLDAP/2.6.13
+Release-Date: 2024-12-11
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ipfs ipns ldap ldaps mqtt pop3 pop3s rtsp scp sftp smb smbs smtp smtps telnet tftp ws wss
+Features: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets
+LCARS_RUNTIME_OK
+PACKAGED_INSTALL_OK first-run-setup: copied exact image, executable, valid menu entry, app running
+PACKAGED_GUI_OK first-run-setup: windowed, running, settings preserved
+PACKAGED_SHUTDOWN_OK first-run-setup: normal exit
+PACKAGED_GUI_OK installed-menu: windowed, running, settings preserved
+PACKAGED_SHUTDOWN_OK installed-menu: normal exit
+PACKAGED_GUI_OK defaults: windowed, running, settings preserved
+PACKAGED_SHUTDOWN_OK defaults: normal exit
+PACKAGED_GUI_OK retained-preferences: windowed, running, settings preserved
+PACKAGED_SHUTDOWN_OK retained-preferences: normal exit
+PACKAGED_INSTALL_OK update-existing: copied exact image, executable, valid menu entry, app running
+PACKAGED_GUI_OK update-existing: windowed, running, settings preserved
+PACKAGED_SHUTDOWN_OK update-existing: normal exit
+PACKAGED_GUI_OK updated-menu: windowed, running, settings preserved
+PACKAGED_SHUTDOWN_OK updated-menu: normal exit
+X11_WINDOW_ENUMERATION_OK stale windows safely skipped: 0
+READY /src/dist/LCARS-Console-0.1.0-aarch64.AppImage

@@ -1,0 +1,10 @@
+/src/dist/.appimage-aarch64-kesf_ul6/AppDir should be packaged as /src/dist/.appimage-aarch64-kesf_ul6/LCARS-Console-0.1.0-fedora38-aarch64.AppImage
+curl 8.0.1 (aarch64-redhat-linux-gnu) libcurl/8.0.1 OpenSSL/3.0.9 zlib/1.2.13 brotli/1.0.9 libidn2/2.3.4 libpsl/0.21.2 (+libidn2/2.3.4) libssh/0.10.6/openssl/zlib nghttp2/1.52.0
+Release-Date: 2023-03-20
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ldap ldaps mqtt pop3 pop3s rtsp scp sftp smb smbs smtp smtps telnet tftp
+Features: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM NTLM_WB PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets
+LCARS_RUNTIME_OK
+PACKAGED_GUI_OK first-run-setup: windowed, running, settings preserved
+PACKAGED_GUI_OK defaults: windowed, running, settings preserved
+PACKAGED_GUI_OK retained-preferences: windowed, running, settings preserved
+READY /src/dist/LCARS-Console-0.1.0-fedora38-aarch64.AppImage

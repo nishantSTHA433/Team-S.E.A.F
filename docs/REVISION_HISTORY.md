@@ -1,4 +1,4 @@
-# Project Orion reconstructed revision and request history
+# LCARS reconstructed revision and request history
 
 Revision 1.0 — prepared November 29, 2026. This is a retrospective ledger, not a rewritten Git history. No fabricated release numbers, timestamps, approvals, actual working hours or verbatim AI prompts are asserted.
 

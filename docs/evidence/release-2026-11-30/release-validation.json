@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-30",
+  "scope": "Installation/distribution only",
+  "artifacts": [
+    {
+      "file": "LCARS-Console-0.1.0-aarch64.AppImage",
+      "sha256": "f2786ab9030c9826ae3c009ed1f096db34470d61a998e04f82402bd54875f31b",
+      "architecture": "aarch64",
+      "glibc_baseline": [
+        "glibc",
+        "2.41"
+      ],
+      "source_commit": "2539ed640d58b9da2a1cd74031a0f4b3f2d403cf",
+      "runtime": "pass",
+      "installation_phases": 6,
+      "normal_shutdowns": 6
+    },
+    {
+      "file": "LCARS-Console-0.1.0-x86_64.AppImage",
+      "sha256": "1efafae3cd35254666df9d0935280582de4d1daa4ae61f46271fd9009a3bd506",
+      "architecture": "x86_64",
+      "glibc_baseline": [
+        "glibc",
+        "2.41"
+      ],
+      "source_commit": "2539ed640d58b9da2a1cd74031a0f4b3f2d403cf",
+      "runtime": "pass",
+      "installation_phases": 6,
+      "normal_shutdowns": 6
+    },
+    {
+      "file": "LCARS-Console-0.1.0-fedora38-aarch64.AppImage",
+      "sha256": "013b015463abd7b43f5c3f1bd18c172a8e8b52c683167a083e8bedc4ab9baeb0",
+      "architecture": "aarch64",
+      "glibc_baseline": [
+        "glibc",
+        "2.37"
+      ],
+      "source_commit": "2539ed640d58b9da2a1cd74031a0f4b3f2d403cf",
+      "runtime": "pass",
+      "installation_phases": 6,
+      "normal_shutdowns": 6
+    },
+    {
+      "file": "LCARS-Console-0.1.0-fedora38-x86_64.AppImage",
+      "sha256": "b7b5e4fc25c3d12d19c871f679438608c2d652f25b892b8d144415933e9715a7",
+      "architecture": "x86_64",
+      "glibc_baseline": [
+        "glibc",
+        "2.37"
+      ],
+      "source_commit": "2539ed640d58b9da2a1cd74031a0f4b3f2d403cf",
+      "runtime": "pass",
+      "installation_phases": 6,
+      "normal_shutdowns": 6
+    }
+  ],
+  "limits": [
+    "x86_64 tested under QEMU, not physical x86 hardware",
+    "Privileged polkit/dnf transaction not exercised on recipient hardware"
+  ],
+  "source_sha256": {
+    "src/attention.rs": "fc8b390630f8819002fcd745ea3ce9d829b60720f46a897d0ed2e3bec1a09e6c",
+    "src/console.rs": "42642098f0b4dfd95ee36adead76ffa61fd12b84663e959cc3084cd5582de79d",
+    "src/layout.rs": "cccf0cb865776f9ba37d34ff0ab109428b1037f99333e939b495d755da83ed5a",
+    "src/lib.rs": "7b3a31af776e1f88b0e9432d10777cc68d7d66c2de59ebf73aa0caf6691f5739",
+    "src/main.rs": "0bd19b01313ad2fe0ee9c7eb4785831f94569012164ccaa31c58342c9eb31fec",
+    "src/network.rs": "30051a47b3ea1e9dc28e0f8c8df13cd0bf1e95db57a860263a4b8aaa9631b0d0",
+    "src/overview.rs": "ca918b36e9b98fd362892733c95cc667932e864487d1a096fb374f4b705a5242",
+    "src/services.rs": "00dac6a4b1d203ee028845a2d07480ba6cf368c5bf4cb9a83d5c6994c69f0e4e",
+    "src/setup.rs": "474eb1a115efc8d245bc6915965345206b1213bdb2887f4381cfe906a1e6d889",
+    "src/theme.rs": "a049569021ee08adbc2941d4d7c58fe08b238900ecf96b4a43a66b605506cbae",
+    "src/tools.rs": "3b2c69982593dd055ca80739226567212d21a53a2172f0cf5106f6457e06ade3",
+    "src/ui.rs": "43d8b480ee2c2af0d11644f4a3ec2867042ffd47edc4a9bd34ef8b3c6783d897",
+    "src/workspace.rs": "967bbca988e7af2d888544b1ccad963a580b66cccf256ca16ad8aad42e7bbfff"
+  }
+}

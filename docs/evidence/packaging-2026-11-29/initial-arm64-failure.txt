@@ -1,0 +1,29 @@
+Marking the AppImage as executable...
+Embedding MD5 digest
+/src/dist/.appimage-aarch64-j76fh4cv/AppDir should be packaged as /src/dist/.appimage-aarch64-j76fh4cv/LCARS-Console-0.1.0-fedora38-aarch64.AppImage
+Success
+
+Please consider submitting your AppImage to AppImageHub, the crowd-sourced
+central directory of available AppImages, by opening a pull request
+at https://github.com/AppImage/appimage.github.io
+curl 8.0.1 (aarch64-redhat-linux-gnu) libcurl/8.0.1 OpenSSL/3.0.9 zlib/1.2.13 brotli/1.0.9 libidn2/2.3.4 libpsl/0.21.2 (+libidn2/2.3.4) libssh/0.10.6/openssl/zlib nghttp2/1.52.0
+Release-Date: 2023-03-20
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ldap ldaps mqtt pop3 pop3s rtsp scp sftp smb smbs smtp smtps telnet tftp
+Features: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM NTLM_WB PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets
+LCARS_RUNTIME_OK
+PACKAGED_GUI_OK first-run-setup: windowed, running, settings preserved
+PACKAGED_GUI_OK defaults: windowed, running, settings preserved
+Traceback (most recent call last):
+  File "/src/packaging/smoke.py", line 97, in <module>
+    assert proc.poll() is None, "Application exited after mapping"
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: Application exited after mapping
+Traceback (most recent call last):
+  File "/src/packaging/prepare.py", line 266, in <module>
+    run(["python3", ROOT / "packaging/smoke.py", runnable], env=dict(env, APPIMAGE_EXTRACT_AND_RUN="1"))
+  File "/src/packaging/prepare.py", line 38, in run
+    return sp.run([str(a) for a in args], check=True, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '/src/packaging/smoke.py', '/src/dist/.appimage-aarch64-j76fh4cv/LCARS-Console-0.1.0-fedora38-aarch64.AppImage']' returned non-zero exit status 1.

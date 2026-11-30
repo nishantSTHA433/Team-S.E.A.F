@@ -1,0 +1,729 @@
+time="2026-11-30T03:06:11-08:00" level=error msg="Refreshing container cc4f3a71675f3a3cf3003c0877c535bc508ad3fab4ecc7c7d88485d54d5b6d0a: retrieving temporary directory for container cc4f3a71675f3a3cf3003c0877c535bc508ad3fab4ecc7c7d88485d54d5b6d0a: no such container"
+   Compiling lcars-desktop v0.1.0 (/src)
+    Finished `release` profile [optimized] target(s) in 4.56s
+curl 8.0.1 (aarch64-redhat-linux-gnu) libcurl/8.0.1 OpenSSL/3.0.9 zlib/1.2.13 brotli/1.0.9 libidn2/2.3.4 libpsl/0.21.2 (+libidn2/2.3.4) libssh/0.10.6/openssl/zlib nghttp2/1.52.0
+Release-Date: 2023-03-20
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ldap ldaps mqtt pop3 pop3s rtsp scp sftp smb smbs smtp smtps telnet tftp
+Features: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM NTLM_WB PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets
+LCARS_RUNTIME_OK
+appimagetool, continuous build (git version 854e19e), build 313 built on 2026-10-04 14:57:47 UTC
+WARNING: appstreamcli command is missing, please install it if you want to use AppStream metadata
+Using architecture aarch64
+WARNING: AppStream upstream metadata is missing, please consider creating it
+         in usr/share/metainfo/lcars-console.appdata.xml
+         Please see https://www.freedesktop.org/software/appstream/docs/chap-Quickstart.html#sect-Quickstart-DesktopApps
+         for more information or use the generator at
+         https://docs.appimage.org/packaging-guide/optional/appstream.html#using-the-appstream-generator
+Generating squashfs...
+Parallel mksquashfs: Using 4 processors
+Creating 4.0 filesystem on /src/dist/.appimage-aarch64-i9z7e7vf/LCARS-Console-0.1.0-fedora38-aarch64.AppImage, block size 131072.
+[=============================================================-] 4133/4133 100%
+
+Exportable Squashfs 4.0 filesystem, zstd compressed, data block size 131072
+	compressed data, compressed metadata, compressed fragments,
+	compressed xattrs, compressed ids
+	duplicates are removed
+Filesystem size 39383.18 Kbytes (38.46 Mbytes)
+	20.45% of uncompressed filesystem size (192563.59 Kbytes)
+Inode table size 26872 bytes (26.24 Kbytes)
+	15.11% of uncompressed inode table size (177815 bytes)
+Directory table size 35848 bytes (35.01 Kbytes)
+	30.84% of uncompressed directory table size (116242 bytes)
+Xattr table size 95 bytes (0.09 Kbytes)
+	78.51% of uncompressed xattr table size (121 bytes)
+Number of duplicate files found 547
+Number of inodes 3129
+Number of files 2879
+Number of fragments 90
+Number of symbolic links 1
+Number of device nodes 0
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 249
+Number of hard-links 0
+Number of ids (unique uids + gids) 1
+Number of uids 1
+	root (0)
+Number of gids 1
+	root (0)
+Embedding ELF...
+Marking the AppImage as executable...
+Embedding MD5 digest
+Success
+
+Please consider submitting your AppImage to AppImageHub, the crowd-sourced
+central directory of available AppImages, by opening a pull request
+at https://github.com/AppImage/appimage.github.io
+/src/dist/.appimage-aarch64-i9z7e7vf/AppDir should be packaged as /src/dist/.appimage-aarch64-i9z7e7vf/LCARS-Console-0.1.0-fedora38-aarch64.AppImage
+curl 8.0.1 (aarch64-redhat-linux-gnu) libcurl/8.0.1 OpenSSL/3.0.9 zlib/1.2.13 brotli/1.0.9 libidn2/2.3.4 libpsl/0.21.2 (+libidn2/2.3.4) libssh/0.10.6/openssl/zlib nghttp2/1.52.0
+Release-Date: 2023-03-20
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ldap ldaps mqtt pop3 pop3s rtsp scp sftp smb smbs smtp smtps telnet tftp
+Features: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM NTLM_WB PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets
+LCARS_RUNTIME_OK
+Traceback (most recent call last):
+  File "/src/packaging/smoke.py", line 175, in <module>
+    raise RuntimeError(f"Application exited after installation: {log.read()}")
+RuntimeError: Application exited after installation: TREE GtkApplicationWindow visible=true
+TREE  GtkBox visible=true
+TREE   GtkLabel visible=false
+TREE   GtkWindowHandle visible=true
+TREE    GtkBox visible=true
+TREE     GtkBox visible=true
+TREE     GtkLabel visible=true
+TREE     GtkDrawingArea visible=true
+TREE     GtkLabel visible=true
+TREE     GtkButton visible=true
+TREE      GtkLabel visible=true
+TREE   GtkBox visible=true
+TREE    GtkBox visible=true
+TREE     GtkBox visible=true
+TREE      GtkLabel visible=true
+TREE     GtkButton visible=true
+TREE      GtkBox visible=true
+TREE       GtkBox visible=true
+TREE       GtkLabel visible=true
+TREE       GtkLabel visible=true
+TREE     GtkButton visible=true
+TREE      GtkBox visible=true
+TREE       GtkBox visible=true
+TREE       GtkLabel visible=true
+TREE       GtkLabel visible=false
+TREE     GtkButton visible=true
+TREE      GtkBox visible=true
+TREE       GtkBox visible=true
+TREE       GtkLabel visible=true
+TREE       GtkLabel visible=false
+TREE     GtkButton visible=true
+TREE      GtkBox visible=true
+TREE       GtkBox visible=true
+TREE       GtkLabel visible=true
+TREE       GtkLabel visible=false
+TREE     GtkButton visible=true
+TREE      GtkBox visible=true
+TREE       GtkBox visible=true
+TREE       GtkLabel visible=true
+TREE       GtkLabel visible=false
+TREE     GtkButton visible=true
+TREE      GtkBox visible=true
+TREE       GtkBox visible=true
+TREE       GtkLabel visible=true
+TREE       GtkLabel visible=false
+TREE     GtkButton visible=true
+TREE      GtkLabel visible=true
+TREE    GtkStack visible=true
+TREE     GtkStack visible=true
+TREE      GtkScrolledWindow visible=true
+TREE       GtkViewport visible=true
+TREE        GtkBox visible=true
+TREE         GtkBox visible=true
+TREE          GtkLabel visible=true
+TREE          GtkBox visible=true
+TREE          GtkBox visible=true
+TREE          GtkBox visible=true
+TREE         GtkLabel visible=true
+TREE         GtkBox visible=true
+TREE          GtkDrawingArea visible=true
+TREE          GtkBox visible=true
+TREE           GtkLabel visible=true
+TREE           GtkLabel visible=true
+TREE           GtkProgressBar visible=true
+TREE            GtkGizmo visible=true
+TREE             GtkGizmo visible=true
+TREE           GtkLabel visible=true
+TREE           GtkProgressBar visible=true
+TREE            GtkGizmo visible=true
+TREE             GtkGizmo visible=true
+TREE           GtkLabel visible=true
+TREE           GtkProgressBar visible=true
+TREE            GtkGizmo visible=true
+TREE             GtkGizmo visible=true
+TREE          GtkBox visible=true
+TREE           GtkLabel visible=true
+TREE           GtkLabel visible=true
+TREE           GtkLabel visible=true
+TREE           GtkLabel visible=true
+TREE          GtkBox visible=true
+TREE           GtkLabel visible=true
+TREE           GtkDrawingArea visible=true
+TREE           GtkLabel visible=true
+TREE         GtkGrid visible=true
+TREE          GtkBox visible=true
+TREE           GtkLabel visible=true
+TREE           GtkLabel visible=true
+TREE           GtkProgressBar visible=true
+TREE            GtkGizmo visible=true
+TREE             GtkGizmo visible=true
+TREE          GtkBox visible=true
+TREE           GtkLabel visible=true
+TREE           GtkLabel visible=true
+TREE           GtkProgressBar visible=true
+TREE            GtkGizmo visible=true
+TREE             GtkGizmo visible=true
+TREE          GtkBox visible=true
+TREE           GtkLabel visible=true
+TREE           GtkLabel visible=true
+TREE           GtkProgressBar visible=false
+TREE            GtkGizmo visible=false
+TREE             GtkGizmo visible=false
+TREE          GtkBox visible=true
+TREE           GtkLabel visible=true
+TREE           GtkLabel visible=true
+TREE           GtkProgressBar visible=false
+TREE            GtkGizmo visible=false
+TREE             GtkGizmo visible=false
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE      GtkScrolledWindow visible=true
+TREE       GtkViewport visible=true
+TREE        GtkBox visible=true
+TREE         GtkBox visible=true
+TREE          GtkLabel visible=true
+TREE          GtkBox visible=true
+TREE          GtkBox visible=true
+TREE          GtkBox visible=true
+TREE         GtkLabel visible=true
+TREE         GtkBox visible=true
+TREE          GtkLabel visible=true
+TREE          GtkLabel visible=true
+TREE          GtkLabel visible=true
+TREE         GtkBox visible=true
+TREE          GtkButton visible=true
+TREE           GtkLabel visible=true
+TREE          GtkButton visible=true
+TREE           GtkLabel visible=true
+TREE          GtkButton visible=true
+TREE           GtkLabel visible=true
+TREE          GtkEntry visible=true
+TREE           GtkText visible=true
+TREE          GtkButton visible=true
+TREE           GtkLabel visible=true
+TREE         GtkSearchEntry visible=true
+TREE          GtkImage visible=true
+TREE          GtkText visible=true
+TREE           GtkLabel visible=true
+TREE          GtkImage visible=true
+TREE         GtkBox visible=true
+TREE          GtkButton visible=true
+TREE           GtkLabel visible=true
+TREE          GtkButton visible=true
+TREE           GtkLabel visible=true
+TREE          GtkButton visible=true
+TREE           GtkLabel visible=true
+TREE          GtkButton visible=true
+TREE           GtkLabel visible=true
+TREE         GtkBox visible=true
+TREE         GtkLabel visible=true
+TREE         GtkBox visible=true
+TREE          GtkBox visible=true
+TREE           GtkBox visible=true
+TREE            GtkLabel visible=true
+TREE            GtkLabel visible=true
+TREE           GtkScrolledWindow visible=true
+TREE            GtkViewport visible=true
+TREE             GtkListBox visible=true
+TREE            GtkScrollbar visible=true
+TREE             GtkRange visible=true
+TREE              GtkGizmo visible=true
+TREE               GtkGizmo visible=true
+TREE            GtkScrollbar visible=true
+TREE             GtkRange visible=true
+TREE              GtkGizmo visible=true
+TREE               GtkGizmo visible=true
+TREE          GtkBox visible=true
+TREE           GtkLabel visible=true
+TREE           GtkButton visible=true
+TREE            GtkLabel visible=true
+TREE           GtkButton visible=true
+TREE            GtkLabel visible=true
+TREE           GtkButton visible=true
+TREE            GtkLabel visible=true
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE      GtkScrolledWindow visible=true
+TREE       GtkViewport visible=true
+TREE        GtkBox visible=true
+TREE         GtkBox visible=true
+TREE          GtkLabel visible=true
+TREE          GtkBox visible=true
+TREE          GtkBox visible=true
+TREE          GtkBox visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkBox visible=true
+TREE          GtkButton visible=true
+TREE           GtkLabel visible=true
+TREE          GtkButton visible=true
+TREE           GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkScrolledWindow visible=true
+TREE          GtkViewport visible=true
+TREE           GtkBox visible=true
+TREE            GtkLabel visible=true
+TREE          GtkScrollbar visible=true
+TREE           GtkRange visible=true
+TREE            GtkGizmo visible=true
+TREE             GtkGizmo visible=true
+TREE          GtkScrollbar visible=true
+TREE           GtkRange visible=true
+TREE            GtkGizmo visible=true
+TREE             GtkGizmo visible=true
+TREE         GtkLabel visible=true
+TREE         GtkBox visible=true
+TREE          GtkLabel visible=true
+TREE          GtkLabel visible=true
+TREE          GtkBox visible=true
+TREE           GtkButton visible=true
+TREE            GtkLabel visible=true
+TREE           GtkButton visible=true
+TREE            GtkLabel visible=true
+TREE          GtkLabel visible=true
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE      GtkScrolledWindow visible=true
+TREE       GtkViewport visible=true
+TREE        GtkBox visible=true
+TREE         GtkBox visible=true
+TREE          GtkLabel visible=true
+TREE          GtkBox visible=true
+TREE          GtkBox visible=true
+TREE          GtkBox visible=true
+TREE         GtkLabel visible=true
+TREE         GtkSearchEntry visible=true
+TREE          GtkImage visible=true
+TREE          GtkText visible=true
+TREE           GtkLabel visible=true
+TREE          GtkImage visible=true
+TREE         GtkLabel visible=true
+TREE         GtkBox visible=true
+TREE          GtkButton visible=true
+TREE           GtkLabel visible=true
+TREE          GtkLabel visible=true
+TREE         GtkListBox visible=true
+TREE          GtkListBoxRow visible=true
+TREE           GtkButton visible=true
+TREE            GtkLabel visible=true
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE      GtkScrolledWindow visible=true
+TREE       GtkViewport visible=true
+TREE        GtkBox visible=true
+TREE         GtkLabel visible=true
+TREE         GtkBox visible=true
+TREE          GtkLabel visible=true
+TREE          GtkBox visible=true
+TREE           GtkEntry visible=true
+TREE            GtkText visible=true
+TREE             GtkLabel visible=true
+TREE           GtkEntry visible=true
+TREE            GtkText visible=true
+TREE             GtkLabel visible=true
+TREE          GtkLabel visible=true
+TREE          GtkBox visible=true
+TREE           GtkButton visible=true
+TREE            GtkLabel visible=true
+TREE           GtkButton visible=true
+TREE            GtkLabel visible=true
+TREE           GtkButton visible=true
+TREE            GtkLabel visible=true
+TREE           GtkButton visible=true
+TREE            GtkLabel visible=true
+TREE         GtkBox visible=true
+TREE          GtkLabel visible=true
+TREE          GtkLabel visible=true
+TREE          GtkBox visible=true
+TREE           GtkButton visible=true
+TREE            GtkLabel visible=true
+TREE           GtkButton visible=true
+TREE            GtkLabel visible=true
+TREE         GtkBox visible=true
+TREE          GtkLabel visible=true
+TREE          GtkLabel visible=true
+TREE          GtkBox visible=true
+TREE           GtkEntry visible=true
+TREE            GtkText visible=true
+TREE             GtkLabel visible=true
+TREE           GtkButton visible=true
+TREE            GtkLabel visible=true
+TREE          GtkScrolledWindow visible=true
+TREE           GtkTextView visible=true
+TREE           GtkScrollbar visible=true
+TREE            GtkRange visible=true
+TREE             GtkGizmo visible=true
+TREE              GtkGizmo visible=true
+TREE           GtkScrollbar visible=true
+TREE            GtkRange visible=true
+TREE             GtkGizmo visible=true
+TREE              GtkGizmo visible=true
+TREE         GtkButton visible=true
+TREE          GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkScrolledWindow visible=true
+TREE          GtkViewport visible=true
+TREE           GtkBox visible=true
+TREE          GtkScrollbar visible=true
+TREE           GtkRange visible=true
+TREE            GtkGizmo visible=true
+TREE             GtkGizmo visible=true
+TREE          GtkScrollbar visible=true
+TREE           GtkRange visible=true
+TREE            GtkGizmo visible=true
+TREE             GtkGizmo visible=true
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE      GtkScrolledWindow visible=true
+TREE       GtkViewport visible=true
+TREE        GtkBox visible=true
+TREE         GtkBox visible=true
+TREE          GtkLabel visible=true
+TREE          GtkBox visible=true
+TREE          GtkBox visible=true
+TREE          GtkBox visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkButton visible=true
+TREE          GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkButton visible=true
+TREE          GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkBox visible=true
+TREE          GtkLabel visible=true
+TREE          GtkScale visible=true
+TREE           GtkLabel visible=true
+TREE           GtkGizmo visible=true
+TREE            GtkGizmo visible=true
+TREE            GtkGizmo visible=true
+TREE         GtkLabel visible=true
+TREE         GtkCheckButton visible=true
+TREE          GtkBuiltinIcon visible=true
+TREE          GtkLabel visible=true
+TREE         GtkCheckButton visible=true
+TREE          GtkBuiltinIcon visible=true
+TREE          GtkLabel visible=true
+TREE         GtkButton visible=true
+TREE          GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkButton visible=true
+TREE          GtkLabel visible=true
+TREE         GtkButton visible=true
+TREE          GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkCheckButton visible=true
+TREE          GtkBuiltinIcon visible=true
+TREE          GtkLabel visible=true
+TREE         GtkCheckButton visible=true
+TREE          GtkBuiltinIcon visible=true
+TREE          GtkLabel visible=true
+TREE         GtkButton visible=true
+TREE          GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkCheckButton visible=true
+TREE          GtkBuiltinIcon visible=true
+TREE          GtkLabel visible=true
+TREE         GtkCheckButton visible=true
+TREE          GtkBuiltinIcon visible=true
+TREE          GtkLabel visible=true
+TREE         GtkCheckButton visible=true
+TREE          GtkBuiltinIcon visible=true
+TREE          GtkLabel visible=true
+TREE         GtkCheckButton visible=true
+TREE          GtkBuiltinIcon visible=true
+TREE          GtkLabel visible=true
+TREE         GtkButton visible=true
+TREE          GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE         GtkLabel visible=true
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE     GtkBox visible=true
+TREE      GtkBox visible=false
+TREE       GtkButton visible=false
+TREE        GtkLabel visible=false
+TREE       GtkButton visible=false
+TREE        GtkLabel visible=false
+TREE       GtkButton visible=false
+TREE        GtkLabel visible=false
+TREE       GtkButton visible=false
+TREE        GtkLabel visible=false
+TREE       GtkDropDown visible=false
+TREE        GtkToggleButton visible=false
+TREE         GtkBox visible=false
+TREE          GtkStack visible=false
+TREE           GtkLabel visible=false
+TREE           GtkListItemWidget visible=false
+TREE            GtkBox visible=false
+TREE             GtkLabel visible=false
+TREE             GtkImage visible=false
+TREE          GtkBuiltinIcon visible=false
+TREE        GtkPopover visible=false
+TREE         GtkPopoverContent visible=false
+TREE          GtkBox visible=false
+TREE           GtkBox visible=false
+TREE            GtkSearchEntry visible=false
+TREE             GtkImage visible=false
+TREE             GtkText visible=false
+TREE              GtkLabel visible=false
+TREE             GtkImage visible=false
+TREE           GtkScrolledWindow visible=false
+TREE            GtkListView visible=false
+TREE             GtkListItemWidget visible=false
+TREE              GtkBox visible=false
+TREE               GtkLabel visible=false
+TREE               GtkImage visible=false
+TREE             GtkListItemWidget visible=false
+TREE              GtkBox visible=false
+TREE               GtkLabel visible=false
+TREE               GtkImage visible=false
+TREE            GtkScrollbar visible=false
+TREE             GtkRange visible=false
+TREE              GtkGizmo visible=false
+TREE               GtkGizmo visible=false
+TREE            GtkScrollbar visible=false
+TREE             GtkRange visible=false
+TREE              GtkGizmo visible=false
+TREE               GtkGizmo visible=false
+TREE       GtkLabel visible=false
+TREE      GtkBox visible=false
+TREE       GtkButton visible=false
+TREE        GtkLabel visible=false
+TREE       GtkButton visible=false
+TREE        GtkLabel visible=false
+TREE       GtkButton visible=false
+TREE        GtkLabel visible=false
+TREE       GtkButton visible=false
+TREE        GtkLabel visible=false
+TREE       GtkButton visible=false
+TREE        GtkLabel visible=false
+TREE       GtkButton visible=false
+TREE        GtkLabel visible=false
+TREE      GtkScrolledWindow visible=true
+TREE       GtkViewport visible=true
+TREE        GtkOverlay visible=true
+TREE         GtkDrawingArea visible=true
+TREE         GtkFixed visible=true
+TREE          GtkOverlay visible=true
+TREE           GtkDrawingArea visible=true
+TREE           GtkBox visible=true
+TREE            GtkBox visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE            GtkFixed visible=true
+TREE             GtkScrolledWindow visible=true
+TREE              GtkViewport visible=true
+TREE               GtkDrawingArea visible=true
+TREE              GtkScrollbar visible=true
+TREE               GtkRange visible=true
+TREE                GtkGizmo visible=true
+TREE                 GtkGizmo visible=true
+TREE              GtkScrollbar visible=true
+TREE               GtkRange visible=true
+TREE                GtkGizmo visible=true
+TREE                 GtkGizmo visible=true
+TREE           GtkButton visible=true
+TREE           GtkButton visible=false
+TREE            GtkLabel visible=false
+TREE          GtkOverlay visible=true
+TREE           GtkDrawingArea visible=true
+TREE           GtkBox visible=true
+TREE            GtkBox visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE            GtkFixed visible=true
+TREE             GtkScrolledWindow visible=true
+TREE              GtkViewport visible=true
+TREE               GtkDrawingArea visible=true
+TREE              GtkScrollbar visible=true
+TREE               GtkRange visible=true
+TREE                GtkGizmo visible=true
+TREE                 GtkGizmo visible=true
+TREE              GtkScrollbar visible=true
+TREE               GtkRange visible=true
+TREE                GtkGizmo visible=true
+TREE                 GtkGizmo visible=true
+TREE           GtkButton visible=true
+TREE           GtkButton visible=false
+TREE            GtkLabel visible=false
+TREE          GtkOverlay visible=true
+TREE           GtkDrawingArea visible=true
+TREE           GtkBox visible=true
+TREE            GtkBox visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE            GtkFixed visible=true
+TREE             GtkScrolledWindow visible=true
+TREE              GtkViewport visible=true
+TREE               GtkDrawingArea visible=true
+TREE              GtkScrollbar visible=true
+TREE               GtkRange visible=true
+TREE                GtkGizmo visible=true
+TREE                 GtkGizmo visible=true
+TREE              GtkScrollbar visible=true
+TREE               GtkRange visible=true
+TREE                GtkGizmo visible=true
+TREE                 GtkGizmo visible=true
+TREE           GtkButton visible=true
+TREE           GtkButton visible=false
+TREE            GtkLabel visible=false
+TREE          GtkOverlay visible=true
+TREE           GtkDrawingArea visible=true
+TREE           GtkBox visible=true
+TREE            GtkBox visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE            GtkFixed visible=true
+TREE             GtkScrolledWindow visible=true
+TREE              GtkViewport visible=true
+TREE               GtkDrawingArea visible=true
+TREE              GtkScrollbar visible=true
+TREE               GtkRange visible=true
+TREE                GtkGizmo visible=true
+TREE                 GtkGizmo visible=true
+TREE              GtkScrollbar visible=true
+TREE               GtkRange visible=true
+TREE                GtkGizmo visible=true
+TREE                 GtkGizmo visible=true
+TREE           GtkButton visible=true
+TREE           GtkButton visible=false
+TREE            GtkLabel visible=false
+TREE          GtkOverlay visible=true
+TREE           GtkDrawingArea visible=true
+TREE           GtkBox visible=true
+TREE            GtkBox visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE            GtkFixed visible=true
+TREE             GtkScrolledWindow visible=true
+TREE              GtkViewport visible=true
+TREE               GtkDrawingArea visible=true
+TREE              GtkScrollbar visible=true
+TREE               GtkRange visible=true
+TREE                GtkGizmo visible=true
+TREE                 GtkGizmo visible=true
+TREE              GtkScrollbar visible=true
+TREE               GtkRange visible=true
+TREE                GtkGizmo visible=true
+TREE                 GtkGizmo visible=true
+TREE           GtkButton visible=true
+TREE           GtkButton visible=false
+TREE            GtkLabel visible=false
+TREE          GtkOverlay visible=true
+TREE           GtkDrawingArea visible=true
+TREE           GtkBox visible=true
+TREE            GtkBox visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE             GtkButton visible=true
+TREE              GtkLabel visible=true
+TREE            GtkFixed visible=true
+TREE             GtkScrolledWindow visible=true
+TREE              GtkViewport visible=true
+TREE               GtkDrawingArea visible=true
+TREE              GtkScrollbar visible=true
+TREE               GtkRange visible=true
+TREE                GtkGizmo visible=true
+TREE                 GtkGizmo visible=true
+TREE              GtkScrollbar visible=true
+TREE               GtkRange visible=true
+TREE                GtkGizmo visible=true
+TREE                 GtkGizmo visible=true
+TREE           GtkButton visible=true
+TREE           GtkButton visible=false
+TREE            GtkLabel visible=false
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE       GtkScrollbar visible=true
+TREE        GtkRange visible=true
+TREE         GtkGizmo visible=true
+TREE          GtkGizmo visible=true
+TREE   GtkBox visible=true
+TREE    GtkButton visible=true
+TREE     GtkImage visible=true
+TREE    GtkLabel visible=true
+TREE    GtkLabel visible=true
+TREE  GtkBox visible=false
+
+(lcars-desktop:3512): GLib-GIO-WARNING **: 11:06:28.784: unable to send notifications through org.freedesktop.Notifications: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+
+(lcars-desktop:3512): Gtk-CRITICAL **: 11:06:28.811: GtkWindowHandle 0xaaaac96a0540 reports a minimum height of 44, but minimum height for width of 1048576 is 47. Expect overlapping widgets.
+/tmp/appimage_extracted_e17f17e9efd6fa82b2dec4af310ff510/AppRun: line 39:  3512 Trace/breakpoint trap   (core dumped) "$APPDIR/usr/bin/lcars-desktop" "$@"
+
+Traceback (most recent call last):
+  File "/src/packaging/prepare.py", line 266, in <module>
+    run(["python3", ROOT / "packaging/smoke.py", runnable], env=dict(env, APPIMAGE_EXTRACT_AND_RUN="1"))
+  File "/src/packaging/prepare.py", line 38, in run
+    return sp.run([str(a) for a in args], check=True, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '/src/packaging/smoke.py', '/src/dist/.appimage-aarch64-i9z7e7vf/LCARS-Console-0.1.0-fedora38-aarch64.AppImage']' returned non-zero exit status 1.

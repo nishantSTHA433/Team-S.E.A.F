@@ -1,0 +1,79 @@
+   Compiling lcars-desktop v0.1.0 (/src)
+    Finished `release` profile [optimized] target(s) in 5.63s
+curl 8.0.1 (aarch64-redhat-linux-gnu) libcurl/8.0.1 OpenSSL/3.0.9 zlib/1.2.13 brotli/1.0.9 libidn2/2.3.4 libpsl/0.21.2 (+libidn2/2.3.4) libssh/0.10.6/openssl/zlib nghttp2/1.52.0
+Release-Date: 2023-03-20
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ldap ldaps mqtt pop3 pop3s rtsp scp sftp smb smbs smtp smtps telnet tftp
+Features: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM NTLM_WB PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets
+LCARS_RUNTIME_OK
+appimagetool, continuous build (git version 854e19e), build 313 built on 2026-10-04 14:57:47 UTC
+WARNING: appstreamcli command is missing, please install it if you want to use AppStream metadata
+Using architecture aarch64
+WARNING: AppStream upstream metadata is missing, please consider creating it
+         in usr/share/metainfo/lcars-console.appdata.xml
+         Please see https://www.freedesktop.org/software/appstream/docs/chap-Quickstart.html#sect-Quickstart-DesktopApps
+         for more information or use the generator at
+         https://docs.appimage.org/packaging-guide/optional/appstream.html#using-the-appstream-generator
+Generating squashfs...
+Parallel mksquashfs: Using 4 processors
+Creating 4.0 filesystem on /src/dist/.appimage-aarch64-cm34nt4_/LCARS-Console-0.1.0-fedora38-aarch64.AppImage, block size 131072.
+[=============================================================/] 4133/4133 100%
+
+Exportable Squashfs 4.0 filesystem, zstd compressed, data block size 131072
+	compressed data, compressed metadata, compressed fragments,
+	compressed xattrs, compressed ids
+	duplicates are removed
+Filesystem size 39382.22 Kbytes (38.46 Mbytes)
+	20.45% of uncompressed filesystem size (192557.27 Kbytes)
+Inode table size 26876 bytes (26.25 Kbytes)
+	15.11% of uncompressed inode table size (177815 bytes)
+Directory table size 35853 bytes (35.01 Kbytes)
+	30.84% of uncompressed directory table size (116242 bytes)
+Xattr table size 95 bytes (0.09 Kbytes)
+	78.51% of uncompressed xattr table size (121 bytes)
+Number of duplicate files found 547
+Number of inodes 3129
+Number of files 2879
+Number of fragments 90
+Number of symbolic links 1
+Number of device nodes 0
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 249
+Number of hard-links 0
+Number of ids (unique uids + gids) 1
+Number of uids 1
+	root (0)
+Number of gids 1
+	root (0)
+Embedding ELF...
+Marking the AppImage as executable...
+Embedding MD5 digest
+Success
+
+Please consider submitting your AppImage to AppImageHub, the crowd-sourced
+central directory of available AppImages, by opening a pull request
+at https://github.com/AppImage/appimage.github.io
+/src/dist/.appimage-aarch64-cm34nt4_/AppDir should be packaged as /src/dist/.appimage-aarch64-cm34nt4_/LCARS-Console-0.1.0-fedora38-aarch64.AppImage
+curl 8.0.1 (aarch64-redhat-linux-gnu) libcurl/8.0.1 OpenSSL/3.0.9 zlib/1.2.13 brotli/1.0.9 libidn2/2.3.4 libpsl/0.21.2 (+libidn2/2.3.4) libssh/0.10.6/openssl/zlib nghttp2/1.52.0
+Release-Date: 2023-03-20
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ldap ldaps mqtt pop3 pop3s rtsp scp sftp smb smbs smtp smtps telnet tftp
+Features: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM NTLM_WB PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets
+LCARS_RUNTIME_OK
+Traceback (most recent call last):
+  File "/src/packaging/smoke.py", line 175, in <module>
+    raise RuntimeError(f"Application exited after installation: {log.read()}")
+RuntimeError: Application exited after installation: 
+(lcars-desktop:3512): GLib-GIO-WARNING **: 11:02:23.493: unable to send notifications through org.freedesktop.Notifications: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+
+(lcars-desktop:3512): Gtk-CRITICAL **: 11:02:23.517: GtkWindowHandle 0xaaaaef1ea010 reports a minimum height of 44, but minimum height for width of 1048576 is 47. Expect overlapping widgets.
+/tmp/appimage_extracted_0ef2055dd19fac8d1c8adb1f55302b16/AppRun: line 39:  3512 Trace/breakpoint trap   (core dumped) "$APPDIR/usr/bin/lcars-desktop" "$@"
+
+Traceback (most recent call last):
+  File "/src/packaging/prepare.py", line 266, in <module>
+    run(["python3", ROOT / "packaging/smoke.py", runnable], env=dict(env, APPIMAGE_EXTRACT_AND_RUN="1"))
+  File "/src/packaging/prepare.py", line 38, in run
+    return sp.run([str(a) for a in args], check=True, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '/src/packaging/smoke.py', '/src/dist/.appimage-aarch64-cm34nt4_/LCARS-Console-0.1.0-fedora38-aarch64.AppImage']' returned non-zero exit status 1.

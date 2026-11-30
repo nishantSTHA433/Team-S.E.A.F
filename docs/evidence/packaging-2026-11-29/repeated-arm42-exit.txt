@@ -1,0 +1,14 @@
+PACKAGED_INSTALL_OK first-run-setup: copied exact image, executable, valid menu entry, app running
+PACKAGED_GUI_OK first-run-setup: windowed, running, settings preserved
+PACKAGED_GUI_OK installed-menu: windowed, running, settings preserved
+PACKAGED_GUI_OK defaults: windowed, running, settings preserved
+PACKAGED_GUI_OK retained-preferences: windowed, running, settings preserved
+Traceback (most recent call last):
+  File "/src/packaging/smoke.py", line 87, in <module>
+    raise RuntimeError(log.read())
+RuntimeError: Fontconfig error: Cannot load default config file: No such file: (null)
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Activate DRI3 at Xorg or build mesa with DRI2
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Activate DRI3 at Xorg or build mesa with DRI2
+

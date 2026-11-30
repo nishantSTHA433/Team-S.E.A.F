@@ -1,0 +1,78 @@
+time="2026-11-30T03:07:13-08:00" level=error msg="Refreshing container cc4f3a71675f3a3cf3003c0877c535bc508ad3fab4ecc7c7d88485d54d5b6d0a: retrieving temporary directory for container cc4f3a71675f3a3cf3003c0877c535bc508ad3fab4ecc7c7d88485d54d5b6d0a: no such container"
+   Compiling lcars-desktop v0.1.0 (/src)
+    Finished `release` profile [optimized] target(s) in 4.39s
+curl 8.0.1 (aarch64-redhat-linux-gnu) libcurl/8.0.1 OpenSSL/3.0.9 zlib/1.2.13 brotli/1.0.9 libidn2/2.3.4 libpsl/0.21.2 (+libidn2/2.3.4) libssh/0.10.6/openssl/zlib nghttp2/1.52.0
+Release-Date: 2023-03-20
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ldap ldaps mqtt pop3 pop3s rtsp scp sftp smb smbs smtp smtps telnet tftp
+Features: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM NTLM_WB PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets
+LCARS_RUNTIME_OK
+appimagetool, continuous build (git version 854e19e), build 313 built on 2026-10-04 14:57:47 UTC
+WARNING: appstreamcli command is missing, please install it if you want to use AppStream metadata
+Using architecture aarch64
+WARNING: AppStream upstream metadata is missing, please consider creating it
+         in usr/share/metainfo/lcars-console.appdata.xml
+         Please see https://www.freedesktop.org/software/appstream/docs/chap-Quickstart.html#sect-Quickstart-DesktopApps
+         for more information or use the generator at
+         https://docs.appimage.org/packaging-guide/optional/appstream.html#using-the-appstream-generator
+Generating squashfs...
+Parallel mksquashfs: Using 4 processors
+Creating 4.0 filesystem on /src/dist/.appimage-aarch64-78imy63_/LCARS-Console-0.1.0-fedora38-aarch64.AppImage, block size 131072.
+[=============================================================-] 4133/4133 100%
+
+Exportable Squashfs 4.0 filesystem, zstd compressed, data block size 131072
+	compressed data, compressed metadata, compressed fragments,
+	compressed xattrs, compressed ids
+	duplicates are removed
+Filesystem size 39381.02 Kbytes (38.46 Mbytes)
+	20.45% of uncompressed filesystem size (192557.27 Kbytes)
+Inode table size 26872 bytes (26.24 Kbytes)
+	15.11% of uncompressed inode table size (177815 bytes)
+Directory table size 35857 bytes (35.02 Kbytes)
+	30.85% of uncompressed directory table size (116242 bytes)
+Xattr table size 95 bytes (0.09 Kbytes)
+	78.51% of uncompressed xattr table size (121 bytes)
+Number of duplicate files found 547
+Number of inodes 3129
+Number of files 2879
+Number of fragments 90
+Number of symbolic links 1
+Number of device nodes 0
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 249
+Number of hard-links 0
+Number of ids (unique uids + gids) 1
+Number of uids 1
+	root (0)
+Number of gids 1
+	root (0)
+Embedding ELF...
+Marking the AppImage as executable...
+Embedding MD5 digest
+Success
+
+Please consider submitting your AppImage to AppImageHub, the crowd-sourced
+central directory of available AppImages, by opening a pull request
+at https://github.com/AppImage/appimage.github.io
+/src/dist/.appimage-aarch64-78imy63_/AppDir should be packaged as /src/dist/.appimage-aarch64-78imy63_/LCARS-Console-0.1.0-fedora38-aarch64.AppImage
+curl 8.0.1 (aarch64-redhat-linux-gnu) libcurl/8.0.1 OpenSSL/3.0.9 zlib/1.2.13 brotli/1.0.9 libidn2/2.3.4 libpsl/0.21.2 (+libidn2/2.3.4) libssh/0.10.6/openssl/zlib nghttp2/1.52.0
+Release-Date: 2023-03-20
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ldap ldaps mqtt pop3 pop3s rtsp scp sftp smb smbs smtp smtps telnet tftp
+Features: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM NTLM_WB PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets
+LCARS_RUNTIME_OK
+PACKAGED_INSTALL_OK first-run-setup: copied exact image, executable, valid menu entry, app running
+PACKAGED_GUI_OK first-run-setup: windowed, running, settings preserved
+PACKAGED_SHUTDOWN_OK first-run-setup: normal exit
+PACKAGED_GUI_OK installed-menu: windowed, running, settings preserved
+PACKAGED_SHUTDOWN_OK installed-menu: normal exit
+PACKAGED_GUI_OK defaults: windowed, running, settings preserved
+PACKAGED_SHUTDOWN_OK defaults: normal exit
+PACKAGED_GUI_OK retained-preferences: windowed, running, settings preserved
+PACKAGED_SHUTDOWN_OK retained-preferences: normal exit
+PACKAGED_INSTALL_OK update-existing: copied exact image, executable, valid menu entry, app running
+PACKAGED_GUI_OK update-existing: windowed, running, settings preserved
+PACKAGED_SHUTDOWN_OK update-existing: normal exit
+PACKAGED_GUI_OK updated-menu: windowed, running, settings preserved
+PACKAGED_SHUTDOWN_OK updated-menu: normal exit
+X11_WINDOW_ENUMERATION_OK stale windows safely skipped: 0
+READY /src/dist/LCARS-Console-0.1.0-fedora38-aarch64.AppImage

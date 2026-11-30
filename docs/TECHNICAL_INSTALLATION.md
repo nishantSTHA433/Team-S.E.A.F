@@ -123,3 +123,9 @@ For application updates, ask users to close LCARS and open the new matching AppI
 To uninstall manually, close LCARS, remove only its org.lcars.Console.desktop entry and lcars-desktop/application directory under the user's data home. Preferences remain unless the user explicitly chooses to remove the lcars-desktop configuration directory. Do not delete shared system packages merely because LCARS is removed.
 
 When changing setup, update the client guide, this technical guide, tests and WORK_TRACKER together. Review the source diff before committing. Keep separate commits for unrelated test repairs and installation work. Push without force; if upstream moved, reconcile the remote changes before publication. Preserve release logs and source hashes, and publish only artifacts whose validation completed.
+
+## Artifact installation acceptance
+
+The packaged smoke harness exercises six phases on each actual artifact: first-run setup with real install-button activation, installed menu launch, default launch, retained-preference launch, replacement of the installed image, and updated menu launch. It compares installed AppImage bytes, checks execution permission, validates the desktop entry and compares saved preference/layout fixtures byte for byte. XTest input is confined to an isolated Xvfb display and disposable HOME; the optional host-package button is skipped. desktop-file-utils is a builder validation dependency, not a client requirement.
+
+See docs/PACKAGING_FAILURE_2026-11-29.md for the initial legacy launch failure, enhanced diagnostics, test-harness corrections and final verification evidence. Passing these checks does not certify untested physical touch/audio hardware, external network availability or successful administrator authorization on every client system. The design document is named LCARS Software Design Description (SDD).
