@@ -323,6 +323,8 @@ pub fn build(app: &gtk::Application) {
     let header = row(5);
     header.add_css_class("masthead");
     let brand = label("LCARS 40282", "brand");
+    // The draggable masthead is a single-line control, not wrapping page text.
+    brand.set_wrap(false);
     let cap = column(0);
     cap.add_css_class("header-cap");
     cap.set_width_request(18);
@@ -339,6 +341,7 @@ pub fn build(app: &gtk::Application) {
     });
     header.append(&badge);
     let sub = label("", "masthead-sub");
+    sub.set_wrap(false);
     sub.set_hexpand(true);
     header.append(&sub);
     let full = button("FULLSCREEN", "compact");

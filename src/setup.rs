@@ -204,6 +204,20 @@ fn install_packages(packages: &[&str]) -> Result<(), String> {
     Ok(())
 }
 
+/// Tear down native setup chrome before the console installs its display-wide CSS.
+/// Keeping the application held avoids exiting between the two windows. This
+/// separates setup teardown from construction of the normal application window.
+/// Defer theme installation until teardown has returned to the main loop.
+fn open_console(app: &gtk::Application, setup: &gtk::ApplicationWindow) {
+    let hold = app.hold();
+    setup.destroy();
+    let app = app.clone();
+    gtk::glib::idle_add_local_once(move || {
+        crate::ui::build(&app);
+        drop(hold);
+    });
+}
+
 /// Returns true only when an AppImage setup window replaces ordinary activation.
 /// An installed image skips setup unless the menu's Setup action requests it.
 pub fn present_if_needed(app: &gtk::Application) -> bool {
@@ -267,8 +281,7 @@ pub fn present_if_needed(app: &gtk::Application) -> bool {
     let app_once = app.clone();
     let win_once = window.clone();
     once.connect_clicked(move |_| {
-        crate::ui::build(&app_once);
-        win_once.close();
+        open_console(&app_once, &win_once);
     });
     // Package work runs off the GTK thread. User may decline the native polkit prompt.
     let status_deps = status.clone();
@@ -312,8 +325,7 @@ pub fn present_if_needed(app: &gtk::Application) -> bool {
         gtk::glib::timeout_add_local(std::time::Duration::from_millis(150), move || {
             match rx.try_recv() {
                 Ok(Ok(())) => {
-                    crate::ui::build(&app);
-                    window.close();
+                    open_console(&app, &window);
                     gtk::glib::ControlFlow::Break
                 }
                 Ok(Err(e)) => {

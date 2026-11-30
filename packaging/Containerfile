@@ -21,4 +21,4 @@ RUN curl --fail --location --proto '=https' --tlsv1.2 https://sh.rustup.rs -o /t
 ENV PATH=/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 WORKDIR /src
 # appimagetool's build-time file-type probe (not a recipient dependency).
-RUN dnf-install file dbus-daemon && dnf clean all
+RUN dnf-install file dbus-daemon desktop-file-utils && dnf clean all
