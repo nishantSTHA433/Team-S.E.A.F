@@ -375,7 +375,10 @@ pub fn build(app: &gtk::Application) {
     stack.set_transition_type(gtk::StackTransitionType::None);
     let dashboard = page(
         "SYSTEM OVERVIEW",
-        "FEDORA / ARM64     •     LIVE GUEST TELEMETRY",
+        &format!(
+            "FEDORA / {}     •     LIVE GUEST TELEMETRY",
+            services::system_architecture().to_uppercase()
+        ),
     );
     dashboard.set_vexpand(true);
     dashboard.set_hexpand(true);
@@ -1190,7 +1193,7 @@ fn settings_page(prefs: &Rc<RefCell<Preferences>>) -> gtk::Box {
         })
         .unwrap_or_else(|| "Fedora Linux (version unavailable)".into());
     let kernel = services::command("uname", &["-r"]).unwrap_or_else(|_| "Unavailable".into());
-    let architecture = services::command("uname", &["-m"]).unwrap_or_else(|_| "Unavailable".into());
+    let architecture = services::system_architecture();
     let hostname = services::command("hostname", &[]).unwrap_or_else(|_| "Unavailable".into());
     let memory = std::fs::read_to_string("/proc/meminfo")
         .ok()
@@ -2177,6 +2180,24 @@ fn files_page(
                 .build();
             dialog.set_transient_for(Some(&delete_window));
             dialog.add_css_class("lcars-delete-dialog");
+            // D-02 / test-report request: replace the native GNOME close control
+            // with a single-touch LCARS header. Close has the same safe result
+            // as CANCEL; only an explicit DELETE response removes an item.
+            let header = row(12);
+            header.add_css_class("lcars-delete-header");
+            let title = label("LCARS / FILE OPERATIONS", "instrument-title");
+            title.set_wrap(false);
+            title.set_hexpand(true);
+            header.append(&title);
+            let close = button("CLOSE", "lcars-delete-close");
+            let weak_dialog = dialog.downgrade();
+            close.connect_clicked(move |_| {
+                if let Some(dialog) = weak_dialog.upgrade() {
+                    dialog.response(gtk::ResponseType::Cancel);
+                }
+            });
+            header.append(&close);
+            dialog.set_titlebar(Some(&gtk::WindowHandle::builder().child(&header).build()));
             dialog.add_button("CANCEL", gtk::ResponseType::Cancel);
             dialog.add_button("DELETE", gtk::ResponseType::Accept);
             dialog.set_default_response(gtk::ResponseType::Cancel);
@@ -2217,6 +2238,9 @@ fn files_page(
             let provider = gtk::CssProvider::new();
             provider.load_from_data(
                 ".lcars-delete-dialog { background-color: #171426; color: #f5e9d5; border: 3px solid #f5b84b; border-radius: 22px; } \
+                 .lcars-delete-dialog .lcars-delete-header { background: #ffb84d; color: #171426; padding: 4px 12px; } \
+                 .lcars-delete-dialog .lcars-delete-header label { color: #171426; } \
+                 .lcars-delete-dialog button.lcars-delete-close { background: #a99bff; color: #171426; border-radius: 0; } \
                  .lcars-delete-dialog .lcars-delete-title { color: #ffb84d; font-size: 22px; font-weight: 800; letter-spacing: 1.5px; } \
                  .lcars-delete-dialog .lcars-delete-message { color: #e5d9cf; font-size: 15px; } \
                  .lcars-delete-dialog .lcars-delete-path-panel { background-color: #29233a; border: 1px solid #8f7cae; border-radius: 12px; padding: 12px; } \
@@ -2365,8 +2389,23 @@ fn files_page(
     };
     update_mounts(&volumes);
     let update = update_mounts.clone();
-    volumes.connect_mount_added(move |m, _| update(m));
-    volumes.connect_mount_removed(move |m, _| update_mounts(m));
+    let added = volumes.connect_mount_added(move |m, _| update(m));
+    let update = update_mounts.clone();
+    let removed = volumes.connect_mount_removed(move |m, _| update(m));
+    let changed = volumes.connect_mount_changed(move |m, _| update_mounts(m));
+    // D-06 / TC-31 and TC-34: GIO keeps only a weak singleton reference.
+    // Keep this monitor alive for the Files page's whole lifetime, including
+    // while another sidebar page is visible. Otherwise its signal handlers
+    // disappear as soon as this constructor returns. Disconnect on destruction
+    // to release captured widgets and navigation state without a reference cycle.
+    let handlers = RefCell::new(Some([added, removed, changed]));
+    p.connect_destroy(move |_| {
+        if let Some(handlers) = handlers.borrow_mut().take() {
+            for id in handlers {
+                volumes.disconnect(id);
+            }
+        }
+    });
     for (name, target) in [
         ("DOCUMENTS", services::home().join("Documents")),
         ("DOWNLOADS", services::home().join("Downloads")),
@@ -2629,6 +2668,232 @@ mod gtk_adapter_tests {
         }
         out
     }
+    /// D-01/D-02: inspect live widgets and exercise every confirmation exit
+    /// using disposable files/configuration, never the user's actual documents.
+    #[test]
+    #[ignore = "requires a GTK display and private D-Bus session"]
+    fn gtk_report_architecture_and_delete_controls() {
+        gtk::init().unwrap();
+        let app = gtk::Application::new(
+            Some("org.lcars.ReportRegression"),
+            gio::ApplicationFlags::NON_UNIQUE,
+        );
+        app.register(None::<&gio::Cancellable>).unwrap();
+        let config = std::env::temp_dir().join(format!("lcars-cycle2-{}", std::process::id()));
+        std::fs::create_dir_all(&config).unwrap();
+        std::env::set_var("XDG_CONFIG_HOME", &config);
+        Preferences {
+            sound: false,
+            ..Preferences::default()
+        }
+        .save()
+        .unwrap();
+        build(&app);
+        let full = app
+            .windows()
+            .into_iter()
+            .find(|w| w.title().as_deref() == Some("LCARS • Fedora Operations"))
+            .unwrap();
+        let architecture = services::command("uname", &["-m"]).unwrap();
+        let texts: Vec<String> = descendants(full.upcast_ref())
+            .into_iter()
+            .filter_map(|w| w.downcast::<gtk::Label>().ok())
+            .map(|l| l.text().to_string())
+            .collect();
+        assert!(texts
+            .iter()
+            .any(|t| t.contains(&format!("FEDORA / {}", architecture.trim().to_uppercase()))));
+        assert!(texts
+            .iter()
+            .any(|t| t.contains(&format!("ARCHITECTURE  /  {}", architecture.trim()))));
+        println!("D01_ARCHITECTURE_OK {}", architecture.trim());
+        full.destroy();
+
+        let fixture = config.join("files");
+        std::fs::create_dir_all(&fixture).unwrap();
+        let target = fixture.join("sample.txt");
+        std::fs::write(&target, "disposable confirmation fixture").unwrap();
+        let window = gtk::ApplicationWindow::new(&app);
+        window.set_default_size(1024, 600);
+        let data = Rc::new(RefCell::new(console::InstrumentData::default()));
+        let files = files_page(&window, &data);
+        window.set_child(Some(&files));
+        window.present();
+        let path = data.borrow().sources.files_path.clone().unwrap();
+        let list = data.borrow().sources.files_list.clone().unwrap();
+        let delete = descendants(files.upcast_ref())
+            .into_iter()
+            .filter_map(|w| w.downcast::<gtk::Button>().ok())
+            .find(|b| b.label().as_deref() == Some("DELETE"))
+            .unwrap();
+        path.set_text(&fixture.to_string_lossy());
+        path.emit_activate();
+        until(|| list.row_at_index(0).is_some());
+        for action in ["CLOSE", "CANCEL", "DELETE"] {
+            list.select_row(list.row_at_index(0).as_ref());
+            delete.emit_clicked();
+            let dialog = gtk::Window::list_toplevels()
+                .into_iter()
+                .filter_map(|w| w.downcast::<gtk::Dialog>().ok())
+                .find(|d| d.has_css_class("lcars-delete-dialog"))
+                .unwrap();
+            until(|| dialog.is_mapped());
+            let header = dialog.titlebar().expect("LCARS custom titlebar");
+            assert!(!descendants(&header)
+                .iter()
+                .any(|w| w.is::<gtk::WindowControls>()));
+            assert!(descendants(&header).iter().any(|w| w
+                .downcast_ref::<gtk::Button>()
+                .is_some_and(|b| b.label().as_deref() == Some("CLOSE"))));
+            let control = descendants(dialog.upcast_ref())
+                .into_iter()
+                .filter_map(|w| w.downcast::<gtk::Button>().ok())
+                .find(|b| b.label().as_deref() == Some(action))
+                .unwrap();
+            control.emit_clicked();
+            until(|| !dialog.is_visible());
+            assert_eq!(target.exists(), action != "DELETE");
+            println!("D02_DIALOG_OK {action}: expected file preservation/deletion");
+        }
+        window.destroy();
+    }
+
+    /// D-06: actual loop-mounted disposable filesystem, not synthetic signals.
+    /// Opt-in only: the caller supplies an ext4 image and empty mount directory;
+    /// sudo must already authorize mount/umount. A guard unmounts on assertion failure.
+    #[test]
+    #[ignore = "requires GTK, private D-Bus, LCARS_TEST_MOUNT_IMAGE and LCARS_TEST_MOUNT_POINT"]
+    fn gtk_files_live_mount_add_remove() {
+        gtk::init().unwrap();
+        let image = PathBuf::from(
+            std::env::var_os("LCARS_TEST_MOUNT_IMAGE").expect("disposable ext4 image"),
+        );
+        let point =
+            PathBuf::from(std::env::var_os("LCARS_TEST_MOUNT_POINT").expect("empty mount point"));
+        assert!(image.is_absolute() && image.is_file() && point.is_absolute() && point.is_dir());
+        assert!(!std::process::Command::new("mountpoint")
+            .args(["-q"])
+            .arg(&point)
+            .status()
+            .unwrap()
+            .success());
+        struct MountGuard(PathBuf, bool);
+        impl Drop for MountGuard {
+            fn drop(&mut self) {
+                if self.1 {
+                    let _ = std::process::Command::new("sudo")
+                        .args(["-n", "umount"])
+                        .arg(&self.0)
+                        .status();
+                }
+            }
+        }
+        let mut mounted = MountGuard(point.clone(), false);
+        let app = gtk::Application::new(
+            Some("org.lcars.MountEventCheck"),
+            gio::ApplicationFlags::NON_UNIQUE,
+        );
+        app.register(None::<&gio::Cancellable>).unwrap();
+        let config = std::env::temp_dir().join(format!("lcars-mount-check-{}", std::process::id()));
+        std::env::set_var("XDG_CONFIG_HOME", &config);
+        let window = gtk::ApplicationWindow::new(&app);
+        let data = Rc::new(RefCell::new(console::InstrumentData::default()));
+        let files = files_page(&window, &data);
+        let pages = gtk::Stack::new();
+        pages.add_named(&files, Some("files"));
+        pages.add_named(&column(0), Some("other"));
+        window.set_child(Some(&pages));
+        window.present();
+        settle();
+        let drive = || {
+            descendants(files.upcast_ref())
+                .into_iter()
+                .filter_map(|w| w.downcast::<gtk::Button>().ok())
+                .find(|b| b.tooltip_text().as_deref() == point.to_str())
+        };
+        let mut first_letter = None;
+        for hidden in [false, true] {
+            pages.set_visible_child_name(if hidden { "other" } else { "files" });
+            let start = std::time::Instant::now();
+            assert!(std::process::Command::new("sudo")
+                .args(["-n", "mount", "-o", "loop"])
+                .arg(&image)
+                .arg(&point)
+                .status()
+                .unwrap()
+                .success());
+            mounted.1 = true;
+            until(|| drive().is_some());
+            let button = drive().unwrap();
+            let letter = button
+                .label()
+                .unwrap()
+                .split_whitespace()
+                .next()
+                .unwrap()
+                .to_string();
+            if let Some(expected) = &first_letter {
+                assert_eq!(&letter, expected);
+            }
+            first_letter = Some(letter);
+            println!(
+                "D06_MOUNT_ADDED_OK hidden={hidden}: {:.3}s",
+                start.elapsed().as_secs_f64()
+            );
+            pages.set_visible_child_name("files");
+            settle();
+            button.emit_clicked();
+            let path = data.borrow().sources.files_path.clone().unwrap();
+            assert_eq!(path.text().as_str(), point.to_str().unwrap());
+            let list = data.borrow().sources.files_list.clone().unwrap();
+            until(|| list.row_at_index(0).is_some());
+            // UDisks can follow mount-added with mount-changed, replacing the
+            // original widget. Focus the currently displayed drive, not that
+            // stale pre-navigation reference.
+            until(|| drive().is_some_and(|b| b.is_mapped()));
+            assert!(drive().unwrap().grab_focus());
+            let start = std::time::Instant::now();
+            assert!(std::process::Command::new("sudo")
+                .args(["-n", "umount"])
+                .arg(&point)
+                .status()
+                .unwrap()
+                .success());
+            mounted.1 = false;
+            until(|| drive().is_none());
+            println!(
+                "D06_MOUNT_REMOVED_OK focused=true: {:.3}s",
+                start.elapsed().as_secs_f64()
+            );
+        }
+        window.destroy();
+    }
+
+    /// D-06: the page must retain the monitor after its constructor returns.
+    /// A weak reference detects the original lost-owner defect without mounting disks.
+    #[test]
+    #[ignore = "requires a GTK display; run explicitly in a private D-Bus session"]
+    fn gtk_files_retains_volume_monitor() {
+        gtk::init().unwrap();
+        let monitor = gio::VolumeMonitor::get();
+        let weak = monitor.downgrade();
+        let app = gtk::Application::new(
+            Some("org.lcars.MonitorLifetimeCheck"),
+            gio::ApplicationFlags::NON_UNIQUE,
+        );
+        app.register(None::<&gio::Cancellable>).unwrap();
+        let window = gtk::ApplicationWindow::new(&app);
+        let data = Rc::new(RefCell::new(console::InstrumentData::default()));
+        let files = files_page(&window, &data);
+        window.set_child(Some(&files));
+        drop(monitor);
+        assert!(
+            weak.upgrade().is_some(),
+            "D-06: Files dropped its live volume monitor"
+        );
+        window.destroy();
+    }
+
     #[test]
     #[ignore = "requires a GTK display; run via scripts/verify.sh"]
     fn gtk_focused_file_navigation_and_panel_lifecycle() {

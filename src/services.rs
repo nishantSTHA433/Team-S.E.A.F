@@ -69,6 +69,17 @@ fn default_volume() -> u8 {
     60
 }
 
+/// D-01: Home and Settings share the running Fedora kernel's architecture.
+/// `uname -m` reports the guest when running in a VM; the compiled target is a
+/// fallback only when the host command cannot be executed.
+pub fn system_architecture() -> String {
+    command("uname", &["-m"])
+        .map(|value| value.trim().to_string())
+        .ok()
+        .filter(|value| !value.is_empty())
+        .unwrap_or_else(|| std::env::consts::ARCH.to_string())
+}
+
 pub fn home() -> PathBuf {
     std::env::var_os("HOME")
         .map(PathBuf::from)
