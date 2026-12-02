@@ -1507,7 +1507,6 @@ struct FileItem {
     path: PathBuf,
     name: String,
     directory: bool,
-    #[allow(dead_code)] // Retained for a future file-details view.
     details: String,
     size: u64,
 }
@@ -1689,6 +1688,23 @@ fn render_network_findings(
     while let Some(c) = into.first_child() {
         into.remove(&c);
     }
+    // D-03: offer actionable recovery steps without silently changing the
+    // user's network. The existing Fedora Network Settings button is the
+    // explicit route to reconnect/configure an adapter.
+    let connected = devices
+        .iter()
+        .any(|d| d.kind != "loopback" && d.state.starts_with("connected"));
+    into.append(&label(
+        if connected {
+            "CONNECTION RECOVERY"
+        } else {
+            "NO ACTIVE CONNECTION / RECOVERY"
+        },
+        "instrument-title",
+    ));
+    into.append(&label(
+        "1. Check the cable or Wi-Fi connection. In a VM, enable Connect Network Adapter in the VM settings.\n2. Tap FEDORA NETWORK SETTINGS above. Turn networking on, disable airplane mode if needed, then select and reconnect your wired or Wi-Fi connection.\n3. Run local diagnostics again. If connected without Internet, check the router or contact your network administrator.",
+        "muted"));
     let adapters = column(4);
     adapters.add_css_class("card");
     adapters.append(&label("ADAPTERS", "instrument-title"));
@@ -1961,7 +1977,7 @@ fn media_preview(window: &gtk::ApplicationWindow, demand: TaskDemand) -> (gtk::B
     (panel, update)
 }
 
-// REQUEST LINK: Q02/Q05/Q12: Files and Diagnostics were explicitly requested. Current Files has Open/Delete/Run; selection metadata and media_preview are disconnected in this snapshot.
+// REQUEST LINK: Q02/Q05/Q12: Files and Diagnostics were explicitly requested. Current Files has Open/Delete/Run and selection metadata; optional media preview remains disconnected.
 fn files_page(
     _window: &gtk::ApplicationWindow,
     data: &Rc<RefCell<console::InstrumentData>>,
@@ -2008,7 +2024,8 @@ fn files_page(
     let volumes = gio::VolumeMonitor::get();
     let drives = row(8);
     drives.add_css_class("files-shortcuts");
-    let root = button("SYSTEM /", "secondary");
+    let root = button("C:", "secondary");
+    root.set_tooltip_text(Some("Linux system root (/)"));
     drives.append(&root);
     p.append(&drives);
     let mounted = row(8);
@@ -2072,10 +2089,22 @@ fn files_page(
     let open_for_row = open_action.clone();
     let delete_for_row = delete_action.clone();
     let run_for_row = run_action.clone();
+    // D-05: reuse the asynchronously collected, symlink-aware properties.
+    // Keep the inspector full-width and wrapped so paths remain readable.
+    let details = label("Select an item to view its properties.", "muted");
+    details.add_css_class("file-properties");
+    details.set_selectable(true);
+    data.borrow_mut().sources.file_details = Some(details.clone());
     let row_entries = entries.clone();
+    let selected_details = details.clone();
     list.connect_row_selected(move |_, selected| {
         let item = selected.and_then(|r| row_entries.borrow().get(r.index() as usize).cloned());
         *selected_for_row.borrow_mut() = item.as_ref().map(|v| v.path.clone());
+        selected_details.set_text(
+            item.as_ref()
+                .map(|v| v.details.as_str())
+                .unwrap_or("Select an item to view its properties."),
+        );
         let enabled = item.is_some();
         open_for_row.set_sensitive(enabled);
         delete_for_row.set_sensitive(enabled);
@@ -2317,6 +2346,8 @@ fn files_page(
 
     file_workspace.append(&action_menu);
     p.append(&file_workspace);
+    p.append(&label("SELECTED ITEM / PROPERTIES", "instrument-title"));
+    p.append(&details);
     let filter = gtk::SearchEntry::new();
     filter.add_css_class("files-search");
     filter.set_placeholder_text(Some("Search this folder…"));
@@ -2668,6 +2699,92 @@ mod gtk_adapter_tests {
         }
         out
     }
+    /// D-03/D-04/D-05 use controlled inputs and disposable files; no real
+    /// adapter is disconnected and no user file is modified.
+    #[test]
+    #[ignore = "requires a GTK display and private D-Bus session"]
+    fn gtk_remaining_report_defects() {
+        use std::os::unix::fs::PermissionsExt;
+        gtk::init().unwrap();
+        let app = gtk::Application::new(
+            Some("org.lcars.RemainingDefects"),
+            gio::ApplicationFlags::NON_UNIQUE,
+        );
+        app.register(None::<&gio::Cancellable>).unwrap();
+        let config = std::env::temp_dir().join(format!("lcars-remaining-{}", std::process::id()));
+        std::fs::create_dir_all(&config).unwrap();
+        std::env::set_var("XDG_CONFIG_HOME", &config);
+        let fixture = config.join("files");
+        std::fs::create_dir_all(&fixture).unwrap();
+        let empty = fixture.join("empty.txt");
+        std::fs::write(&empty, "").unwrap();
+        std::fs::set_permissions(&empty, std::fs::Permissions::from_mode(0o640)).unwrap();
+        let window = gtk::ApplicationWindow::new(&app);
+        let data = Rc::new(RefCell::new(console::InstrumentData::default()));
+        let files = files_page(&window, &data);
+        window.set_child(Some(&files));
+        window.present();
+        let path = data.borrow().sources.files_path.clone().unwrap();
+        let list = data.borrow().sources.files_list.clone().unwrap();
+        let root = descendants(files.upcast_ref())
+            .into_iter()
+            .filter_map(|w| w.downcast::<gtk::Button>().ok())
+            .find(|b| b.label().as_deref() == Some("C:"))
+            .expect("BR-11 root alias");
+        root.emit_clicked();
+        assert_eq!(path.text().as_str(), "/");
+        until(|| list.is_sensitive());
+        assert!(list.first_child().is_some());
+        println!("D04_OK C: opens Linux root and displays entries");
+        path.set_text(&fixture.to_string_lossy());
+        path.emit_activate();
+        until(|| list.is_sensitive() && list.row_at_index(0).is_some());
+        list.select_row(list.row_at_index(0).as_ref());
+        let details = data.borrow().sources.file_details.clone().unwrap();
+        for expected in [
+            "File",
+            "0 bytes",
+            "Permissions 640",
+            "Modified:",
+            empty.to_str().unwrap(),
+        ] {
+            assert!(
+                details.text().contains(expected),
+                "{expected}: {}",
+                details.text()
+            );
+        }
+        let modified = std::fs::metadata(&empty)
+            .unwrap()
+            .modified()
+            .unwrap()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs();
+        let expected = glib::DateTime::from_unix_local(modified as i64)
+            .unwrap()
+            .format("%Y-%m-%d %H:%M:%S")
+            .unwrap();
+        assert!(details.text().contains(expected.as_str()));
+        list.unselect_all();
+        assert_eq!(details.text(), "Select an item to view its properties.");
+        println!("D05_OK type/zero-byte size/permissions/path/mtime and clear selection");
+        let findings = column(0);
+        let devices = services::parse_devices("test0:ethernet:unavailable:--");
+        render_network_findings(&findings, &devices, &[], "", "");
+        let texts: Vec<_> = descendants(findings.upcast_ref())
+            .into_iter()
+            .filter_map(|w| w.downcast::<gtk::Label>().ok())
+            .map(|l| l.text().to_string())
+            .collect();
+        assert!(texts.iter().any(|t| t.contains("NO ACTIVE CONNECTION")));
+        assert!(texts.iter().any(|t| t.contains("FEDORA NETWORK SETTINGS")
+            && t.contains("reconnect")
+            && t.contains("Run local diagnostics again")));
+        println!("D03_OK offline finding includes explicit reconnection/VM recovery instructions");
+        window.destroy();
+    }
+
     /// D-01/D-02: inspect live widgets and exercise every confirmation exit
     /// using disposable files/configuration, never the user's actual documents.
     #[test]
