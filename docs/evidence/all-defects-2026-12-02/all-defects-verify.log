@@ -1,0 +1,111 @@
+   Compiling lcars-desktop v0.1.0 (/home/fedora/RustroverProjects/lcars-desktop)
+    Finished `dev` profile [unoptimized] target(s) in 12.17s
+    Checking lcars-desktop v0.1.0 (/home/fedora/RustroverProjects/lcars-desktop)
+    Finished `dev` profile [unoptimized] target(s) in 0.83s
+   Compiling lcars-desktop v0.1.0 (/home/fedora/RustroverProjects/lcars-desktop)
+    Finished `test` profile [unoptimized] target(s) in 4.04s
+     Running unittests src/lib.rs (target/debug/deps/lcars_desktop-2887b2b467779003)
+
+running 18 tests
+test attention::contact_tests::all_contacts_must_end_including_pointer ... ok
+test attention::tests::hidden_tasks_never_reopen_and_completion_is_idempotent ... ok
+test attention::tests::recent_task_wins_and_ending_restores_previous ... ok
+test layout::tests::focus_uses_whole_viewport_and_hides_other_panels ... ok
+test layout::tests::small_viewport_reports_overflow_instead_of_shrinking_text ... ok
+test workspace::tests::active_title_returns_home_and_hidden_panels_do_not_receive_input ... ok
+test workspace::tests::arrangement_always_enters_basic_and_blocks_attention ... ok
+test workspace::tests::attention_is_temporary_and_does_not_persist ... ok
+test workspace::tests::catalogue_preserves_routes_and_complete_contracts ... ok
+test workspace::tests::focus_return_and_minimize_preserve_content_and_jobs ... ok
+test workspace::tests::idempotent_events_do_not_trigger_repeated_layouts ... ok
+test workspace::tests::incidental_content_and_activity_do_not_rearrange_or_steal_focus ... ok
+test workspace::tests::keyboard_avoidance_queued_during_touch_runs_on_release ... ok
+test workspace::tests::keyboard_avoids_occlusion_and_defers_unrelated_attention ... ok
+test workspace::tests::multipoint_touch_defers_reflow_until_last_contact_ends ... ok
+test layout::tests::dense_desktop_and_attention_remain_useful ... ok
+test layout::tests::tiny_resize_keeps_topology_and_duplicates_do_not_duplicate_panels ... ok
+test layout::tests::all_subsets_and_aspect_ratios_preserve_bounds_and_readable_minima ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running unittests src/main.rs (target/debug/deps/lcars_desktop-2de831398f3e484d)
+
+running 32 tests
+test network::tests::disconnection_overrides_stale_full_connectivity ... ok
+test network::tests::cancelled_test_does_not_start_network_io ... ok
+test services::drive_tests::device_parsing_keeps_connection_names_with_colons ... ok
+test services::drive_tests::drive_labels_survive_reordering_and_unplugging ... ok
+test services::drive_tests::storage_parsing_keeps_real_rows_and_drops_noise ... ok
+test services::drive_tests::address_parsing_groups_every_address_on_the_link ... ok
+test services::drive_tests::process_parsing_reads_pid_cpu_and_memory ... ok
+test services::preference_tests::workspace_mode_survives_serialization ... ok
+test services::tests::cpu_handles_resets_and_ignores_guest_double_counting ... ok
+test services::preference_tests::old_preferences_preserve_sound_and_default_to_single_page ... ok
+test setup::tests::gtk_setup_installs_and_next_launch_skips_setup ... ignored, requires an isolated GTK display; does not install system packages
+test services::tests::network_does_not_confuse_link_and_internet ... ok
+test setup::tests::host_tools_do_not_inherit_packaged_loader_paths ... ok
+test theme::tests::gtk_stylesheet_parses ... ignored, requires a GTK display; run via scripts/verify.sh
+test setup::tests::refuses_control_characters_before_writing ... ok
+test ui::console::overview::tests::app_columns_respond_to_width ... ok
+test ui::console::overview::tests::text_truncation_preserves_unicode ... ok
+test ui::console::tests::defaults_fit_without_overlap ... ok
+test ui::console::tests::automatic_layout_packs_panels_and_reserves_logo_space ... ok
+test ui::console::tests::motion_duration_clamps_and_reduced_motion_finishes_immediately ... ok
+test ui::console::tests::offscreen_and_invalid_geometry_is_recoverable ... ok
+test ui::console::tests::old_saved_layout_keeps_manual_arrangement_and_new_flag_roundtrips ... ok
+test ui::console::overview::tests::wrapping_keeps_words ... ok
+test ui::console::tests::snap_and_serialization_preserve_arrangement ... ok
+test ui::gtk_adapter_tests::gtk_adapters_preserve_input_and_shared_video_stream ... ignored, requires active Fedora display and LCARS_MEDIA_FIXTURE; run explicitly
+test ui::gtk_adapter_tests::gtk_files_live_mount_add_remove ... ignored, requires GTK, private D-Bus, LCARS_TEST_MOUNT_IMAGE and LCARS_TEST_MOUNT_POINT
+test ui::gtk_adapter_tests::gtk_files_retains_volume_monitor ... ignored, requires a GTK display; run explicitly in a private D-Bus session
+test ui::console::tests::zoom_interpolation_reaches_both_endpoints ... ok
+test ui::gtk_adapter_tests::gtk_focused_file_navigation_and_panel_lifecycle ... ignored, requires a GTK display; run via scripts/verify.sh
+test ui::console::tests::swap_hit_testing_excludes_hidden_and_source ... ok
+test ui::gtk_adapter_tests::gtk_report_architecture_and_delete_controls ... ignored, requires a GTK display and private D-Bus session
+test setup::tests::install_replace_preserves_profile_and_handles_spaces ... ok
+
+test result: ok. 25 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests lcars_desktop
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized] target(s) in 0.05s
+     Running unittests src/lib.rs (target/debug/deps/lcars_desktop-2887b2b467779003)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/lcars_desktop-2de831398f3e484d)
+
+running 1 test
+test theme::tests::gtk_stylesheet_parses ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 0.21s
+
+    Finished `test` profile [unoptimized] target(s) in 0.03s
+     Running unittests src/lib.rs (target/debug/deps/lcars_desktop-2887b2b467779003)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/lcars_desktop-2de831398f3e484d)
+
+running 1 test
+test ui::gtk_adapter_tests::gtk_focused_file_navigation_and_panel_lifecycle ... MOTION_VERIFIED: rapid reversals retain Files state; hidden panels cannot receive input; reduced motion finishes immediately
+ATTENTION_ADAPTER_VERIFIED: temporary media space restores baseline; background task leaves focused Files visible
+WORKFLOW_CONTINUITY_VERIFIED: real Files path/filter/selection/metadata/scroll; diagnostic worker completes while hidden across modes
+FOCUS_LIFECYCLE_VERIFIED
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 17.60s
+
+Media/navigation integration NOT RUN: set LCARS_MEDIA_FIXTURE to a seekable test video.
+dangling blob 66b8f25e55d684f401885a1232eef340f6efa5c4
+dangling blob 23abacc5f8a8883c21ddece07cf9888ea5022c84
+dangling blob 3b2531ab90811a713af3c641e8e065a837dda21e
+Requested verification checks passed.

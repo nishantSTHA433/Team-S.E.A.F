@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-02",
+  "defects": "D-01 through D-06 repaired and developer-verified",
+  "artifacts": [
+    {
+      "file": "LCARS-Console-0.1.0-aarch64.AppImage",
+      "sha256": "09b8e7818688d4e4fde972a9f3d0bf9c297b2775c76125de54d065f3db7e9678",
+      "source_commit": "c6ec0b038ba6e50ff14adb67c993e6c7617a3eae"
+    },
+    {
+      "file": "LCARS-Console-0.1.0-fedora38-aarch64.AppImage",
+      "sha256": "af4bf25654f3ea329f85c2cc53d19d9276f2af54203f022f60b6dbe46bd67963",
+      "source_commit": "c6ec0b038ba6e50ff14adb67c993e6c7617a3eae"
+    },
+    {
+      "file": "LCARS-Console-0.1.0-fedora38-x86_64.AppImage",
+      "sha256": "a9dc7d6919e9ec764538eb3f688373c9a5ba9f99b4a1ac9bd82f02dd2c174682",
+      "source_commit": "c6ec0b038ba6e50ff14adb67c993e6c7617a3eae"
+    },
+    {
+      "file": "LCARS-Console-0.1.0-x86_64.AppImage",
+      "sha256": "d04f7b473173282a59f0344a87f021c4d42dffbca0dec967bdc6e06431d8d0d6",
+      "source_commit": "c6ec0b038ba6e50ff14adb67c993e6c7617a3eae"
+    }
+  ],
+  "packaged_checks_per_artifact": {
+    "gui": 6,
+    "install_update": 2,
+    "normal_shutdown": 6
+  },
+  "limits": "x86_64 under QEMU; no independent physical touchscreen/client acceptance or privileged dependency transaction in this round"
+}
