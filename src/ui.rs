@@ -2875,6 +2875,9 @@ mod gtk_adapter_tests {
     #[ignore = "requires a GTK display; run explicitly in a private D-Bus session"]
     fn gtk_files_retains_volume_monitor() {
         gtk::init().unwrap();
+        let config =
+            std::env::temp_dir().join(format!("lcars-monitor-lifetime-{}", std::process::id()));
+        std::env::set_var("XDG_CONFIG_HOME", &config);
         let monitor = gio::VolumeMonitor::get();
         let weak = monitor.downgrade();
         let app = gtk::Application::new(
