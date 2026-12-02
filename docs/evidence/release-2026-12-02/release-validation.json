@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-02",
+  "runtime_repair_commit": "12aca5b",
+  "test_isolation_commit": "b9cda5d",
+  "artifacts": [
+    {
+      "file": "LCARS-Console-0.1.0-aarch64.AppImage",
+      "sha256": "5154a80fbb1135268db123de61d6bad390d22877a7fbb853962cb05eeadab20f",
+      "bytes": 51534344,
+      "source_commit": "12aca5bff537de128254951a2b500751defddd54",
+      "checks": {
+        "PACKAGED_GUI_OK": 6,
+        "PACKAGED_INSTALL_OK": 2,
+        "PACKAGED_SHUTDOWN_OK": 6
+      }
+    },
+    {
+      "file": "LCARS-Console-0.1.0-fedora38-aarch64.AppImage",
+      "sha256": "10d8aa65dbbf4d66c33beb3091af70410ca53190b385aa2df232255a41001efa",
+      "bytes": 41265672,
+      "source_commit": "12aca5bff537de128254951a2b500751defddd54",
+      "checks": {
+        "PACKAGED_GUI_OK": 6,
+        "PACKAGED_INSTALL_OK": 2,
+        "PACKAGED_SHUTDOWN_OK": 6
+      }
+    },
+    {
+      "file": "LCARS-Console-0.1.0-fedora38-x86_64.AppImage",
+      "sha256": "c182a3b2aa85eb388f419c41801ae06d45724439822bb95fed66986474aa26d2",
+      "bytes": 42179064,
+      "source_commit": "12aca5bff537de128254951a2b500751defddd54",
+      "checks": {
+        "PACKAGED_GUI_OK": 6,
+        "PACKAGED_INSTALL_OK": 2,
+        "PACKAGED_SHUTDOWN_OK": 6
+      }
+    },
+    {
+      "file": "LCARS-Console-0.1.0-x86_64.AppImage",
+      "sha256": "93cc3681c03ebf518c648edf09817bfbf4b455daadde624d6b5f29931e0c2edb",
+      "bytes": 55589368,
+      "source_commit": "12aca5bff537de128254951a2b500751defddd54",
+      "checks": {
+        "PACKAGED_GUI_OK": 6,
+        "PACKAGED_INSTALL_OK": 2,
+        "PACKAGED_SHUTDOWN_OK": 6
+      }
+    }
+  ],
+  "scope": "Four clean-container builds and packaged install/menu/defaults/preservation/replacement/normal-shutdown checks. x86_64 uses QEMU. Privileged dependency transaction and physical target devices not independently tested in this round."
+}

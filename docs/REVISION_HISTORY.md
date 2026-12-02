@@ -15,9 +15,9 @@ Codex's recorded initial implementation extends through tracker Steps 00–18 an
 | 1 | Samantha Robinette | Team Lead | Platform, architecture and automatic layout |
 | 2 | Ben Batzner | Business Analyst | LCARS visual design, typography and touch accessibility |
 | 3 | Sneha Kattel | Documentation Specialist | System telemetry, diagnostics and native applications |
-| 4 | Nishant Shrestha | Programming Lead | Networking, connectivity alerts, diagnostics and speed tests |
+| 4 | Nishant Shrestha | GitHub Lead | Networking, connectivity alerts, diagnostics and speed tests |
 | 5 | Adam Carlow | QA Lead | File manager, mounted storage and media |
-| 6 | Vontrell Jefferson | GitHub Lead | Shell interaction, motion, arrangement and integration acceptance |
+| 6 | Vontrell Jefferson | Programming Lead | Shell interaction, motion, arrangement and integration acceptance |
 
 ## Assignment task inventory
 
@@ -630,3 +630,7 @@ These briefs describe historical continuation, not permission to restore removed
 ## Q21 Recipient installation and publication
 
 November 29, 2026 — RECORDED REQUEST: provide a first-launch dependency prompt, install a searchable Fedora application, retain a short client guide and add a technical maintenance guide. Also commit November 28 test fixes separately from the current changes and push both. Codex implementation: src/setup.rs, AppRun opt-in, host-command environment isolation and setup validation. Agent 1 Samantha owns platform delivery in the user assignment, with Agent 6 Vontrell coordinating integration; this is not a claim they authored this implementation. No undocumented earlier repair is attributed here.
+
+## December 2 role and defect-report correction
+
+Vontrell Jefferson explicitly corrected the team roles: Vontrell is Programming Lead and Nishant Shrestha is GitHub Lead. This supersedes the reversed role labels in earlier SDD/revision-history tables. Agent task assignments and Nishant's confirmed November implementation attribution are unchanged. Commit 12aca5b repairs D-01 (Home architecture), D-02 (delete-dialog close styling) and D-06 (live drive refresh) from Adam Carlow's November 30 test report. See TEST_REPORT_REPAIRS_2026-12-02.md for scope, reproduction and developer checks. The Testing Lead owns official report/test-status updates.

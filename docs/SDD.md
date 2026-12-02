@@ -4,26 +4,27 @@ The current program is a native Rust and GTK4 application running within Fedora.
 | Control | Value |
 | Project | LCARS |
 | Team and course | S.E.A.F · COSC 4336 Software Development |
-| Specification | Software Design Description (SDD) · version 1.3 · November 30, 2026 |
+| Specification | Software Design Description (SDD) · version 1.4 · December 2, 2026 |
 | Business baseline | Business Requirement Doc.docx · BRD version 1.2 · November 19, 2026 |
 | Confirmed delivery date | December 3, 2026, confirmed by Vontrell Jefferson |
 | Source baseline | Branch update/latest-batch-2026-11-28, upstream origin/LCARSS |
 | Published installer baseline | 3962d288dd43546ba4a32a101059ef025bf9e002, following test commit 704e85f |
-| Current source snapshot | November 30 packaged masthead sizing fix and strengthened installation checks; exact preserved files and hashes accompany this SDD. Final publication is recorded in the release evidence. |
+| Current source snapshot | December 2 runtime repair commit 12aca5b and test-isolation follow-up b9cda5d, following d908ad1; source hashes accompany this SDD. AppImage rebuilding and publication are recorded separately in release evidence. |
 | Document purpose | Technical description and verification reference; not a signed release acceptance |
 ## 1.1 Authority and evidence
 The live BRD controls the business requirement IDs and priorities. Vontrell Jefferson's November 28 clarification establishes the December 3 deadline and confirms that Nishant Shrestha performed the November changes with team and client approval. The change from a bottom taskbar/spatial home to a sidebar is explicitly confirmed as an official approved redesign. The BRD's older November 22 and December 2 dates are therefore not used as the delivery deadline here.
-Executable behavior is described from the inspected source rather than inferred from requirement wording. The source snapshot is preserved in the companion evidence directory. Function anchors refer to the accompanying November 30 snapshot, not to a future GitHub revision. Historical November 28 test results remain explicitly dated. A line number is a navigation aid; the function name is the durable identifier. Local changes mean the upstream commit alone is insufficient to reproduce this exact working tree.
+Executable behavior is described from the inspected source rather than inferred from requirement wording. The source snapshot is preserved in the companion evidence directory. Function anchors refer to the accompanying December 2 snapshot, not to a future GitHub revision. Historical November 28 test results remain explicitly dated. A line number is a navigation aid; the function name is the durable identifier. Local changes mean the upstream commit alone is insufficient to reproduce this exact working tree.
 Verification statements refer to named recorded checks. A test that was skipped is not a pass, a startup smoke test is not a full interaction test, and a requirement marked finished in the BRD is not automatically verified by code inspection. Undocumented intermediate fixes are deliberately excluded from the historical account, as requested by Vontrell.
 ## 1.2 Stakeholders
-| Person | BRD role | Relevance to this specification |
+| Person | Confirmed project role | Relevance to this specification |
 | Daniel Morris | Project Sponsor and Client | Approves aesthetic and functional deliverables |
 | Samantha Robinette | Team Lead | Reviews the submission and coordinates team delivery |
 | Ben Batzner | Business Analyst | Maintains requirements and scope |
-| Vontrell Jefferson | GitHub Lead | Repository coordination; reviewed November work and reported test repairs |
+| Vontrell Jefferson | Programming Lead | Technical implementation oversight; reviewed November work and reported test repairs |
 | Adam Carlow | Quality Assurance Lead | Functional verification and acceptance evidence |
 | Sneha Kattel | Documentation Specialist | Organization, consistency, style and grammar |
-| Nishant Shrestha | Programming Lead | Implementation; confirmed author of November changes |
+| Nishant Shrestha | GitHub Lead | Repository coordination; confirmed implementer of the November changes |
+The project roles above follow Vontrell Jefferson's explicit December 2 correction. Earlier SDD versions reversed the Programming Lead and GitHub Lead. Role ownership does not change the confirmed attribution of Nishant's November implementation work. Adam Carlow's test report identifies him as Testing Engineer and Vontrell as Programming Lead.
 ## 1.3 Reading guide
 Sections 2 through 5 establish scope, Rust concepts, architecture and startup. Sections 6 through 15 explain the UI, services, persistence, retained spatial design and rendering. Section 16 explains building and distribution. Sections 17 and 18 provide requirements traceability and test evidence. Sections 19 through 21 cover recorded history, remaining review decisions and a source navigation index. The document describes current behavior first and labels retained or proposed behavior explicitly.
 # 2 Scope and design constraints
@@ -107,7 +108,7 @@ The current page navigation and the retained spatial activation model are differ
 # 7 Telemetry and system information
 ## 7.1 Snapshot contract
 Source anchors: src/services.rs, Snapshot and monitor; src/ui.rs, build telemetry consumer. Snapshot groups CPU load, memory used and total, uptime, received/transmitted traffic rates, network text, storage text and an error field. It is plain data transferred from the monitoring worker to the GTK thread. console::InstrumentData maintains values and recent history for overview drawing.
-CPU, memory and uptime describe the Fedora guest. In UTM, they do not directly report the Mac host's total resources, battery, fans or sensors. A guest provisioned with four gigabytes of memory cannot report the Mac's entire memory as its own capacity. Some current Home labels still say FEDORA / ARM64 rather than deriving architecture dynamically; Settings separately reads uname.
+CPU, memory and uptime describe the Fedora guest. In UTM, they do not directly report the Mac host's total resources, battery, fans or sensors. A guest provisioned with four gigabytes of memory cannot report the Mac's entire memory as its own capacity. Home and Settings now share services::system_architecture, which reads uname -m and trims its output. Home displays that value in uppercase; Settings preserves the command output spelling. If uname fails or returns no text, the compiled Rust target architecture is used as a fallback. This corrects D-01: Home no longer hardcodes ARM64 on x86_64 systems.
 ## 7.2 CPU calculation
 The worker reads cumulative counters from /proc/stat and compares successive samples. It uses the first eight CPU fields and treats idle plus I/O wait as idle time. Guest counters are not added again. Both counter differences use saturating subtraction. If total tick change is zero, cpu_percent returns 0.0; otherwise it returns 100 × saturating(total change − idle change) / total change, clamped to 0–100. This avoids division by zero and negative busy time when counters reset or are inconsistent.
 The first usable reading depends on having a previous sample. A short spike between samples may be missed. The chart is recent sampled history, not a profiler and not a per-process CPU attribution. InstrumentData retains a bounded history of 60 CPU samples rather than an unlimited time series.
@@ -154,12 +155,13 @@ Source anchors: src/ui.rs, FileItem, load_directory and files_page. FileItem hol
 A generation token identifies the current directory request. If a user navigates again before an earlier worker finishes, the stale result is discarded instead of replacing the newer directory view. The GTK thread polls the result and rebuilds the list. clear_focus_within clears focus owned by a subtree before its children are removed, reducing invalid-focus references during replacement.
 The search field filters the loaded list, not the entire filesystem and not entries beyond the cap. Large-directory pagination or a full search index is not implemented. Home, Up, Back, path entry and explicit Go provide navigation. EXCHANGE is a fixed /mnt/macos shortcut; it is not a portable guarantee that a shared Mac folder is mounted there.
 ## 10.2 Mounted drive labels
-GIO VolumeMonitor supplies mounted volumes. Each volume is identified by UUID when available, otherwise by its root URI. services::drive_labels and assign_drive_labels preserve assignments in JSON and allocate D: through Z:, then VOL-style labels. Mount-added and mount-removed signals refresh the buttons.
+GIO VolumeMonitor supplies mounted volumes. Each volume is identified by UUID when available, otherwise by its root URI. services::drive_labels and assign_drive_labels preserve assignments in JSON and allocate D: through Z:, then VOL-style labels. The Files page retains the monitor throughout its own lifetime, including when hidden by the sidebar stack. Mount-added, mount-removed and mount-changed signals rebuild the buttons, clearing focus before removing the old widgets. Page destruction disconnects all three signal handlers. No polling deadline is promised: refresh follows delivery of the GIO events.
+The November 30 test report found that live mount refresh did not work in build 3962d28 (D-06, TC-31 and TC-34). A December 2 regression reproduced destruction of the monitor immediately after files_page returned: GIO retains only a weak singleton reference. The explicit page-lifetime ownership corrects that defect. Automated tests of a disposable loop-mounted ext4 filesystem verified addition, navigation, removal while focused, hidden-page refresh and stable labels on remount in the Fedora 38 development VM. This is developer regression evidence, not a rewritten Cycle 2 result in the Testing Lead's report.
 These labels are UI aliases, not Windows drive devices. They do not change Linux mount points or permission checks. The current root shortcut is labelled SYSTEM / rather than C:, so the strict C:/D:/E: presentation requested in BR-11 is only partially reflected in the current UI even though persistent labels for additional mounts remain implemented.
 ## 10.3 Selection Open Delete and Run
 Selecting a row stores the chosen path and updates action availability. Open navigates into a selected folder or asks GIO to launch the default application for a file. Fedora controls file associations and launch permissions. A failed association or inaccessible file is a normal operation error, not a reason to alter file permissions automatically.
 The list also connects row activation to opening a folder or launching a file. This permits the usual double-click/keyboard activation route in addition to selection followed by Open; double-click is not required to use the explicit action. The activated-row handler clones its FileItem inside a short RefCell borrow before calling load_directory. The Open handler similarly copies the selected path before navigation. Ending those immutable borrows first permits the directory loader to mutate the shared state without a re-entrant borrow panic. This describes the present implementation, not an attribution or date for an undocumented repair.
-Delete opens a confirmation dialog. On acceptance, the current code calls std::fs::remove_file or std::fs::remove_dir. This is permanent deletion, not recoverable Trash. remove_dir only removes an empty directory; there is no recursive deletion fallback. Older project notes describing Trash are stale for this snapshot. The operation executes in the response callback and can block the main thread on slow storage.
+Delete opens a confirmation dialog with a custom LCARS title strip and a labelled CLOSE control, replacing the standard GNOME window-close control (D-02). CLOSE and CANCEL both return the Cancel response and leave the selected item unchanged. Only DELETE returns Accept. On acceptance, the current code calls std::fs::remove_file or std::fs::remove_dir. This is permanent deletion, not recoverable Trash. remove_dir only removes an empty directory; there is no recursive deletion fallback. Older project notes describing Trash are stale for this snapshot. The operation executes in the response callback and can block the main thread on slow storage.
 Run checks executable permission bits and spawns the selected path directly. It does not pass a command string through a shell. It also does not sandbox the selected executable: the child runs with the user's permissions. Run is an additional function beyond BR-13's Open/Delete requirement and should not be mistaken for merely previewing a file.
 ## 10.4 Metadata and media preview status
 The current files_page assigns overview sources for the path, list and status, but does not supply file_details or call media_preview. A retained media_preview function at src/ui.rs constructs image/video preview controls, expansion behavior and shared video-stream handling. Its existence does not make previews available from current file selection.
@@ -291,7 +293,7 @@ The IDs, types and priorities below follow the live BRD version 1.2. The impleme
 | ID and priority | Requirement | Current implementation and verification |
 | BR-01 · NF MUST | Michael Okuda LCARS graphical interface | theme, custom drawing and approved sidebar shell. Client visual approval is the controlling aesthetic evidence; review current screens for full scope. |
 | BR-02 · NF SHOULD | Exclude DS9 and Abrams design elements | Design constraint; source palette alone cannot prove visual provenance. Verify complete current visual inventory. |
-| BR-03 · NF MUST | Fully touch-operable | Large controls and explicit actions exist. Physical touch, keyboard entry and dialogs remain acceptance work. |
+| BR-03 · NF MUST | Fully touch-operable | Large controls and explicit actions exist. Vontrell reports touch tests passed December 2; the Testing Lead records official evidence. |
 | BR-04 · NF COULD | Highest possible visual quality | Styling and responsive controls implemented. Quality remains a client judgment, not a compile-time property. |
 | BR-05 · F SHOULD | Useful dynamic PC information | services::monitor and Home metrics. Guest telemetry verified at code level; physical sensors are not supplied. |
 | BR-06 · F SHOULD | Discover Fedora apps and create LCARS access buttons | applications_page uses GIO discovery and launch. Validate installed target apps and missing-app behavior. |
@@ -299,7 +301,7 @@ The IDs, types and priorities below follow the live BRD version 1.2. The impleme
 | BR-08 · F SHOULD | Immediate offline sound and visual alert | Event callback, banner, desktop notification and sound command exist. New notification toggles are not enforced by handler. |
 | BR-09 · F SHOULD | Diagnose and resolve connectivity problems | Read-only diagnostics and Fedora settings launcher. No automatic repair engine. |
 | BR-10 · F COULD | Dedicated speed test | Bounded Cloudflare test with progress/cancel and CLI path. Not a maximum-capacity benchmark. |
-| BR-11 · F MUST | Custom explorer with C D E drive mapping | Volume labels persist; root currently SYSTEM / rather than C:. Test required mounts and agreed naming. |
+| BR-11 · F MUST | Custom explorer with C D E drive mapping | Stable aliases and live mount refresh verified for D-06. Root remains SYSTEM /, the documented deviation excluded from this repair round. |
 | BR-12 · F SHOULD | Selection displays metadata | Detailed selection inspector is absent from current Files wiring; retained helper/test assumptions do not satisfy it. |
 | BR-13 · F SHOULD | Clear Open and Delete actions | Explicit actions and confirmation exist. Delete is currently permanent, unlike older Trash documentation. |
 | BR-14 · NF COULD | Custom LCARS file and folder graphics | Custom graphics exist. Broader file-format coverage and client visual review remain relevant. |
@@ -345,6 +347,19 @@ Run network and process diagnostics with normal helpers, then with a controlled 
 ## 18.8 Test case TC05 Touch layout and distribution
 On actual target touch hardware, use every primary route, dialog and entry without a mouse. Verify target size, focus, keyboard visibility, scrolling and fullscreen exit. If retained spatial mode is restored, test Basic swaps, Advanced movement/resizing, Cancel restoration, minimize/maximize, content continuity and reflow deferral during multi-touch.
 For each release AppImage, test a clean Fedora host of the intended architecture and minimum baseline. Verify startup, network status, TLS transfer, media support if active, audio controls and settings delegation. Rebuild the same artifact and confirm preferences survive. No architecture should be marked qualified merely because another architecture passed under emulation.
+## 18.9 December 2 test-report repairs
+The input is Adam Carlow's Team_SEAF_LCARS_Test_Document.docx, version 1.1, dated November 30, 2026, reporting build 3962d28 compiled from source on his Fedora x86_64 VM. Its Cycle 1 outcomes remain his historical record: 34 Pass, 5 Fail and 4 Blocked. The original report has not been edited. The Programming Lead requested repair of applicable failures, excluding known limitations already recorded in this SDD, and confirmed that the Testing Lead owns official result updates.
+| Ticket and report cases | December 2 disposition | Developer verification |
+| D-01, noticed during TC-11/TC-13 | Fixed: shared running-system architecture query replaces Home's ARM64 literal | Real Home and Settings labels match uname -m on the ARM64 development VM and Fedora 42 x86_64 release-test container under QEMU |
+| D-02, noticed during TC-07 | Fixed: LCARS title strip and explicit CLOSE; no native window-controls widget in dialog header | CLOSE and CANCEL preserve a disposable file; DELETE removes it; fatal GTK criticals enabled |
+| D-06, TC-31 and TC-34 | Fixed: retain VolumeMonitor until Files page destruction; refresh on add/remove/change | Lifetime test fails before repair and passes after; real ext4 loop mount/unmount events while Files visible/hidden, focused-drive removal, stable alias and navigation |
+| D-03, TC-25 | Excluded from this repair round: read-only diagnostics without repair instructions | Existing design limitation in Sections 9 and 17; not reported fixed or passed |
+| D-04, TC-30 | Excluded from this repair round: SYSTEM / root label rather than C: | Existing design limitation in Section 10.2; not reported fixed or passed |
+| D-05, TC-36 | Excluded from this repair round: detailed selection inspector disconnected | Existing design limitation in Section 10.4; not reported fixed or passed |
+The developer checks run on Fedora 38 aarch64 with GTK 4.10.5. The ordinary suite remains 43 passes (18 library, 25 binary); seven display/media tests are excluded from the ordinary command, including the three new focused regressions. The new monitor lifetime, live mount-event and architecture/dialog regressions are explicitly executed separately under Xvfb and a private D-Bus session with G_DEBUG=fatal-criticals. Strict Clippy, formatting and GTK stylesheet checks pass. Mount events reached the UI in 0.033 to 0.100 seconds in the recorded two-cycle fixture test; these measurements are observations, not universal timing guarantees. The final regression runs use private configuration and disposable filesystem fixtures. The initial monitor-only probe used the default drive-alias file and rewrote the existing shared-folder mapping; the disposable loop disk was not present in that file. No personal data was a Delete fixture.
+The first lifetime test attempt stopped at an incorrectly unregistered test application; registering it exposed the genuine pre-fix lifetime assertion. An early mount test held a stale button after a mount-changed event, so its focus assertion was corrected to select the current widget. These test-harness corrections are distinguished from the product repair. The final actual mount test passed with no fatal GTK critical. The architecture/dialog regression also passed against the x86_64 release-test build in the Fedora 42 container under QEMU, reporting x86_64 and verifying all three dialog exits. A test-only follow-up, b9cda5d, sets a private XDG_CONFIG_HOME for the monitor-lifetime test; the packaged runtime is identical to repair commit 12aca5b. Evidence is preserved in docs/evidence/test-cycle-2-2026-12-02 and docs/TEST_REPORT_REPAIRS_2026-12-02.md.
+On December 2 Vontrell reported that touchscreen testing passed. This is a user-reported update, not an independent hardware run by this developer; the Testing Lead will update TC-08 through TC-10 and the official result totals. Client visual acceptance TC-04 is not fabricated here. The design scenarios named TC01 through TC05 elsewhere in Section 18 are maintainer scenarios, distinct from the Testing Lead's TC-01 through TC-43 identifiers.
+All four December 2 AppImages built successfully from runtime repair commit 12aca5b for Fedora 42 and Fedora 38 baselines, each on aarch64 and x86_64. Each passed six packaged launch/installation/update phases, six normal shutdowns and two installation-copy checks. All four Mac-export hashes match their receipts. Exact hashes and logs are retained with docs/evidence/release-2026-12-02 and the separate Mac package folder. x86_64 uses QEMU emulation on the ARM64 builder. No claim is made that all 43 system cases were rerun, that the excluded deviations were repaired, or that client sign-off has been obtained.
 # 19 Recorded project history
 ## 19.1 Planning baseline
 The live BRD records an initial draft on September 8, 2026, a same-date revision adding stakeholders and the planned timeline, and version 1.2 on November 19 adding progress updates. Its project start is August 31. These are document and planning milestones, distinct from source-code commit dates.
@@ -381,15 +396,17 @@ This is a documentation/source consistency check. The build, ordinary test, GTK 
 ## 19.6 November 29 installer and documentation revision
 Commit 704e85f contains only the two Preferences initializer test repairs. Commit 3962d28 adds the recipient setup workflow, host dependency prompt, packaging and client/technical documentation together with the previously prepared provenance commentary. Both were pushed to origin/LCARSS after Git CLI authentication was established separately from RustRover's account session.
 Subsequent installation checks exposed harness issues and a GTK masthead sizing defect. Synchronous setup teardown, deferred teardown, and native-titlebar experiments failed to resolve it. A widget trace located the failing GtkWindowHandle around the console masthead. Disabling wrapping on its brand and decorative labels passed the Fedora 38 ARM artifact checks. Commit 2539ed6 contains the final code and harness corrections; the release evidence records all four rebuilt artifacts. No undocumented human work or guessed prompt is presented as established history.
-The unsupported project nickname was removed. The authoritative document title is LCARS Software Design Description (SDD). Earlier versions remain historical snapshots rather than evidence of an authorized product rename.
+The earlier BRD project label was replaced at Vontrell Jefferson’s request. The authoritative document title is LCARS Software Design Description (SDD); the earlier BRD label is superseded for this specification by the explicit naming instruction.
+## 19.7 December 2 report-driven repair
+Commit 12aca5b fixes D-01, D-02 and D-06; b9cda5d isolates the monitor regression configuration without changing runtime code. Version 1.4 corrects Vontrell to Programming Lead and Nishant to GitHub Lead. Section 18.9 records the evidence and explicit exclusions. The original Testing Lead report is preserved, and client acceptance is not inferred from these repairs.
 # 20 Review decisions and delivery criteria
 The source is buildable in the recorded Fedora environment, but a precise delivery statement needs more than a successful compiler run. The quality assurance lead should identify which checks establish business acceptance and which cover only a technical layer. The client and team should review current visuals against the approved November design, not the retired taskbar arrangement.
 The remaining concrete decisions are the disposition of BR-12's selection metadata, the desired root-drive label for BR-11, the intended behavior of notification preference switches, and the supported AppImage feature set. The current permanent Delete action should be documented accurately in user-facing material. If recoverable Trash remains desired, that is an implementation change rather than a wording correction.
-The polished-build scope verifies installation and distribution. Host-integrated helpers have explicit dependency prompts; core host ABI, session and services remain prerequisites. Rebuild and verify each intended artifact and retain the distinction between automated installation evidence and physical target acceptance. Preserve exact artifact hashes and runtime baselines. A retained script is not equivalent to a verified release artifact.
+The November 30 polished-build scope verified installation and distribution. The December 2 scope additionally repairs D-01, D-02 and D-06 from the Testing Lead's report; documented D-03, D-04 and D-05 limitations are explicitly excluded by the Programming Lead. Host-integrated helpers have explicit dependency prompts; core host ABI, session and services remain prerequisites. Rebuild and verify each intended artifact and retain the distinction between automated installation evidence and physical target acceptance. Preserve exact artifact hashes and runtime baselines. A retained script is not equivalent to a verified release artifact.
 For touch acceptance, record the device, display size/scaling, input method and tested workflows. If hardware remains unavailable, state that limitation in the acceptance record rather than treating theoretical control sizes as full hardware validation. The BRD itself identifies limited touch-hardware access as a constraint.
-Approval of the design changes has been confirmed by Vontrell. This document does not fabricate signatures or a new final product acceptance. Any remaining requirement deviation should receive an explicit disposition from the appropriate stakeholder and be reflected in tests and user documentation.
+Vontrell reports touchscreen checks passed on December 2; the Testing Lead owns the hardware details and official report update. Approval of the design changes has been confirmed by Vontrell. This document does not fabricate signatures or a new final product acceptance. Any remaining requirement deviation should receive an explicit disposition from the appropriate stakeholder and be reflected in tests and user documentation.
 # 21 Source navigation and maintenance
-All current source anchors use the preserved November 30 snapshot accompanying version 1.3. Dated November 28 results remain historical evidence. The live Fedora project is /home/fedora/RustroverProjects/lcars-desktop. The companion Mac evidence directory preserves the inspected files and their SHA-256 inventory. Future changes should update this specification's baseline, affected function contracts and verification record together.
+All current source anchors use the preserved December 2 snapshot accompanying version 1.4. Dated November 28 results remain historical evidence. The live Fedora project is /home/fedora/RustroverProjects/lcars-desktop. The companion Mac evidence directory preserves the inspected files and their SHA-256 inventory. Future changes should update this specification's baseline, affected function contracts and verification record together.
 The following index is generated from actual function declarations. It is deliberately selective for navigation; the preceding sections explain the contracts, side effects and limitations rather than merely listing names.
 
 ## 21.1 main.rs source anchors
@@ -417,19 +434,20 @@ The following index is generated from actual function declarations. It is delibe
 
 | Function | Location |
 | --- | --- |
-| config_path | src/services.rs:78 |
-| load | src/services.rs:86 |
-| save | src/services.rs:92 |
-| command | src/services.rs:106 |
-| network_state | src/services.rs:126 |
-| monitor | src/services.rs:191 |
-| diagnostics | src/services.rs:258 |
-| parse_devices | src/services.rs:309 |
-| parse_addresses | src/services.rs:330 |
-| parse_storage | src/services.rs:353 |
-| parse_processes | src/services.rs:381 |
-| drive_labels | src/services.rs:398 |
-| assign_drive_labels | src/services.rs:416 |
+| system_architecture | src/services.rs:75 |
+| config_path | src/services.rs:89 |
+| load | src/services.rs:97 |
+| save | src/services.rs:103 |
+| command | src/services.rs:117 |
+| network_state | src/services.rs:137 |
+| monitor | src/services.rs:202 |
+| diagnostics | src/services.rs:269 |
+| parse_devices | src/services.rs:320 |
+| parse_addresses | src/services.rs:341 |
+| parse_storage | src/services.rs:364 |
+| parse_processes | src/services.rs:392 |
+| drive_labels | src/services.rs:409 |
+| assign_drive_labels | src/services.rs:427 |
 
 ## 21.4 network.rs source anchors
 
@@ -446,14 +464,17 @@ The following index is generated from actual function declarations. It is delibe
 | adaptive_row | src/ui.rs:88 |
 | start_menu | src/ui.rs:181 |
 | build | src/ui.rs:302 |
-| settings_page | src/ui.rs:953 |
-| network_page | src/ui.rs:1327 |
-| applications_page | src/ui.rs:1430 |
-| clear_focus_within | src/ui.rs:1515 |
-| load_directory | src/ui.rs:1526 |
-| media_preview | src/ui.rs:1746 |
-| files_page | src/ui.rs:1962 |
-| gtk_focused_file_navigation_and_panel_lifecycle | src/ui.rs:2634 |
+| settings_page | src/ui.rs:956 |
+| network_page | src/ui.rs:1330 |
+| applications_page | src/ui.rs:1433 |
+| clear_focus_within | src/ui.rs:1518 |
+| load_directory | src/ui.rs:1529 |
+| media_preview | src/ui.rs:1749 |
+| files_page | src/ui.rs:1965 |
+| gtk_report_architecture_and_delete_controls | src/ui.rs:2675 |
+| gtk_files_live_mount_add_remove | src/ui.rs:2766 |
+| gtk_files_retains_volume_monitor | src/ui.rs:2876 |
+| gtk_focused_file_navigation_and_panel_lifecycle | src/ui.rs:2902 |
 
 ## 21.6 tools.rs source anchors
 

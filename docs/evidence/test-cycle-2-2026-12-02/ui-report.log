@@ -1,0 +1,77 @@
+    Finished `test` profile [unoptimized] target(s) in 0.04s
+     Running unittests src/lib.rs (target/debug/deps/lcars_desktop-2887b2b467779003)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/lcars_desktop-2de831398f3e484d)
+
+running 1 test
+test ui::gtk_adapter_tests::gtk_report_architecture_and_delete_controls ... dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.1' (uid=1000 pid=109974 comm="/home/fedora/RustroverProjects/lcars-desktop/targe" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.freedesktop.portal.Documents' requested by ':1.2' (uid=1000 pid=109990 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.3' (uid=1000 pid=109996 comm="/usr/libexec/xdg-document-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.freedesktop.portal.Documents'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.freedesktop.impl.portal.desktop.gnome' requested by ':1.2' (uid=1000 pid=109990 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+Non-compatible display server, exposing settings only.
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.gtk.vfs.Daemon' requested by ':1.5' (uid=1000 pid=110013 comm="/usr/libexec/xdg-desktop-portal-gnome" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.gtk.vfs.Daemon'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.freedesktop.impl.portal.desktop.gnome'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.2' (uid=1000 pid=109990 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+
+(xdg-desktop-portal-gtk:110039): Gtk-WARNING **: 05:15:14.183: cannot open display: 
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:109990): xdg-desktop-portal-WARNING **: 05:15:14.184: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.2' (uid=1000 pid=109990 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+
+(xdg-desktop-portal-gtk:110041): Gtk-WARNING **: 05:15:14.197: cannot open display: 
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.2' (uid=1000 pid=109990 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+
+(xdg-desktop-portal-gtk:110043): Gtk-WARNING **: 05:15:14.209: cannot open display: 
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.2' (uid=1000 pid=109990 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+
+(xdg-desktop-portal-gtk:110045): Gtk-WARNING **: 05:15:14.217: cannot open display: 
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.2' (uid=1000 pid=109990 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+
+(xdg-desktop-portal-gtk:110047): Gtk-WARNING **: 05:15:14.229: cannot open display: 
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.freedesktop.secrets' requested by ':1.2' (uid=1000 pid=109990 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+** Message: 05:15:14.233: couldn't access control socket: /run/user/1000/keyring/control: No such file or directory
+discover_other_daemon: 0dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.freedesktop.secrets'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.freedesktop.portal.Desktop'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1000 pid=109974 comm="/home/fedora/RustroverProjects/lcars-desktop/targe" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.gtk.vfs.UDisks2VolumeMonitor' requested by ':1.1' (uid=1000 pid=109974 comm="/home/fedora/RustroverProjects/lcars-desktop/targe" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.gtk.vfs.MTPVolumeMonitor' requested by ':1.1' (uid=1000 pid=109974 comm="/home/fedora/RustroverProjects/lcars-desktop/targe" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.gtk.vfs.GPhoto2VolumeMonitor' requested by ':1.1' (uid=1000 pid=109974 comm="/home/fedora/RustroverProjects/lcars-desktop/targe" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.gtk.vfs.GoaVolumeMonitor' requested by ':1.1' (uid=1000 pid=109974 comm="/home/fedora/RustroverProjects/lcars-desktop/targe" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.gnome.OnlineAccounts' requested by ':1.13' (uid=1000 pid=110087 comm="/usr/libexec/gvfs-goa-volume-monitor" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+goa-daemon-Message: 05:15:14.663: goa-daemon version 3.48.1 starting
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.gnome.Identity' requested by ':1.14' (uid=1000 pid=110092 comm="/usr/libexec/goa-daemon" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.gnome.OnlineAccounts'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.gnome.Identity'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Activating service name='org.gtk.vfs.AfcVolumeMonitor' requested by ':1.1' (uid=1000 pid=109974 comm="/home/fedora/RustroverProjects/lcars-desktop/targe" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+
+(process:110102): libgoaidentity-WARNING **: 05:15:14.679: GoaKerberosIdentityManager: Using polling for change notification for credential cache type 'KCM'
+dbus-daemon[109881]: [session uid=1000 pid=109881] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+D01_ARCHITECTURE_OK aarch64
+dbus-daemon[110062]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1000 pid=109974 comm="/home/fedora/RustroverProjects/lcars-desktop/targe" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[110062]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+D02_DIALOG_OK CLOSE: expected file preservation/deletion
+D02_DIALOG_OK CANCEL: expected file preservation/deletion
+D02_DIALOG_OK DELETE: expected file preservation/deletion
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 1.03s
+
+A connection to the bus can't be made

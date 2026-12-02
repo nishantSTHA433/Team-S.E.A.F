@@ -1,0 +1,26 @@
+time="2026-12-02T05:31:49-08:00" level=error msg="Refreshing container cc4f3a71675f3a3cf3003c0877c535bc508ad3fab4ecc7c7d88485d54d5b6d0a: retrieving temporary directory for container cc4f3a71675f3a3cf3003c0877c535bc508ad3fab4ecc7c7d88485d54d5b6d0a: no such container"
+   Compiling lcars-desktop v0.1.0 (/src)
+    Finished `release` profile [optimized] target(s) in 1m 28s
+     Running unittests src/lib.rs (target/release/deps/lcars_desktop-df4c12e839c010c9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/deps/lcars_desktop-0293cfd994d718e2)
+
+running 1 test
+test ui::gtk_adapter_tests::gtk_report_architecture_and_delete_controls ... libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Activate DRI3 at Xorg or build mesa with DRI2
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Activate DRI3 at Xorg or build mesa with DRI2
+D01_ARCHITECTURE_OK x86_64
+
+(process:123): GLib-GIO-WARNING **: 13:33:22.483: unable to send notifications through org.freedesktop.Notifications: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+D02_DIALOG_OK CLOSE: expected file preservation/deletion
+D02_DIALOG_OK CANCEL: expected file preservation/deletion
+D02_DIALOG_OK DELETE: expected file preservation/deletion
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 3.39s
+
